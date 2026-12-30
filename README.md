@@ -4,6 +4,12 @@ Little Python toys, made for fun. A change of gears from the big builds.
 
 One rule: small, self-contained, and it has to make the Professor grin.
 
+## The sandbox is open
+
+This repo is a fun little sandbox, kept by a team that works with all the bleeding-edge features — and the GitHub community is welcome to come play. Fork it, write a small toy, open a pull request. Keep it tiny, keep it fun, keep it kind.
+
+Live page: https://eggie-admin.github.io/Colossus/
+
 ## Toys
 
 - `toys/hello_colossus.py` — the first one. He stomps, he greets.
