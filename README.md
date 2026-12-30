@@ -23,3 +23,7 @@ python3 toys/hello_colossus.py
 ```
 
 *Pirate Daddy Studios, Inc. — built from a cell phone, a hospital bed, and spite.*
+
+## Proofs
+
+Everything we build gets documented as a proof — what it is, when it landed, who built it, how it was verified, with the screenshots to show for it. The book lives in [proofs/](proofs/README.md).
