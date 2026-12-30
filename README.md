@@ -8,6 +8,8 @@ One rule: small, self-contained, and it has to make the Professor grin.
 
 This repo is a fun little sandbox, kept by a team that works with all the bleeding-edge features — and the GitHub community is welcome to come play. Fork it, write a small toy, open a pull request. Keep it tiny, keep it fun, keep it kind.
 
+**Colossus is the stack** — the whole big system, thrown together by hand, YAML hard-coding and all. **Lum — Supreme Witch, the Beast of Blood — is the AI woven through it**: this repo shows the techniques, how an AI gets integrated into the machinery, end to end. The services behind it are proprietary; everything in here is yours anyway — MIT licensed, take anything you want.
+
 Live page: https://eggie-admin.github.io/Colossus/
 
 ## Toys
