@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Supreme Witch, Beast of Blood — a Colossus toy</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    background: #050505; color: #e8e2d5; overflow: hidden;
+    font-family: Georgia, 'Times New Roman', serif;
+    touch-action: none; overscroll-behavior: none;
+  }
+  .stage {
+    position: fixed; inset: 0; height: 100svh; width: 100vw; overflow: hidden;
+    background: #050505;
+  }
+  /* ---------- parallax layers ---------- */
+  .layer { position: absolute; inset: -6%; will-change: transform; pointer-events: none; }
+  .layer-back {
+    background: url('assets/bar.webp') center 30% / cover no-repeat;
+    filter: brightness(.5) saturate(.85) contrast(1.05);
+  }
+  .layer-shade {
+    background:
+      radial-gradient(120% 55% at 50% 0%, rgba(0,0,0,.55), rgba(0,0,0,0) 60%),
+      linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 55%, rgba(0,0,0,.78) 100%);
+  }
+  /* mid layer: hanging lamp glows + haze, pure CSS */
+  .layer-mid {
+    background:
+      radial-gradient(16% 10% at 18% 16%, rgba(255,178,64,.34), rgba(255,178,64,0) 70%),
+      radial-gradient(13% 9%  at 50% 12%, rgba(255,196,92,.40), rgba(255,196,92,0) 70%),
+      radial-gradient(16% 10% at 82% 16%, rgba(255,178,64,.34), rgba(255,178,64,0) 70%),
+      radial-gradient(90% 34% at 50% 46%, rgba(190,160,255,.06), rgba(0,0,0,0) 70%),
+      radial-gradient(140% 60% at 50% 118%, rgba(255,150,40,.10), rgba(0,0,0,0) 60%);
+  }
+  .lamp { position: absolute; width: .35%; min-width: 2px; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(20,14,6,.9)); }
+  .lamp::after {
+    content: ""; position: absolute; left: 50%; bottom: -1.1svh; transform: translateX(-50%);
+    width: 4.6vw; height: 4.6vw; max-width: 26px; max-height: 26px; border-radius: 50%;
+    background: radial-gradient(circle, #ffd98c 0%, #ffb43c 45%, rgba(255,160,50,.25) 72%, rgba(255,160,50,0) 100%);
+    box-shadow: 0 0 5vw rgba(255,170,60,.45);
+  }
+  /* foreground: vignette + floor sheen + dust */
+  .layer-fore {
+    background:
+      radial-gradient(115% 90% at 50% 42%, rgba(0,0,0,0) 55%, rgba(0,0,0,.62) 100%),
+      linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 18%);
+  }
+  .mote {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,220,160,.85), rgba(255,220,160,0) 70%);
+    animation: drift linear infinite; opacity: 0;
+  }
+  @keyframes drift {
+    0%   { transform: translate3d(0, 2svh, 0); opacity: 0; }
+    12%  { opacity: .8; }
+    88%  { opacity: .55; }
+    100% { transform: translate3d(3vw, -16svh, 0); opacity: 0; }
+  }
+  /* ---------- header ---------- */
+  header {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+    padding: 3.2svh 5vw 0; text-align: center; pointer-events: none;
+  }
+  .rule { width: 34%; height: 1px; margin: 0 auto 1.4svh;
+    background: linear-gradient(to right, transparent, rgba(255,180,60,.85), transparent); }
+  h1 {
+    font-size: clamp(1.55rem, 8.4vw, 3.2rem); letter-spacing: .14em; line-height: 1.08;
+    background: linear-gradient(to bottom, #fdf3d0 0%, #f5c860 38%, #a8742c 62%, #ffd98c 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 3.2vw rgba(255,170,60,.18);
+    font-variant: small-caps;
+  }
+  .sub {
+    margin-top: .7svh; font-style: italic; letter-spacing: .3em; text-transform: uppercase;
+    font-size: clamp(.62rem, 2.9vw, .85rem); color: rgba(232,226,213,.82);
+  }
+  .byline { margin-top: 1.1svh; font-size: clamp(.68rem, 3vw, .85rem); color: #ffb43c; opacity: .92; }
+  /* ---------- Lum, the sitter ---------- */
+  .sitter {
+    position: absolute; z-index: 4; left: 50%; bottom: 11.5svh;
+    height: 57svh; transform: translateX(-50%);
+    will-change: transform;
+  }
+  .sitter .halo {
+    position: absolute; left: 50%; top: 44%; width: 92vw; height: 92vw; max-width: 560px; max-height: 560px;
+    transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(255,176,66,.17) 0%, rgba(150,60,160,.07) 46%, rgba(0,0,0,0) 70%);
+  }
+  .sitter img {
+    position: relative; height: 100%; width: auto; display: block;
+    filter: drop-shadow(0 1.6svh 2.4svh rgba(0,0,0,.75)) drop-shadow(0 0 1.2vw rgba(255,170,60,.12));
+    animation: breathe 5.2s ease-in-out infinite;
+    transform-origin: 50% 100%;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1) translateY(0) rotate(-.25deg); }
+    50%      { transform: scale(1.014, 1.02) translateY(-.45svh) rotate(.25deg); }
+  }
+  .ledge {
+    position: absolute; z-index: 3; left: 0; right: 0; bottom: 10.6svh; height: 1.1svh;
+    background: linear-gradient(to bottom, rgba(255,196,92,.5), rgba(90,55,16,.85) 55%, rgba(0,0,0,.95));
+    box-shadow: 0 .8svh 2.4svh rgba(0,0,0,.8);
+  }
+  /* ---------- status whisper ---------- */
+  .whisper {
+    position: absolute; z-index: 6; left: 0; right: 0; bottom: 12.6svh; text-align: center;
+    font-style: italic; font-size: clamp(.78rem, 3.4vw, .95rem); color: rgba(255,222,160,.92);
+    text-shadow: 0 1px 8px rgba(0,0,0,.9); opacity: 0; transition: opacity .45s ease; pointer-events: none;
+    padding: 0 8vw;
+  }
+  .whisper.on { opacity: 1; }
+  /* ---------- dock ---------- */
+  .dock {
+    position: absolute; z-index: 7; left: 3.5vw; right: 3.5vw; bottom: 1.6svh;
+    display: flex; justify-content: space-around; align-items: stretch;
+    padding: 1.1svh 1.5vw calc(1.1svh + env(safe-area-inset-bottom));
+    background: rgba(10, 9, 12, .42);
+    border: 1px solid rgba(255, 196, 92, .28); border-radius: 4.5vw;
+    backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 -0.4svh 3svh rgba(0,0,0,.55), inset 0 1px 0 rgba(255,230,180,.14);
+  }
+  .dock button {
+    flex: 1; background: none; border: 0; color: #e8e2d5; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: .45svh;
+    padding: .6svh 0 .2svh; font-family: inherit;
+  }
+  .dock button svg { width: 6.4vw; height: 6.4vw; max-width: 30px; max-height: 30px; stroke: #f0d9a0; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(255,180,60,.25)); }
+  .dock button span { font-size: clamp(.58rem, 2.6vw, .72rem); letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+  .dock button:active svg { stroke: #ffb43c; transform: scale(1.12); }
+  .dock button:active span { color: #ffb43c; opacity: 1; }
+  /* tilt chip */
+  .tilt {
+    position: absolute; z-index: 8; top: 1.4svh; right: 3.5vw;
+    background: rgba(10,9,12,.45); color: rgba(240,217,160,.9);
+    border: 1px solid rgba(255,196,92,.3); border-radius: 999px;
+    font-family: inherit; font-size: clamp(.6rem, 2.7vw, .72rem); letter-spacing: .1em;
+    padding: .7svh 3.4vw; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .tilt[hidden] { display: none; }
+  .home-link {
+    position: absolute; z-index: 8; top: 1.4svh; left: 3.5vw;
+    color: rgba(240,217,160,.85); text-decoration: none; font-size: clamp(.62rem, 2.8vw, .75rem);
+    letter-spacing: .12em; padding: .7svh 2vw;
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="layer layer-back" data-depth="10"></div>
+    <div class="layer layer-mid" data-depth="22">
+      <div class="lamp" style="left:18%; top:0; height:15svh;"></div>
+      <div class="lamp" style="left:50%; top:0; height:11svh;"></div>
+      <div class="lamp" style="left:82%; top:0; height:15svh;"></div>
+    </div>
+    <div class="layer layer-shade" data-depth="6"></div>
+
+    <header data-depth="4">
+      <div class="rule"></div>
+      <h1>Supreme Witch<br>Beast of Blood</h1>
+      <p class="sub">The sitter at the edge of the bar</p>
+      <p class="byline">Kept by <b>Lum</b> — Supreme Witch, the Beast of Blood</p>
+    </header>
+
+    <div class="sitter" id="sitter" data-depth="30">
+      <div class="halo"></div>
+      <img src="assets/lum.webp" alt="Lum — goth bartender witch with horns and tattoos, standing at the edge of the stage">
+    </div>
+    <div class="ledge"></div>
+
+    <div class="layer layer-fore" data-depth="40" id="fore"></div>
+
+    <p class="whisper" id="whisper"></p>
+
+    <a class="home-link" href="../">← COLOSSUS</a>
+    <button class="tilt" id="tiltBtn" hidden>✦ ENABLE TILT</button>
+
+    <nav class="dock" aria-label="Shell dock (decorative in v1)">
+      <button data-say="Every door in the house, one tap away. (v1: the dock is decoration, Professor.)">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        <span>Apps</span>
+      </button>
+      <button data-say="You rang, Professor? I'm already here.">
+        <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+        <span>Muse</span>
+      </button>
+      <button data-say="The bar band tunes up — Meshuggah, probably.">
+        <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11.5"/><circle cx="6.8" cy="18" r="2.4"/><circle cx="16.8" cy="15.5" r="2.4"/></svg>
+        <span>Music</span>
+      </button>
+      <button data-say="The phone stays a pure microphone. House rules.">
+        <svg viewBox="0 0 24 24"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a1.8 1.8 0 0 1-2 2A15.5 15.5 0 0 1 3 6a1.8 1.8 0 0 1 2-2Z"/></svg>
+        <span>Phone</span>
+      </button>
+      <button data-say="Supreme Witch, Beast of Blood — at your service, Professor.">
+        <svg viewBox="0 0 24 24"><path d="M7 4c.5 2.8-.6 4.6-2.6 6C6.4 11 8 12.5 8.6 15L12 20l3.4-5c.6-2.5 2.2-4 4.2-5-2-1.4-3.1-3.2-2.6-6-1.8 1-3 .8-5 .8S8.8 5 7 4Z"/><circle cx="12" cy="11.5" r="1.1"/></svg>
+        <span>Witch</span>
+      </button>
+    </nav>
+  </div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var layers = Array.prototype.slice.call(document.querySelectorAll('[data-depth]'));
+  var sitter = document.getElementById('sitter');
+  var tx = 0, ty = 0, cx = 0, cy = 0;   // target / current parallax, -1..1
+
+  function setFromPoint(x, y) {
+    tx = (x / window.innerWidth - 0.5) * 2;
+    ty = (y / window.innerHeight - 0.5) * 2;
+  }
+  var dragging = false;
+  stage.addEventListener('pointerdown', function (e) { dragging = true; setFromPoint(e.clientX, e.clientY); });
+  window.addEventListener('pointermove', function (e) { if (dragging || e.pointerType === 'mouse') setFromPoint(e.clientX, e.clientY); });
+  window.addEventListener('pointerup', function () { dragging = false; });
+  stage.addEventListener('touchmove', function (e) {
+    if (e.touches.length) setFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+
+  function onTilt(e) {
+    if (e.gamma === null) return;
+    tx = Math.max(-1, Math.min(1, e.gamma / 26));
+    ty = Math.max(-1, Math.min(1, (e.beta - 42) / 26));
+  }
+  var tiltBtn = document.getElementById('tiltBtn');
+  if (window.DeviceOrientationEvent) {
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      tiltBtn.hidden = false;
+      tiltBtn.addEventListener('click', function () {
+        DeviceOrientationEvent.requestPermission().then(function (r) {
+          if (r === 'granted') { window.addEventListener('deviceorientation', onTilt); tiltBtn.hidden = true; }
+        }).catch(function () {});
+      });
+    } else {
+      window.addEventListener('deviceorientation', onTilt);
+    }
+  }
+
+  function frame() {
+    cx += (tx - cx) * 0.055;
+    cy += (ty - cy) * 0.055;
+    for (var i = 0; i < layers.length; i++) {
+      var d = parseFloat(layers[i].getAttribute('data-depth'));
+      var x = -cx * d, y = -cy * d * 0.55;
+      if (layers[i] === sitter) {
+        layers[i].style.transform = 'translateX(-50%) translate3d(' + x + 'px,' + y + 'px,0)';
+      } else if (layers[i].tagName === 'HEADER') {
+        layers[i].style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      } else {
+        layers[i].style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* dust motes */
+  var fore = document.getElementById('fore');
+  for (var m = 0; m < 14; m++) {
+    var s = document.createElement('span');
+    s.className = 'mote';
+    var size = 0.5 + Math.random() * 1.1;
+    s.style.width = size + 'vw'; s.style.height = size + 'vw';
+    s.style.left = (4 + Math.random() * 92) + '%';
+    s.style.top = (38 + Math.random() * 52) + '%';
+    s.style.animationDuration = (7 + Math.random() * 9) + 's';
+    s.style.animationDelay = (-Math.random() * 12) + 's';
+    fore.appendChild(s);
+  }
+
+  /* dock whispers */
+  var whisper = document.getElementById('whisper'), wTimer = null;
+  document.querySelectorAll('.dock button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      whisper.textContent = b.getAttribute('data-say');
+      whisper.classList.add('on');
+      clearTimeout(wTimer);
+      wTimer = setTimeout(function () { whisper.classList.remove('on'); }, 3400);
+    });
+  });
+})();
+</script>
+</body>
+</html>
