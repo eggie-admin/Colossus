@@ -1,0 +1,22 @@
+# LuHm Lane — oneshot that enforces the watch terminal's session bound.
+#
+# Fired hourly by ttyd-watch-ttl.timer. Restarts the ttyd-watch glass,
+# which drops every viewer connection: no single viewing session can
+# outlive 1h (the TTL-law default for terminal sessions — shorter than
+# the 8h lane session-token ceiling; the Professor can overrule the
+# value in the timer). Lum's tmux session is a separate process and is
+# NOT touched — her work continues; only the window is re-glazed.
+#
+# Rendered and installed alongside ttyd-watch.service.template:
+#   system unit -> /etc/systemd/system/ttyd-watch-ttl.service
+#   user unit   -> ~/.config/systemd/user/ttyd-watch-ttl.service
+#     (user installs: change ExecStart to `systemctl --user restart`)
+#
+# No placeholders except the systemctl path style above; no secrets.
+
+[Unit]
+Description=LuHm Lane — enforce the watch terminal's 1h viewer-session bound
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl restart ttyd-watch.service

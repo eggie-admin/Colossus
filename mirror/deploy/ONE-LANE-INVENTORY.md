@@ -121,4 +121,5 @@ names them; no domain was invented for this document.
 | `gen.piratedaddystudios.games` | SwarmUI front door `127.0.0.1:7801` | Private, auth-gated |
 | `genapi.piratedaddystudios.games` | ComfyUI API `127.0.0.1:8188` | Private, auth-gated, dispatcher-only |
 | `api.piratedaddystudios.games` | Lane egress façade (future per-service gateway) | Private |
+| `term.piratedaddystudios.games` | Watch terminal — ttyd read-only attach to Lum's tmux session `127.0.0.1:7681` | Private, auth-gated, **watch-only** (the Professor watches Lum work; no input path) |
 | `<film-fqdn>` / `<personal-fqdn>` | Unnamed slots — his naming call | — |

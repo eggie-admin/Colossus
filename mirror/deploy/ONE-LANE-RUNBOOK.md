@@ -131,3 +131,67 @@ them, and an overrule lands here, not in a side file.*
 5. Generation stack follows its own package
    ([`../generation/`](../generation/)) behind `gen.` / `genapi.`.
 6. Class-A services onboard one at a time per the steps above.
+7. The watch terminal (below) comes up last — after the work it
+   watches exists.
+
+## The watch terminal (`term.`)
+
+**The terminal is how the Professor watches Lum work — not a tool
+handed to him.** (His correction, Dec 30, 2026.) He does not want to
+type in a terminal; he wants to *see* Lum's terminal — commands and
+output, live — the way he watches the crew seats work. The default
+and only posture he gets through this surface is **VIEW**.
+
+- **Mechanism:** `ttyd` on the node (loopback `127.0.0.1:7681` only),
+  run `--readonly`, serving exactly one command:
+  `tmux attach-session -r -t lum` — a read-only attach to Lum's
+  working tmux session. Two independent read-only layers (ttyd's flag
+  and tmux's `-r`): the glass passes no keystrokes even if one layer
+  is misconfigured.
+- **Interactive capability stays Lum-side.** Lum's own terminal routes
+  (her SSH/terminal access to the node) are how commands are typed.
+  Nothing interactive is ever exposed through the `term.` vhost, and
+  no "temporary writable mode" gets added to it — a writable need is
+  served by Lum's side, not by widening the window.
+- **Gates:** identical to `genapi.` — source range (tailnet + home)
+  first, basic auth on top, `no-store` headers. ttyd itself holds no
+  credential and binds loopback only.
+- **Session TTL:** the TTL law caps lane session tokens at 8 h;
+  terminal viewer sessions are shorter — **1 h default** (his to
+  overrule). ttyd has no native idle-timeout flag, so the bound is
+  enforced mechanically: `ttyd-watch-ttl.timer` restarts the
+  `ttyd-watch` glass hourly, dropping every viewer connection. Lum's
+  tmux session is a separate process and survives glass restarts —
+  her work is never interrupted by the bound.
+- **Templates:** `ttyd-watch.service.template`,
+  `ttyd-watch-ttl.service.template`, `ttyd-watch-ttl.timer.template`
+  in this folder; the `term.` vhost in `Caddyfile.template`.
+
+Bring-up (on the node, after step 3 of the bring-up order):
+
+1. Install ttyd on the node (distro package or the upstream release
+   binary); confirm `ttyd --version`.
+2. Lum starts her working session: `tmux new -s lum`. (If the glass
+   ever reports the session missing, Lum simply isn't in a terminal
+   session at that moment — the window shows nothing because there is
+   nothing to watch yet.)
+3. Render the three unit templates (system or user scope, matching
+   the other lane units), install, `systemctl daemon-reload`,
+   `systemctl enable --now ttyd-watch.service ttyd-watch-ttl.timer`.
+4. Render the Caddyfile including the `term.` vhost; `caddy validate`
+   before reload.
+
+On-node validation (all five, in order):
+
+1. `curl -s http://127.0.0.1:7681/` on the node returns the ttyd page;
+   the same port is unreachable from any other interface.
+2. From a tailnet address, `https://term.<domain>` prompts for basic
+   auth and then shows Lum's live session.
+3. **Read-only proof:** type and click in the browser — the session
+   does not react; run `tmux list-clients` on the node and confirm
+   the watch client is flagged read-only.
+4. From a non-allowed source range, the vhost answers 403.
+5. `systemctl list-timers ttyd-watch-ttl.timer` shows the hourly
+   bound armed; force one glass restart
+   (`systemctl start ttyd-watch-ttl.service`) and confirm viewers
+   drop while `tmux ls` shows Lum's session untouched.

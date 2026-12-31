@@ -98,6 +98,32 @@ genapi.__LANE_DOMAIN__ {
 	}
 }
 
+# --- The watch terminal (ttyd, read-only) ------------------------------
+# PURPOSE (the Professor's correction, Dec 30, 2026): the terminal is
+# how he WATCHES Lum work — not a tool handed to him. ttyd runs
+# --readonly and the served command is a read-only tmux attach (-r):
+# no keystroke path exists through this vhost, ever. Interactive
+# terminal work stays Lum-side, on her own routes.
+# Gated exactly like genapi: source range + basic auth; ttyd itself
+# binds loopback only. WebSocket upgrade passes through reverse_proxy
+# natively. Viewer sessions are bounded at 1h (TTL law default for
+# terminal sessions) by the ttyd-watch-ttl timer restarting the glass
+# — NOT by Caddy; Lum's tmux session survives glass restarts.
+term.__LANE_DOMAIN__ {
+	@allowed remote_ip __TAILNET_RANGE__ __HOME_RANGE__
+	# TTL law: the watch surface is never cacheable.
+	header Cache-Control "no-store"
+	handle @allowed {
+		basic_auth {
+			__AUTH_USER__ __AUTH_HASH__
+		}
+		reverse_proxy 127.0.0.1:7681
+	}
+	handle {
+		respond "private lane" 403
+	}
+}
+
 # --- Lane egress façade (future) ---------------------------------------
 # Reserved by the 1:1:1 map (ONE-LANE-INVENTORY.md). Per-service gateway
 # routes get added here ONE service at a time, per the runbook, as each

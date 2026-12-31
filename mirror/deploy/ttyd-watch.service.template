@@ -1,0 +1,53 @@
+# LuHm Lane — systemd unit template for the WATCH terminal (ttyd).
+#
+# PURPOSE (the Professor's correction, Dec 30, 2026): this terminal is
+# NOT a tool handed to him. It is the window he watches Lum's terminal
+# work through — he sees commands and output live and never types.
+# ttyd therefore runs --readonly AND the served command is a read-only
+# tmux attach (-r): the glass passes no keystrokes, ever. Interactive
+# terminal capability stays Lum-side, on her own routes, and never
+# passes through this service or its vhost.
+#
+# bootstrap-vm.sh renders this file by substituting the placeholders
+# below and installing the result as `ttyd-watch.service`:
+#   system unit -> /etc/systemd/system/ttyd-watch.service
+#   user unit   -> ~/.config/systemd/user/ttyd-watch.service
+#     (user installs: delete the User= line — the unit's own user is
+#      the session owner by definition)
+#
+# No secrets appear here or in the rendered unit. Authentication is
+# Caddy's job (source range + basic auth at the term. vhost); ttyd
+# itself binds loopback only and is never reachable off the node.
+#
+# SESSION BOUND: viewer sessions are capped at 1h by the companion
+# ttyd-watch-ttl.timer, which restarts THIS unit (the glass) hourly.
+# Lum's tmux session is a separate process and survives glass restarts
+# untouched — only viewers are dropped. ttyd has no native
+# idle-timeout flag; the restart bound is the mechanism, and 1h is a
+# default the Professor can overrule (TTL law, ONE-LANE-RUNBOOK.md).
+#
+# Placeholders:
+#   __TTYD__      absolute path to ttyd on the node
+#   __TMUX__      absolute path to tmux on the node
+#   __USER__      node user who owns Lum's tmux session (system units)
+#   __TTYDPORT__  ttyd port (default 7681; loopback only)
+#   __SESSION__   tmux session name Lum works in (default lum)
+#   __WANTEDBY__  multi-user.target (system) or default.target (user)
+
+[Unit]
+Description=LuHm Lane — watch terminal (ttyd, read-only; the Professor watches, Lum works)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+ExecStart=__TTYD__ --interface 127.0.0.1 --port __TTYDPORT__ --readonly --max-clients 4 __TMUX__ attach-session -r -t __SESSION__
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+# NOTE: PrivateTmp is deliberately NOT set — the glass must reach
+# Lum's tmux socket (under /tmp/tmux-<uid>) to attach at all.
+
+[Install]
+WantedBy=__WANTEDBY__

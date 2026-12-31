@@ -1,0 +1,19 @@
+# LuHm Lane — timer for the watch terminal's session bound.
+#
+# Restarts the ttyd glass one hour after boot and every hour the glass
+# has been up, so a viewer session is bounded at 1h (TTL law default
+# for terminal sessions, ONE-LANE-RUNBOOK.md — his to overrule: change
+# OnUnitActiveSec to taste). Installed as:
+#   system unit -> /etc/systemd/system/ttyd-watch-ttl.timer
+#   user unit   -> ~/.config/systemd/user/ttyd-watch-ttl.timer
+
+[Unit]
+Description=LuHm Lane — hourly bound on watch-terminal viewer sessions
+
+[Timer]
+OnBootSec=1h
+OnUnitActiveSec=1h
+Unit=ttyd-watch-ttl.service
+
+[Install]
+WantedBy=timers.target
