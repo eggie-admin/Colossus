@@ -1,0 +1,6 @@
+[DEFAULT]
+user=<USER_OCID_FROM_CONSOLE>
+fingerprint=78:26:38:f8:92:fa:09:d3:9d:38:b9:03:ed:8e:c6:c8
+tenancy=<TENANCY_OCID_FROM_CONSOLE>
+region=<HOME_REGION_FROM_CONSOLE>
+key_file=<PATH_TO_PRIVATE_KEY_PEM>

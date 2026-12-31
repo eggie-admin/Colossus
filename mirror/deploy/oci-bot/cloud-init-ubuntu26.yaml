@@ -1,0 +1,186 @@
+#cloud-config
+# Eggie Oracle workhorse — Ubuntu 26 LTS SERVER (Geoffrey, Dec 24 2026;
+# supersedes the Dec 23 Debian 13 spec). Auth chain: HTTPS live login ->
+# token pull (OCI API key) -> eggie-admin with PASSWORDLESS sudo.
+hostname: eggie-oracle
+timezone: America/Detroit
+users:
+  - name: eggie-admin
+    gecos: Eggie Admin
+    groups: [sudo, adm]
+    shell: /bin/bash
+    lock_passwd: true
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFk4arKW10V5cozzuvu/JZPZxXWcsRPKv2eflHkzj/5X hatch
+ssh_pwauth: false
+disable_root: true
+packages:
+  - git
+  - rsync
+  - rclone
+  - curl
+  - jq
+  - openssh-server
+  - ufw
+  - fail2ban
+  - unattended-upgrades
+  - python3
+  - python3-venv
+write_files:
+  - path: /etc/sudoers.d/eggie-admin
+    permissions: "0440"
+    content: |
+      eggie-admin ALL=(ALL) NOPASSWD:ALL
+  - path: /usr/local/sbin/eggie-hardening.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # eggie-hardening — system hardening service payload (Geoffrey, Dec 24 2026:
+      # "after you log in and you put the token in, then you do the system
+      # hardening service that every bot has"). Runs once at first boot via the
+      # eggie-hardening systemd service installed by cloud-init; also runnable
+      # by hand over SSH. Idempotent.
+      set -euo pipefail
+      export DEBIAN_FRONTEND=noninteractive
+
+      # Firewall: deny in, allow out. SSH direct (Geoffrey's terminal route).
+      # Web ports accept ONLY Cloudflare edge ranges — canon: nothing public
+      # without Cloudflare in front (fleet audit fix, 2026-12-25).
+      ufw default deny incoming
+      ufw default allow outgoing
+      ufw allow 22/tcp
+      for cidr in 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32; do
+        ufw allow from "$cidr" to any port 80,443 proto tcp
+      done
+      ufw --force enable
+
+      # SSH: key-only, no root, no passwords
+      mkdir -p /etc/ssh/sshd_config.d
+      cat > /etc/ssh/sshd_config.d/99-eggie-hardening.conf <<'SSHD_EOF'
+      PermitRootLogin no
+      PasswordAuthentication no
+      PubkeyAuthentication yes
+      KbdInteractiveAuthentication no
+      X11Forwarding no
+      SSHD_EOF
+      systemctl restart ssh || systemctl restart sshd || true
+
+      # Intrusion + patch hygiene
+      systemctl enable --now fail2ban || true
+      cat > /etc/apt/apt.conf.d/20auto-upgrades <<'APT_EOF'
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+      APT_EOF
+      systemctl enable --now unattended-upgrades || true
+
+      # Kernel network basics
+      cat > /etc/sysctl.d/99-eggie-hardening.conf <<'SYS_EOF'
+      net.ipv4.conf.all.rp_filter = 1
+      net.ipv4.conf.all.accept_redirects = 0
+      net.ipv6.conf.all.accept_redirects = 0
+      net.ipv6.conf.all.disable_ipv6 = 0
+      net.ipv6.conf.all.accept_ra = 1
+      net.ipv4.tcp_syncookies = 1
+      SYS_EOF
+      sysctl --system >/dev/null || true
+
+      touch /var/lib/eggie-hardening.done
+      echo "eggie-hardening: done $(date -u +%FT%TZ)"
+  - path: /etc/systemd/system/eggie-hardening.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Eggie system hardening service (first boot)
+      After=network-online.target
+      Wants=network-online.target
+      ConditionPathExists=!/var/lib/eggie-hardening.done
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/sbin/eggie-hardening.sh
+      [Install]
+      WantedBy=multi-user.target
+  - path: /usr/local/sbin/eggie-clone.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # eggie-clone — the simple clone-and-align (Geoffrey, Dec 24 2026):
+      # GET + git clone the system from GitHub, align, set up, one pass,
+      # unassisted. LuHm-OS is a PUBLIC repo: plain HTTPS clone, no token
+      # needed on the VM. The VM becomes the steady clone/mirror node so
+      # repo traffic stops leaning on GitHub connections.
+      set -euo pipefail
+      # WARP layer (Geoffrey, Dec 24 2026: "the warp girlie pay attention").
+      # Connection stack of record: SSL -> TLS -> VPN -> WARP, zero trust.
+      # WARP goes in FIRST so the git clone and the VM's steady egress ride
+      # the stack, not a bare direct pipe. Non-fatal by design: if WARP
+      # registration hits an interactive/org step, log it and keep going —
+      # the clone still lands, and WARP status is named in the boot log
+      # for post-launch verification over SSH.
+      if ! command -v warp-cli >/dev/null 2>&1; then
+        curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg || true
+        echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ noble main" > /etc/apt/sources.list.d/cloudflare-client.list || true
+        apt-get update || true
+        apt-get install -y cloudflare-warp || true
+      fi
+      if command -v warp-cli >/dev/null 2>&1; then
+        systemctl enable --now warp-svc || true
+        sleep 3
+        warp-cli --accept-tos registration new || true
+        warp-cli mode warp || true
+        warp-cli --accept-tos connect || true
+        sleep 5
+        echo "eggie-clone: WARP status: $(warp-cli status 2>&1 | head -2)"
+        curl -fsS https://www.cloudflare.com/cdn-cgi/trace | grep -E '^warp=' || echo "eggie-clone: WARP trace check inconclusive at first boot — verify over SSH"
+      else
+        echo "eggie-clone: WARP client not installed at first boot — named wall, verify over SSH"
+      fi
+      REPO_URL="https://github.com/eggie-admin/LuHm-OS.git"
+      DEST="/home/eggie-admin/LuHm-OS"
+      if [ -d "$DEST/.git" ]; then
+        sudo -u eggie-admin git -C "$DEST" pull --ff-only || true
+      else
+        sudo -u eggie-admin git clone "$REPO_URL" "$DEST"
+      fi
+      # MCP service: the repo's own host/mcp server, venv from its
+      # requirements, run as eggie-admin (loopback profile by default;
+      # Cloudflare is the public face when that step is ordered).
+      MCP_DIR="$DEST/host/mcp"
+      sudo -u eggie-admin python3 -m venv "$MCP_DIR/.venv"
+      sudo -u eggie-admin "$MCP_DIR/.venv/bin/pip" install -r "$MCP_DIR/requirements.txt"
+      systemctl daemon-reload
+      systemctl enable --now luhm-mcp.service
+      touch /var/lib/eggie-clone.done
+      echo "eggie-clone: done $(date -u +%FT%TZ)"
+  - path: /etc/systemd/system/eggie-clone.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Eggie clone-and-align service (first boot)
+      After=network-online.target eggie-hardening.service
+      Wants=network-online.target
+      ConditionPathExists=!/var/lib/eggie-clone.done
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/sbin/eggie-clone.sh
+      [Install]
+      WantedBy=multi-user.target
+  - path: /etc/systemd/system/luhm-mcp.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=LuHm MCP service (host/mcp from the LuHm-OS clone)
+      After=network-online.target eggie-clone.service
+      [Service]
+      Type=simple
+      User=eggie-admin
+      WorkingDirectory=/home/eggie-admin/LuHm-OS/host/mcp
+      ExecStart=/home/eggie-admin/LuHm-OS/host/mcp/.venv/bin/python luhmMcpServer.py
+      Restart=on-failure
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now eggie-hardening.service
+  - systemctl enable --now eggie-clone.service
+  - systemctl enable --now fail2ban || true
