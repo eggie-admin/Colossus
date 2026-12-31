@@ -110,6 +110,40 @@ The substrate, whole, as he named it — nothing missing:
    There is no other road in — port 10000 is never opened in any
    firewall, on any interface, ever.
 
+## The VPN fabric — the final spell (ruled Dec 30, 2026 ~23:34)
+
+**"We're just going to do this all VPN."** The Professor's ruling,
+staged in full in [`VPN-FABRIC.md`](VPN-FABRIC.md); the doctrine in
+one breath:
+
+- **No ports open on the home router — ever.** He has a Verizon
+  Wi-Fi router and could open ports on it; he does not want to. Any
+  design that needs a router port-forward is a design to redo.
+- **The service-mesh interconnect is VPN-only.** Node-to-node and
+  device-to-node reach rides the fabric; aligned services bind
+  inside the VPN and are reached through it, never facing the
+  internet. The open VoIP rides it first: Asterisk and the phones
+  speak SIP/RTP inside the fabric (see HEADLESS-SPELLS row 5).
+- **Open implementations only, our own keys.** His word for the edge
+  fabric is WARP; the tunnels are WireGuard / OpenVPN class under
+  our own keys on our own endpoints. All of it lines to the package
+  body — the mesh is Hydra, Apache Friends 2.0 is the body.
+- **Management prefers the VPN.** The `admin.` path above should be
+  reached over the fabric as the preferred road; the NGINX-gated
+  vhost stays as staged, as fallback, not habit.
+- **NGINX public surfaces are unchanged.** The showcase and the
+  gated vhosts stay exactly as designed; the VPN governs
+  service-to-service and management reach, which was never public.
+- **Addressing is the staged cluster range:** `10.77.0.0/24` (the
+  netplan stubs and balancer templates) is the fabric's home range —
+  aligned there, never duplicated here.
+- **The Cloudflare line, conservative side:** WARP is Cloudflare's
+  WireGuard-based service, but this fabric is open protocols under
+  our own keys; a WARP client on a device would not require touching
+  the account's DNS/proxy configuration — and **Cloudflare
+  configuration is never touched** (standing law). Nothing in the
+  fabric reads, needs, or changes any Cloudflare setting.
+
 ## Onboarding a class-A service (one at a time, on his word)
 
 1. **Confirm the class.** Check the service against the inventory map.
