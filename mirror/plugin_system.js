@@ -19,6 +19,14 @@
  * canonical/digest helpers with manifest_pass.js when both are loaded;
  * falls back to its own identical copies standalone.
  *
+ * Canon alignment (Dec 30, 2026): the library pattern is a plugin
+ * CLASS + VARIABLE system, and this module carries that layer below —
+ * LuhmPlugin (the base class), LuhmPlugin.define (plugin classes with
+ * declared variables), LuhmPluginRegistry (the library's plugin
+ * registry). The wire core is unchanged by the class layer: a plugin
+ * class instance encodes through encodePlugin, so its wire is
+ * byte-identical to the plain-function path (and to Python's).
+ *
  * CLI:
  *   node plugin_system.js encode <plugin.json> <wire.txt>
  *   node plugin_system.js decode <wire.txt> <plugin.json>
@@ -171,6 +179,125 @@
     return validatePluginManifest(obj);
   }
 
+  /* ------------------------------------------------------------------
+   * The library plugin-class layer — the LuHm-OS library pattern.
+   *
+   * In the library, a plugin is a class: LuhmPlugin.define takes the
+   * plugin's declared VARIABLES (the manifest fields, minus the
+   * computed digest) and returns a plugin class; the registry holds
+   * the classes under their plugin ids. An instance is constructed
+   * with variable overrides merged over its class's declared
+   * variables — the jQuery defaults pattern — and its manifest is
+   * built and validated by the wire core above. Declared variables
+   * are units: an override replaces a variable whole (entry_points
+   * and sot are never deep-merged), and class variables are cloned
+   * per instance, never mutated through one.
+   * ------------------------------------------------------------------ */
+
+  var VARIABLES = ["id", "name", "seat", "kind", "version",
+                   "entry_points", "capabilities", "sot"];
+
+  function cloneValue(v) {
+    if (v === null || typeof v !== "object") return v;
+    return JSON.parse(JSON.stringify(v));
+  }
+
+  function mergeVariables(base, overrides) {
+    var out = {};
+    [base, overrides].forEach(function (src) {
+      if (!src) return;
+      Object.keys(src).forEach(function (k) { out[k] = cloneValue(src[k]); });
+    });
+    return out;
+  }
+
+  function classNameFor(id) {
+    var parts = String(id).split("-").filter(function (p) { return p; });
+    return parts.map(function (p) {
+      return p.charAt(0).toUpperCase() + p.slice(1);
+    }).join("") + "Plugin";
+  }
+
+  function LuhmPlugin(overrides) {
+    var declared = (this.constructor && this.constructor.pluginVariables) || {};
+    this.variables = mergeVariables(declared, overrides || {});
+    this.manifest = buildPluginManifest(this.variables);
+  }
+  LuhmPlugin.VARIABLES = VARIABLES;
+  LuhmPlugin.pluginVariables = {};
+  LuhmPlugin.prototype.get = function (name) {
+    return this.variables[name];
+  };
+  LuhmPlugin.prototype.toManifest = function () {
+    return this.manifest;
+  };
+  LuhmPlugin.prototype.digest = function () {
+    return this.manifest.sha256;
+  };
+  LuhmPlugin.prototype.encode = function () {
+    return encodePlugin(this.manifest);
+  };
+
+  LuhmPlugin.define = function (variables) {
+    var declared = mergeVariables({}, variables || {});
+    // Fail closed at define time: the declared variables must already
+    // build a valid manifest — a class that cannot instantiate is
+    // never handed out.
+    buildPluginManifest(mergeVariables({}, declared));
+    function PluginClass(overrides) {
+      LuhmPlugin.call(this, overrides);
+    }
+    PluginClass.prototype = Object.create(LuhmPlugin.prototype);
+    PluginClass.prototype.constructor = PluginClass;
+    PluginClass.pluginVariables = declared;
+    PluginClass.pluginId = declared.id;
+    PluginClass.pluginClass = classNameFor(declared.id);
+    return PluginClass;
+  };
+
+  function LuhmPluginRegistry() {
+    this.classes = {};
+  }
+  LuhmPluginRegistry.prototype.register = function (klass) {
+    if (typeof klass !== "function" ||
+        !(klass.prototype instanceof LuhmPlugin) ||
+        typeof klass.pluginId !== "string" || !klass.pluginId) {
+      throw new PluginError(
+        "register expects a plugin class from LuhmPlugin.define");
+    }
+    this.classes[klass.pluginId] = klass;
+    return klass;
+  };
+  LuhmPluginRegistry.prototype.define = function (variables) {
+    return this.register(LuhmPlugin.define(variables));
+  };
+  LuhmPluginRegistry.prototype.fromManifest = function (manifest) {
+    validatePluginManifest(manifest);
+    var vars = {};
+    VARIABLES.forEach(function (k) { vars[k] = manifest[k]; });
+    return this.define(vars);
+  };
+  LuhmPluginRegistry.prototype.has = function (id) {
+    return Object.prototype.hasOwnProperty.call(this.classes, id);
+  };
+  LuhmPluginRegistry.prototype.get = function (id) {
+    if (!this.has(id)) {
+      throw new PluginError("no plugin class registered as " + id);
+    }
+    return this.classes[id];
+  };
+  LuhmPluginRegistry.prototype.list = function () {
+    return Object.keys(this.classes).sort();
+  };
+  LuhmPluginRegistry.prototype.create = function (id, overrides) {
+    var Klass = this.get(id);
+    return new Klass(overrides);
+  };
+
+  // The library's own plugin registry — the shelf the plugin classes
+  // register on, beside the pass on the library namespace.
+  var plugins = new LuhmPluginRegistry();
+
   var api = {
     SCHEMA: SCHEMA,
     KINDS: KINDS,
@@ -179,6 +306,11 @@
     validatePluginManifest: validatePluginManifest,
     encodePlugin: encodePlugin,
     decodePlugin: decodePlugin,
+    VARIABLES: VARIABLES,
+    classNameFor: classNameFor,
+    LuhmPlugin: LuhmPlugin,
+    LuhmPluginRegistry: LuhmPluginRegistry,
+    plugins: plugins,
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;

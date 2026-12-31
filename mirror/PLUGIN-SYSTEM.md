@@ -7,7 +7,8 @@ swapping AI manifests." Modules: [`plugin_system.py`](plugin_system.py)
 + [`plugin_system.js`](plugin_system.js), riding on
 [`manifest_pass.py`](manifest_pass.py) + [`manifest_pass.js`](manifest_pass.js).
 Tests: `test_plugin_system.py` (14/14), `test_cross_impl.py` (5/5),
-`test_manifest_pass.py` (6/6) — run all three with `npm test`.*
+`test_manifest_pass.py` (6/6), `test_plugin_classes.js` (5/5) — run
+all four with `npm test`.*
 
 ## The four layers, in plain terms
 
@@ -73,6 +74,49 @@ directions, both manifest kinds, in `test_cross_impl.py` — including
 tamper rejection across the boundary). The widget servlet layer can
 therefore declare and carry plugins in the same contract the Python
 authority enforces, with no translation dialect.
+
+## Library alignment (Dec 30, 2026)
+
+A canon-alignment pass over this system, the same night it was built.
+Canon describes the LuHm-OS JavaScript library's plugin system as a
+**plugin class + variable system** — the mutated jQuery pattern:
+plugins are *classes* registered on the library, and a class declares
+its *variables* once. The first build's JS was a flat function module
+that only gestured at that pattern. It is aligned now:
+
+- **`plugin_system.js` carries the class layer.** `LuhmPlugin` is the
+  base class; `LuhmPlugin.define(variables)` returns a plugin class
+  whose declared variables are the manifest fields (`id`, `name`,
+  `seat`, `kind`, `version`, `entry_points`, `capabilities`, `sot`);
+  `LuhmPluginRegistry` is the library's registry of plugin classes,
+  and `fromManifest` registers a class from any validated manifest —
+  all six registry plugins register as classes this way. Instances
+  are constructed with overrides merged over the class's declared
+  variables (the jQuery defaults pattern; variables are units,
+  replaced whole, cloned per instance). The wire core is untouched:
+  an instance encodes through `encodePlugin`, and the full battery
+  re-ran green after the refactor — manifest 6/6, plugin 14/14,
+  cross-implementation 5/5 with wires still byte-identical, plus the
+  new class-layer test (`test_plugin_classes.js`, 5/5).
+- **The npm surface matches.** `package.json` now declares `main`
+  and `exports` (`.` → the plugin system, `./manifest-pass`,
+  `./plugin-system`), so the package resolves the way canon says the
+  library is consumed, and `npm test` runs all four suites.
+- **Terminology checked, no drift found.** Pass, plugin manifest,
+  registry, and swap name the same things in canon, this spec, the
+  code, and the term book; nothing was renamed.
+- **Registry completeness — a noted gap, deliberately not a schema
+  change.** The six manifests carry no explicit class-name or
+  variables fields on the wire. Canon locates the class/variable
+  system in the *library layer*, so the class identity is a
+  deterministic derivation from the manifest there (class name from
+  the plugin id — `dice-3d` → `Dice3dPlugin`; declared variables =
+  the manifest fields), and `luhm.plugin/1` is unchanged: extending
+  it would alter every manifest's digest and void the six SoT-signed
+  registrations for a field the wire never needed. If a future canon
+  ruling wants class identity on the wire, that is a `luhm.plugin/2`
+  act with re-registration — recorded here as the open gap, dated
+  Dec 30, 2026, not silently closed.
 
 ## The first registry entries
 

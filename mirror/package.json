@@ -3,14 +3,21 @@
   "engines": {
     "node": ">=18"
   },
+  "exports": {
+    ".": "./plugin_system.js",
+    "./manifest-pass": "./manifest_pass.js",
+    "./plugin-system": "./plugin_system.js"
+  },
+  "main": "plugin_system.js",
   "name": "@luhm/mirror-tools",
   "private": true,
   "scripts": {
     "minify:note": "echo 'Toy minification runs on the node via npx terser (oracle-vm cloud-init: /usr/local/bin/luhm-minify.sh). Sources stay outside the web root; only minified builds are served.'",
     "manifest:test": "python3 test_manifest_pass.py",
     "plugin:test": "python3 test_plugin_system.py",
+    "plugin:test:js": "node test_plugin_classes.js",
     "cross:test": "python3 test_cross_impl.py",
-    "test": "python3 test_manifest_pass.py && python3 test_plugin_system.py && python3 test_cross_impl.py",
+    "test": "python3 test_manifest_pass.py && python3 test_plugin_system.py && python3 test_cross_impl.py && node test_plugin_classes.js",
     "stream": "python3 service/stream_server.py",
     "stream:check": "python3 -m py_compile service/stream_server.py",
     "deploy:bootstrap": "bash deploy/bootstrap-lane.sh",
