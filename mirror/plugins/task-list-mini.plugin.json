@@ -1,0 +1,21 @@
+{
+  "schema": "luhm.plugin/1",
+  "id": "task-list-mini",
+  "name": "Task List Mini — the glance",
+  "seat": "lum",
+  "kind": "widget",
+  "version": "1.0.0",
+  "entry_points": {
+    "javascript": "git:Colossus/widgets/task-list-mini.html"
+  },
+  "capabilities": [
+    "task:list",
+    "glance:mini",
+    "state:persist"
+  ],
+  "sot": {
+    "ref": "sot:hexRegistry/4a52ef77ebe5fce98fd1a52dbdc6655587bcdec4f3ae3be913d24f5fbbb92f5d",
+    "sigHex": "00ab702e4a63880383cb391df61ac766ff1441dcc2fe2e30b47e3dca9886bd1ee3ffc5f703e17c83b69c75817434580ce35b28e0cf49686029bd4c59dc7529fbe668019a7615b19b65c97486d97ae2923326af92fb3c31ffbf69f944977f7830f20afe136cff0944bc3abf116b1b510eabb4df197909f24b326250a6cfd3c8591755864e"
+  },
+  "sha256": "bc99873f08babdd3e2574876a128b5c2245fcd74b400c6ab8f9aa9dd2c18131d"
+}

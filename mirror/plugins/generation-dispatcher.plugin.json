@@ -1,0 +1,21 @@
+{
+  "schema": "luhm.plugin/1",
+  "id": "generation-dispatcher",
+  "name": "ComfyUI generation dispatcher",
+  "seat": "local-ai",
+  "kind": "generation",
+  "version": "0.2.0",
+  "entry_points": {
+    "python": "git:Colossus/mirror/generation/comfyui/dispatcher/dispatch.py"
+  },
+  "capabilities": [
+    "generation:dispatch",
+    "comfyui:prompt",
+    "ceiling:enforce"
+  ],
+  "sot": {
+    "ref": "sot:hexRegistry/ce70642db749434fae74ac92f59d01255b6743d34c918e13b4e2f2ccc909191d",
+    "sigHex": "012f83b72431aa5095bdff78c86f9d6816cdedc246191c8c5522486042527e58bb35871c002acc894aef2ad7e1d2f3bc43b671287543620844a25fca81d222132b9800cda80a3a2f2f82f53c482ea147c865b31e8550b4219a89298e323ab4f66b2d572e4661d46cbbd6adab74d7df1cc874f7cefa79ccec97c698c2867ebfc3a58dafe2"
+  },
+  "sha256": "ea8bd858073ded9eae135eaf08a8665d26ef2819cac6a53ad1844c8784f35a23"
+}

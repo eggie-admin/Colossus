@@ -1,0 +1,21 @@
+{
+  "schema": "luhm.plugin/1",
+  "id": "mirror-stream",
+  "name": "LuHm Mirror — custom stream server",
+  "seat": "local-ai",
+  "kind": "service",
+  "version": "0.2.0",
+  "entry_points": {
+    "python": "git:Colossus/mirror/service/stream_server.py"
+  },
+  "capabilities": [
+    "stream:serve",
+    "hub:serve",
+    "widget:shim-inject"
+  ],
+  "sot": {
+    "ref": "sot:hexRegistry/aeaebe6b6b2fcca4927224beec0b5712feb777c5238cbf13dfb8523e751f81c1",
+    "sigHex": "00eef43486f905c69b17226445a2f3f678ab83039370e32cea7698b00e38b1811dfee15a6d27f4981ad74a1bee8038b13063481396404a8ddb2398030ed5f01a463c018f39a3fe3fba28c5c861778e32280a9c220caaa8bb3afd2481470647bcbc5c2b3d18d456e86a94a079fbbac40ee7099b0852441cd96e0c606d13bc84507170d0b0"
+  },
+  "sha256": "9c23a47142d8d05e343d99b76838238d259765e40e74f3effaccd2a6159aea27"
+}

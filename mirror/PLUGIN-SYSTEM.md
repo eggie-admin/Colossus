@@ -1,0 +1,139 @@
+# The Plugin System — the witching hour's spine
+
+*Wed Dec 30, 2026. Built from the ground up on the proven manifest
+pass, at Geoffrey's definition: "a plug in system with AI JSON base 64
+logic, SQL, Python, JavaScript as well as enterprise approach to
+swapping AI manifests." Modules: [`plugin_system.py`](plugin_system.py)
++ [`plugin_system.js`](plugin_system.js), riding on
+[`manifest_pass.py`](manifest_pass.py) + [`manifest_pass.js`](manifest_pass.js).
+Tests: `test_plugin_system.py` (14/14), `test_cross_impl.py` (5/5),
+`test_manifest_pass.py` (6/6) — run all three with `npm test`.*
+
+## The four layers, in plain terms
+
+**1. The pass (how seats talk).** Any seat handing work to any other
+seat sends a *manifest*: a small JSON object (schema `luhm.manifest/1`),
+carried as standard Base64 of its canonical encoding, digest-verified
+on receipt, aligned to SQL by pointers + sigHex only. That layer was
+already built and proven; the plugin system does not touch it — it
+builds on it. (Full contract: [MANIFEST-PASS.md](MANIFEST-PASS.md).)
+
+**2. The plugin manifest (how a thing declares itself).** Everything
+the mesh loads as a unit — a sealed widget toy, a lane service, a bot,
+a generation step — carries a *plugin manifest* (schema
+`luhm.plugin/1`): its id, name, owning seat, kind (`widget`, `service`,
+`bot`, `generation`), semver version, Python and/or JavaScript entry
+points (lane references, never payloads), its capabilities, and its
+**SoT pointer + sigHex** — the ECDSA receipt the SQL source of truth
+holds for it. The field set is strict: an unknown field, a bad kind, a
+bad version, a malformed receipt, or a digest that doesn't match the
+bytes each reject the manifest whole. Fail closed, always.
+
+**3. The registry (SQL is the authority).** Plugin manifests are
+registered in the SQL source of truth (`luhm-dev/luhm-sot.db`) through
+`luhm_admin.py register-hex` — the only write path — as pointer +
+sigHex + one-line summary, never a payload, never a secret. Each
+registration is an ECDSA-signed candidate-state statement (Tier-3 SHA
+key, P-521/SHA-512; statements and signatures live in
+`~/workspace/luhm-dev/plugin-system-2026-12-30-sigs/`). A local index,
+[`plugins/registry.json`](plugins/registry.json), mirrors what the SoT
+holds so a node can check a plugin fast; the index is a cache of the
+authority, never a second authority. (One shaping note: the
+hexRegistry `kind` column only allows ECDSA_RECEIPT / SSL_CERT /
+FIRMWARE_DRIVER / OTHER, so plugin receipts register as OTHER with the
+pointer naming them as plugin manifests.)
+
+**4. The swap (how seats hand plugins to each other).** When seat A
+gives a plugin to seat B, A sends a *swap package*: a pass envelope
+(task: `plugin swap: <id>@<version>`, with a payload ref naming the
+plugin and carrying its digest) plus the plugin manifest itself, both
+on the Base64 wire. B accepts only if **all** of these hold, in order:
+
+1. the envelope decodes and its digest verifies;
+2. the plugin manifest decodes, validates, and its digest verifies;
+3. the envelope vouches for exactly these plugin bytes (id + digest);
+4. the plugin's sigHex is present in the SoT under a pointer that
+   names this plugin — authority comes from SQL, never from the wire;
+5. the version is not a downgrade against the registry.
+
+Every attempt — accept or reject — writes one line to the swap audit
+log (sender, receiver, plugin, version, digest, verdict, reason). On
+the node the log lives in run space under the lane TTL law
+(`deploy/ONE-LANE-RUNBOOK.md`). Acceptance is the Python authority's
+job, next to the registry; the JavaScript layer declares, encodes,
+decodes, and verifies digests, but does not accept swaps.
+
+## The JavaScript counterpart
+
+`manifest_pass.js` and `plugin_system.js` are Node, standard library
+only, and speak the identical wire: a manifest encoded by JavaScript
+is **byte-identical** to the same manifest encoded by Python, and each
+implementation decodes and verifies the other's output (proven both
+directions, both manifest kinds, in `test_cross_impl.py` — including
+tamper rejection across the boundary). The widget servlet layer can
+therefore declare and carry plugins in the same contract the Python
+authority enforces, with no translation dialect.
+
+## The first registry entries
+
+Registered Dec 30, 2026, generated from their actual files (statement
+per plugin signs the SHA-256 of the real artifact bytes):
+
+| Plugin | Kind | Seat | Version | Wraps |
+|---|---|---|---|---|
+| `dice-3d` | widget | lum | 1.0.0 | `widgets/dice-3d.html` — Boss Dice, the white d20 |
+| `task-list` | widget | lum | 1.0.0 | `widgets/task-list.html` — the handwritten sheet |
+| `task-list-mini` | widget | lum | 1.0.0 | `widgets/task-list-mini.html` — the glance variant |
+| `mirror-stream` | service | local-ai | 0.2.0 | `mirror/service/stream_server.py` — the custom stream |
+| `generation-dispatcher` | generation | local-ai | 0.2.0 | `mirror/generation/comfyui/dispatcher/dispatch.py` |
+
+(Node-service versions are their package home's version — the mirror
+package, `@luhm/mirror-tools` 0.2.0; the toys are at their first sealed
+version.) Regenerate or extend the registry with
+`python3 plugins/build_registry.py`.
+
+## The substrate it rides on
+
+The stack the Professor named for this system, and how the pieces
+above sit on it:
+
+- **JavaScript library:** a jQuery-based **LuHm-OS JavaScript library**
+  (our mutated JS library) plus a **CDN JavaScript library served on
+  Cloudflare**. The JS counterparts here are written to that pattern:
+  plain, dependency-free modules that load as CommonJS under npm *and*
+  as browser globals (`window.LuhmManifestPass`, `window.LuhmPluginSystem`)
+  under a CDN-style script tag, so they can be folded into the LuHm-OS
+  library and served from the CDN shelf without a build step. Digest
+  work runs on node:crypto; a bare browser defers verification to the
+  node servlet layer, because the pass is a synchronous contract and
+  SubtleCrypto is async-only.
+- **Custom little server apps:** **HTML5 + NGINX** — the sealed toys
+  are the HTML5 face; the mirror stream and the lane's proxy templates
+  (`deploy/`) are the serving layer they ride on.
+- **Backend:** **Python + NPM** — Python is the authority (registry,
+  swaps, the stream, the dispatcher); this package's `package.json`
+  is the npm home, and the test battery runs through it (`npm test`).
+- **Package home:** **a Space holds the NPM files** — the npm package
+  for the widget system lives in its Space, the sanest shelf for it.
+- **Encapsulation:** **Gradle** on the APK side (the LuHm Shell /
+  Toy Box packaging route) and **uv** on the Python side — a plugin's
+  Python entry point ships as a uv-packaged unit, its widget face as
+  part of the Gradle-built shell.
+- **Storage:** everything is stored on **Google Drive**, the file
+  server feeding the workspace; Git is the control plane over it.
+- **Distribution — the auto-install fast path:** a plugin travels
+  **Drive → workspace → widget system**: the manifest and its artifact
+  land from the Drive shelf into the GitHub workspace, the manifest is
+  registered (or its existing registration verified) in the SoT, and
+  the widget system can then load it by manifest — the swap protocol
+  above is the same motion between seats. No hand-carried installs:
+  if it isn't in the registry, it doesn't load.
+
+## What a new plugin does
+
+1. Ship the artifact (toy HTML, service, bot, dispatcher step).
+2. Add its row to `plugins/build_registry.py` — facts from its files.
+3. Run the builder: statement signed, manifest generated, SoT
+   registration made, index regenerated.
+4. From then on it can be swapped between seats under the protocol
+   above, and the swap audit remembers every hand it passed through.

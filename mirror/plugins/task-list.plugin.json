@@ -1,0 +1,21 @@
+{
+  "schema": "luhm.plugin/1",
+  "id": "task-list",
+  "name": "Task List — the handwritten sheet",
+  "seat": "lum",
+  "kind": "widget",
+  "version": "1.0.0",
+  "entry_points": {
+    "javascript": "git:Colossus/widgets/task-list.html"
+  },
+  "capabilities": [
+    "task:list",
+    "state:persist",
+    "widget:overlay"
+  ],
+  "sot": {
+    "ref": "sot:hexRegistry/1d9ff5f0c553199b132c04501b5e8bc0f02333aa1be9c84a1886c9382b2eaf02",
+    "sigHex": "00368c15df48c082c6a81d1bd0658b6d7b83edbbdb72108fdd0ecdf9c25b6dc582651cc08634e9399fff494d484148d68f6780740ed9a17ac1fc0ed4dd8c8ec26960009eff4f630cdb9225abced6341851f411197b873026087d575bc36f74fe48c6368e17ac9fcd350a6b37bafb4ce6eced11025ae144ad8c950590f65f77df4bce0fd7"
+  },
+  "sha256": "3e940f80f37ccffc6fc2c7f424c51cf1698b4eaffe8d81f92ee25d41e8e64353"
+}

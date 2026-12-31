@@ -1,0 +1,20 @@
+{
+  "schema": "luhm.plugin/1",
+  "id": "dice-3d",
+  "name": "Boss Dice — the white d20",
+  "seat": "lum",
+  "kind": "widget",
+  "version": "1.0.0",
+  "entry_points": {
+    "javascript": "git:Colossus/widgets/dice-3d.html"
+  },
+  "capabilities": [
+    "dice:roll-d20",
+    "widget:overlay"
+  ],
+  "sot": {
+    "ref": "sot:hexRegistry/32696fbff4679ffb8bda3904b7f48876557797384340b6afb3a519093882aa29",
+    "sigHex": "002aa379fcfa8a829ca7588d3a2de86056988b61190f65b0ea7b08231e3d194e342e13c15e78444da27a4974e66a0aec495986ffa78896e380e983aff0c61cca43a201431d3835509dd3f1062f723b9eba4e71e32e30562c236a0cee3feac673e4efbca9dc5ac25381fac5bed1230350b644779c9df37fad2d5c525b5473f832a585c9bd"
+  },
+  "sha256": "9b7f5dedec9ef6f61e0265336c6141ac8ddd25fbcd31e2c90ef2409e7782f330"
+}

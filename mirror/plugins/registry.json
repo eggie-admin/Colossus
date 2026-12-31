@@ -1,0 +1,42 @@
+{
+  "schema": "luhm.plugin-registry/1",
+  "generated": "2026-12-30",
+  "authority": "SQL source of truth (luhm-sot.db hexRegistry, via luhm_admin.py register-hex)",
+  "plugins": {
+    "dice-3d": {
+      "version": "1.0.0",
+      "sigHex": "002aa379fcfa8a829ca7588d3a2de86056988b61190f65b0ea7b08231e3d194e342e13c15e78444da27a4974e66a0aec495986ffa78896e380e983aff0c61cca43a201431d3835509dd3f1062f723b9eba4e71e32e30562c236a0cee3feac673e4efbca9dc5ac25381fac5bed1230350b644779c9df37fad2d5c525b5473f832a585c9bd",
+      "sot_ref": "sot:hexRegistry/32696fbff4679ffb8bda3904b7f48876557797384340b6afb3a519093882aa29",
+      "manifest_ref": "git:Colossus/mirror/plugins/dice-3d.plugin.json",
+      "artifact_sha256": "cdf413bb9306ee07930378652cb8dfd449c0c25ee098251741d153f7f4d74511"
+    },
+    "task-list": {
+      "version": "1.0.0",
+      "sigHex": "00368c15df48c082c6a81d1bd0658b6d7b83edbbdb72108fdd0ecdf9c25b6dc582651cc08634e9399fff494d484148d68f6780740ed9a17ac1fc0ed4dd8c8ec26960009eff4f630cdb9225abced6341851f411197b873026087d575bc36f74fe48c6368e17ac9fcd350a6b37bafb4ce6eced11025ae144ad8c950590f65f77df4bce0fd7",
+      "sot_ref": "sot:hexRegistry/1d9ff5f0c553199b132c04501b5e8bc0f02333aa1be9c84a1886c9382b2eaf02",
+      "manifest_ref": "git:Colossus/mirror/plugins/task-list.plugin.json",
+      "artifact_sha256": "fac9dc15bd2e70fdf22744291ebeb0246d8c68280a341edd791ae6f598ab28cb"
+    },
+    "task-list-mini": {
+      "version": "1.0.0",
+      "sigHex": "00ab702e4a63880383cb391df61ac766ff1441dcc2fe2e30b47e3dca9886bd1ee3ffc5f703e17c83b69c75817434580ce35b28e0cf49686029bd4c59dc7529fbe668019a7615b19b65c97486d97ae2923326af92fb3c31ffbf69f944977f7830f20afe136cff0944bc3abf116b1b510eabb4df197909f24b326250a6cfd3c8591755864e",
+      "sot_ref": "sot:hexRegistry/4a52ef77ebe5fce98fd1a52dbdc6655587bcdec4f3ae3be913d24f5fbbb92f5d",
+      "manifest_ref": "git:Colossus/mirror/plugins/task-list-mini.plugin.json",
+      "artifact_sha256": "4654d8bc26cc20cebfe21d31cdf651cb710dae1de600035d70381ea3d20ced18"
+    },
+    "mirror-stream": {
+      "version": "0.2.0",
+      "sigHex": "00eef43486f905c69b17226445a2f3f678ab83039370e32cea7698b00e38b1811dfee15a6d27f4981ad74a1bee8038b13063481396404a8ddb2398030ed5f01a463c018f39a3fe3fba28c5c861778e32280a9c220caaa8bb3afd2481470647bcbc5c2b3d18d456e86a94a079fbbac40ee7099b0852441cd96e0c606d13bc84507170d0b0",
+      "sot_ref": "sot:hexRegistry/aeaebe6b6b2fcca4927224beec0b5712feb777c5238cbf13dfb8523e751f81c1",
+      "manifest_ref": "git:Colossus/mirror/plugins/mirror-stream.plugin.json",
+      "artifact_sha256": "3e1f047416400282817a77c1cb1fe738c83abe4b510bafb922d2f97d985927f0"
+    },
+    "generation-dispatcher": {
+      "version": "0.2.0",
+      "sigHex": "012f83b72431aa5095bdff78c86f9d6816cdedc246191c8c5522486042527e58bb35871c002acc894aef2ad7e1d2f3bc43b671287543620844a25fca81d222132b9800cda80a3a2f2f82f53c482ea147c865b31e8550b4219a89298e323ab4f66b2d572e4661d46cbbd6adab74d7df1cc874f7cefa79ccec97c698c2867ebfc3a58dafe2",
+      "sot_ref": "sot:hexRegistry/ce70642db749434fae74ac92f59d01255b6743d34c918e13b4e2f2ccc909191d",
+      "manifest_ref": "git:Colossus/mirror/plugins/generation-dispatcher.plugin.json",
+      "artifact_sha256": "742b12c1cea73948e3991e62e876ae997bcae65cdf09edc4d667458258a6f0db"
+    }
+  }
+}
