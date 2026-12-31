@@ -15,6 +15,7 @@ A house fork of Blender (`eggie-admin/blender`, forked Dec 31, 2026, verified) c
 2. **Source patches only where addons can't reach** (custom keymaps/splash/branding, any operator that must be core). Kept minimal and documented per patch, so upstream merges stay cheap.
 3. **Deploy target: the Oracle VM** (when provisioned) as the render/mutation node — the VM does the work, GitHub holds the code, per the standing architecture. GPU node joins it for the heavy passes when it exists.
 4. Blender CLI production (the existing skill) is the operating pattern: headless, scripted, proof-rendered — the house build extends it, never replaces it.
+5. **Headless and terminal-driven on any remote service** (Professor, ~04:00): no GUI on the wire, ever — the house build runs from the terminal on a minimal Ubuntu install; the VM's Ubuntu 26 image is the reference target. If a step needs a GUI, it's the wrong step.
 
 ## State
 - Fork: LIVE (eggie-admin/blender, isFork verified Dec 31, 2026).
