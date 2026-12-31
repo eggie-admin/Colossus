@@ -33,6 +33,9 @@ Blue Mage model requires.
 | 7 | **Strict SQL** | MariaDB (distro) | — | GPL-2.0 (distro) | `mariadb.service` | Distro-native; no hunt. Hardened by the DevSec role from our fork (`eggie-admin/ansible-collection-hardening`), sealed step `install-mariadb.sh`. |
 | 8 | **Certificates** | certbot (distro) | — | Apache-2.0 (distro) | `certbot.timer` | Distro-native; no hunt. Signs off at NGINX per the template header; Let's Encrypt only. |
 | 9 | **VM backend manager** (`admin.` → the website that runs the node's back end) | Webmin (vendor apt repo — `download.webmin.com/download/repository`) | — (apt-shaped vendor case, no GitHub fork) | GPL-3.0 family | `webmin.service` (miniserv) | **Adopted Dec 30, 2026 ~23:08 (PROPOSED).** Miniserv binds **127.0.0.1:10000 only**, its own TLS off; **NGINX fronts it** on the gated `admin.` vhost (source range + basic auth + no-store, certbot TLS at NGINX) — his experience: replacing miniserv outright worked worse than miniserv and the front server working together. Manages MariaDB / Python / uv / Gradle once the VM stands. Bring-up: runbook, "Webmin bring-up". |
+| 10 | **VPN tunnels** (the fabric's open-protocol links) | OpenVPN (distro) — named by the Professor for the comms stack, Dec 31, 2026 ~00:00 | — | GPL-2.0 (distro) | `openvpn.service` | **Added Dec 31, 2026** (comms-stack consolidation, `VPN-FABRIC.md`). Distro-native; no hunt. WireGuard stands beside it in the fabric ruling — OpenVPN is the member he named when the whole pipeline was spoken. Tunnels under our own keys; binds inside the fabric addressing (`10.77.0.0/24`). |
+| 11 | **TLS / crypto plumbing** | OpenSSL (distro) | — | Apache-2.0 (distro) | — (library + toolkit, no daemon) | **Added Dec 31, 2026** for completeness: the plumbing under certbot + NGINX, and the `openssl` CLI the bootstrap already uses (basic-auth hash, `bootstrap-lane.sh`). Not a spell to summon — the ground the TLS spells stand on. |
+| 12 | **File movement (service accounts)** | SFTP — the SSH service's file subsystem (distro OpenSSH) | — | BSD-style (distro) | — (subsystem of the node's SSH service, no separate unit) | **Added Dec 31, 2026.** Named for the service accounts that need a shell-shaped door. The sync doctrine governs first and is unchanged: repositories and bulk movement move by **rsync/rclone, never hand-upload** — SFTP is a named surface, not a replacement road. |
 
 ## Runner-ups and honest notes
 
@@ -89,3 +92,12 @@ Blue Mage model requires.
 eleventh service — the summon list now stands at **13 units**
 (11 services + 2 timers). The altar-prep proof's count stands as
 written for its moment; this note is the delta, not a rewrite.*
+
+*Comms-stack annotation, Dec 31, 2026 ~00:00: rows 10–12 added by
+the Professor's whole-pipeline consolidation (see `VPN-FABRIC.md`,
+"Comms stack — the whole pipeline"). OpenVPN adds `openvpn.service`
+to the summon list — **14 units** (12 services + 2 timers) when the
+fabric builds. OpenSSL is plumbing (no unit) and SFTP is a subsystem
+of the node's SSH service (no separate unit), so neither moves the
+count. As with the note above: a dated delta, not a rewrite of any
+earlier count.*

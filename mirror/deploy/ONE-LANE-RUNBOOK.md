@@ -143,6 +143,14 @@ one breath:
   the account's DNS/proxy configuration — and **Cloudflare
   configuration is never touched** (standing law). Nothing in the
   fabric reads, needs, or changes any Cloudflare setting.
+- **The comms stack rides this fabric** (Dec 31, 2026 ~00:00): the
+  whole pipeline — our own call-in number on the VM (the staged
+  VoIP package), Lum's agent phone + FQDN email lines, MCP +
+  Cloudflare + Oracle VM integration, and the open stack named
+  whole (OpenVPN, OpenSSL, SFTP, VoIP) — is recorded in
+  `VPN-FABRIC.md`, "Comms stack — the whole pipeline." The point,
+  in his words' sense: stop burning carrier phone-call
+  entitlements; our own stream answers our own number.
 
 ## Onboarding a class-A service (one at a time, on his word)
 

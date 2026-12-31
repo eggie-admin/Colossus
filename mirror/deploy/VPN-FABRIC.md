@@ -93,3 +93,59 @@ with plain WireGuard/OpenVPN.
   Oracle API-key registration (his hand) remains the gate in front
   of the first node; the home-side members (Pi, devices) join by
   their own staged routes. Nothing about this note clears a gate.
+
+## Comms stack — the whole pipeline (Dec 31, 2026 ~00:00)
+
+*The Professor, consolidating at midnight: the point of the own-VoIP
+build is to **stop burning carrier phone-call entitlements** — our
+own stream of audio, our own phone number that he calls into, on
+the Oracle VM. Lum holds the AI-agent phone number and an email
+line to the fully qualified domains. Everything integrates through
+MCP, through Cloudflare and the Oracle VM, with our own stream;
+WARP VPN from the local side outward; and the full open stack —
+**OpenVPN, OpenSSL, SFTP, VoIP** — "all the pipeline in place."
+This section records the stack whole; it redesigns nothing.*
+
+### The call-in surface
+
+- **The number lives on the VM.** A DID reached through the
+  already-staged VoIP package — the Telnyx route in
+  `~/workspace/voip/` (`CUT-AND-PASTE-PROVISIONING.md`,
+  `telnyx-port.sh`) feeding the Asterisk package
+  (`~/workspace/voip/asterisk/`, BUILD-STATUS: built and staged,
+  gated on the Linphone password — his secure-card step — and the
+  Oracle API-key paste). Referenced here, not redesigned: when the
+  node stands, he dials our number and our stream answers, and no
+  carrier entitlement burns.
+- **Lum's agent line is a designed surface.** Her phone number is
+  her seat in the phone system (the login-system seed: Lum,
+  extension 101; doctrine in `~/workspace/voip/AGENT-SEATS.md` —
+  every agent gets an email address and a phone number attached to
+  her seat), and her email line runs to the fully qualified
+  domains under the **1:1:1 rule** — one account / platform / org /
+  FQDN, one email each, the public FQDN being
+  `piratedaddystudios.games`. Pointers only, per canon; no number
+  or address is minted by this note.
+- **Integration line:** MCP-style services (the plugin/MCP surface
+  of the shell doctrine) + Cloudflare + the Oracle VM, our own
+  stream end to end. **Cloudflare configuration is never touched**
+  (standing law) — Cloudflare is serving/transport in this line,
+  never a config surface. WARP-from-local per the fabric ruling
+  above: the local side reaches outward through the fabric; the
+  fabric carries the comms stack like it carries everything else.
+
+### The open stack — checklist
+
+| Member | Job in the pipeline | State |
+|---|---|---|
+| **OpenVPN** | The tunnel implementation of record for the fabric's open-protocol links (WireGuard stands beside it in the ruling; OpenVPN is the member he named for the comms stack) | **Named and ruled** (this note + the fabric ruling); spellbook row added tonight (HEADLESS-SPELLS row 10, `openvpn.service`); **node-gated** — nothing installed, no node stands |
+| **OpenSSL** | The TLS/crypto plumbing under certbot + NGINX (and the lane's `openssl` CLI use at bootstrap, e.g. the basic-auth hash in `bootstrap-lane.sh`) | **Present by design** as distro plumbing — a library and toolkit, not a daemon; spellbook row added tonight for completeness (HEADLESS-SPELLS row 11); live when the node stands |
+| **SFTP** | File movement to the node for the service accounts that need a shell-shaped door | **Staged as a surface**: rides the node's SSH service as its file subsystem — no separate daemon. The sync doctrine is unchanged and governs first: repositories and bulk movement go by **rsync/rclone, never hand-upload** (canon); SFTP is named for the service-account cases, not as a replacement road. Spellbook row added tonight (HEADLESS-SPELLS row 12); **node-gated** |
+| **VoIP** | The phone system itself: Asterisk (SIP/PBX) + Linphone clients, riding the VPN per row 5 and the fabric ruling | **Built and staged** (`~/workspace/voip/` package: pjsip + dialplan + MariaDB login store, per BUILD-STATUS); **gated** on the Linphone password (his secure-card step) and the Oracle paste; live service is **node-gated** |
+
+No member of the four is silently missing: VoIP already had its
+spellbook row (row 5); the other three were named in doctrine but
+had no rows until tonight — the rows now exist, and the gap is
+closed on paper exactly as far as it is closed in fact: everything
+in this section is staged or ruled, and **nothing in it is live
+until a node stands**.
