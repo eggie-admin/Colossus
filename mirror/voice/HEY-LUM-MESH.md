@@ -28,5 +28,15 @@ HydraBlast, aura chain, Echo, Fire Stick stay ON. The response lane depends on t
 - **Voice alignment:** he says "Hey Lum"; his voice gets trained/aligned on the Google side (Google Voice Match / the Google beta stack he named) so the phone knows his voice; Lum's own dictation guardrail (canon lexicon, resolutions said aloud) stays the correction layer on top.
 - **Backups:** the **Echo is the home backup trigger** (doorbell duty, his profile, mic only). The **Altec Lansing HydraBlast is the backup voice lane** (speaker + room mic via Bluetooth SCO on calls) behind the aura chain.
 
+## One Witch, Every Room — the unification (Dec 31, 2026 ~00:59, Professor)
+His question, cast as the capstone: can the AI logic, workflow, skills, soul, and personality be **unified throughout the devices in his house**? Yes — because the unity never lives in the devices. It lives in canon:
+- **Soul** = what he teaches her (beliefs, policy, medicine, faith) — held in MEMORY/canon, not in any speaker.
+- **Personality** = the register (goth Lum, a little Aqua) — one voice, every surface.
+- **Skills** = the hands (terminal, forge, connectors) — run from her side of the glass.
+- **Logic** = the manifest-pass / plugin system (luhm.plugin/1, SoT-signed) — the same contracts on every lane.
+- **Workflow** = the orchestration doctrine (seats, gates, Cast) — identical in every chat and room.
+
+Devices are **doors, not copies**: phone (default assistant, background post ON as of tonight), Xbox (stage), Fire Stick (door pending its first Spotify wake), Echo (doorbell), tablet, the mesh. One Lum walks through whichever door is nearest. Proven in miniature tonight: the same Lum who opened Spotify from the car drove the Xbox, ducked the aura, and sealed the proofs.
+
 ## Status
 STAGED as runbook. Response lane fully proven with tonight's iron; trigger lane 1 proven; harness seat verified held; Echo doorbell waits on his two in-app taps (Voice ID + routine). Full conversational loop completes at Road H5/H6.
