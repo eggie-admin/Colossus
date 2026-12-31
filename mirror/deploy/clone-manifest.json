@@ -1,0 +1,342 @@
+{
+  "schema": "luhm.clone-manifest/1",
+  "generated_from": "eggie-admin/Colossus",
+  "git_head_at_generation": "4f52a60e169eaa785966192e3ab09d6395adb77a",
+  "doctrine_dirs": [
+    "mirror",
+    "widgets",
+    "luhm-shell"
+  ],
+  "excluded_self_reference": [
+    "mirror/deploy/check-clone.py",
+    "mirror/deploy/clone-manifest.json"
+  ],
+  "note": "SHA-256 set of the doctrine files a clone must match exactly. The checker and this manifest exclude themselves (self-reference) and __pycache__ (runtime artifact). LuHm-OS is cloned alongside Colossus by clone-workspace.sh but is NOT in this set: it has no canonical source in this workspace to hash from \u2014 its fidelity is its git commit, verified by clone-workspace.sh's ff-only pull.",
+  "files": [
+    {
+      "path": "luhm-shell/README.md",
+      "sha256": "b3b19534400f84b30a1c13b8585e36c3c9a36fd89d075ac60a8ebdb7f245dd74",
+      "bytes": 1512
+    },
+    {
+      "path": "luhm-shell/app/build.gradle.kts",
+      "sha256": "9c21effd205d548fb8691ff04540ac129f31bedba9570b8d44e40bc16eeb2dc6",
+      "bytes": 1103
+    },
+    {
+      "path": "luhm-shell/app/src/main/AndroidManifest.xml",
+      "sha256": "449f525dfc6898b7ad7878e62da113d6d9d226f02dd0088557d1df65856c363c",
+      "bytes": 1996
+    },
+    {
+      "path": "luhm-shell/app/src/main/assets/stage/assets/city-club-plate.webp",
+      "sha256": "64cbf57b8d7b6268e87f08bbf47816b974d8aa17704cdce9ab15ca3c7898c383",
+      "bytes": 968230
+    },
+    {
+      "path": "luhm-shell/app/src/main/assets/stage/assets/lum-plate.webp",
+      "sha256": "6ae37fa256f6167c05e0a12a0f89dfbb9fbee7a78dc71e091b9a4be689122625",
+      "bytes": 30392
+    },
+    {
+      "path": "luhm-shell/app/src/main/assets/stage/index.html",
+      "sha256": "c8b40e1dd6b2af4adaaa3a9c3fb57b262a22b74023ef9fce2f42bfd936f979f0",
+      "bytes": 2704
+    },
+    {
+      "path": "luhm-shell/app/src/main/assets/toys/dice-3d.html",
+      "sha256": "cdf413bb9306ee07930378652cb8dfd449c0c25ee098251741d153f7f4d74511",
+      "bytes": 3344
+    },
+    {
+      "path": "luhm-shell/app/src/main/assets/toys/index.html",
+      "sha256": "5fbb23d24e83587a100cd12eb139392b223ef544a7bf64a1248ce74a7293d34e",
+      "bytes": 5418
+    },
+    {
+      "path": "luhm-shell/app/src/main/assets/toys/task-list-mini.html",
+      "sha256": "4654d8bc26cc20cebfe21d31cdf651cb710dae1de600035d70381ea3d20ced18",
+      "bytes": 2664
+    },
+    {
+      "path": "luhm-shell/app/src/main/assets/toys/task-list.html",
+      "sha256": "fac9dc15bd2e70fdf22744291ebeb0246d8c68280a341edd791ae6f598ab28cb",
+      "bytes": 3594
+    },
+    {
+      "path": "luhm-shell/app/src/main/java/app/eggiebagelface/luhmshell/AppDrawerAdapter.kt",
+      "sha256": "4d2496587a2bfbef6011d3bbc16573fbc04862a6dc1d32dde1da72441baa02f6",
+      "bytes": 1148
+    },
+    {
+      "path": "luhm-shell/app/src/main/java/app/eggiebagelface/luhmshell/MainActivity.kt",
+      "sha256": "f0830df3b44217fb22ce393db297e1193d5f71363b0505e65a73d9edf5c666ed",
+      "bytes": 6995
+    },
+    {
+      "path": "luhm-shell/app/src/main/res/drawable/dock_background.xml",
+      "sha256": "378603dc05fa97d36afc3579c7bff945569bcd7ac5d52a261613eba4c99312c0",
+      "bytes": 421
+    },
+    {
+      "path": "luhm-shell/app/src/main/res/drawable/ic_launcher_foreground.xml",
+      "sha256": "4a221a640c4b023b14d08d7393e873a1d52e58a7e9e794335fd1987c521b9b25",
+      "bytes": 431
+    },
+    {
+      "path": "luhm-shell/app/src/main/res/layout/activity_main.xml",
+      "sha256": "9297e0a79f7280312edd3d3fb05a691bd555a450adcfdd3529eaf35ded748d3f",
+      "bytes": 4202
+    },
+    {
+      "path": "luhm-shell/app/src/main/res/layout/drawer_item.xml",
+      "sha256": "a06069b49899d3eead7c9af8458d7c7ef1a29363631a8d386c8bbfd84f5ba64d",
+      "bytes": 902
+    },
+    {
+      "path": "luhm-shell/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "sha256": "32715ff646f6b9fef7c321138e4a14556c4a1f98a87b06070b56f41643dad718",
+      "bytes": 270
+    },
+    {
+      "path": "luhm-shell/app/src/main/res/values/colors.xml",
+      "sha256": "ad3d2260e70c1845e2168e8ca0c6024d54272703c8258df4066ce53bd9eaec23",
+      "bytes": 121
+    },
+    {
+      "path": "luhm-shell/app/src/main/res/values/strings.xml",
+      "sha256": "b5922bfe6c3742755e011b28664ff565e51a7b6e5f80f9a2dfff2d9947d98481",
+      "bytes": 112
+    },
+    {
+      "path": "luhm-shell/app/src/main/res/values/themes.xml",
+      "sha256": "fab0bc6e9101bd914fd5cb33916c203a33025f0200f6283038e747e4489f13b5",
+      "bytes": 1587
+    },
+    {
+      "path": "luhm-shell/build.gradle.kts",
+      "sha256": "a46f69d1ede98ceb9ecb2f8835710050795f9032dbc143e8b7d43c7b2088c094",
+      "bytes": 320
+    },
+    {
+      "path": "luhm-shell/ci/luhm-shell.workflow.yml",
+      "sha256": "b5c2980743310bd18e24a83fb7956e5bd48050a0748d78f02ff8d173cfb39bd9",
+      "bytes": 1912
+    },
+    {
+      "path": "luhm-shell/gradle.properties",
+      "sha256": "7fe40ff56d97cd29a4d3e52f80e7234da2bc2f8fd777f7968f5ffb52592fd092",
+      "bytes": 166
+    },
+    {
+      "path": "luhm-shell/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17",
+      "bytes": 43504
+    },
+    {
+      "path": "luhm-shell/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "3d91f0932da99885c41e9dc4e85c9f9a2d3bfef4f0ad87473014dc0827a94884",
+      "bytes": 250
+    },
+    {
+      "path": "luhm-shell/gradlew",
+      "sha256": "a3648413b47ef77af21d5ebc36c687c7d103aaef3e17f33de7d4f080a6f300a3",
+      "bytes": 8762
+    },
+    {
+      "path": "luhm-shell/gradlew.bat",
+      "sha256": "57931b17dd228e5c24dac90e815d0bf82477e831a4618dfab4136f5446b42a9f",
+      "bytes": 2966
+    },
+    {
+      "path": "luhm-shell/settings.gradle.kts",
+      "sha256": "70f080541e23a988a45a858d7f4154e63308a5ef61322eca2cdec1ad5a407be2",
+      "bytes": 533
+    },
+    {
+      "path": "mirror/.gitignore",
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+      "bytes": 19
+    },
+    {
+      "path": "mirror/MANIFEST-PASS.md",
+      "sha256": "477ae47820141ab769f9c090f1d91361827cdd085ebf0072ca5a7650ab9563d7",
+      "bytes": 3121
+    },
+    {
+      "path": "mirror/README.md",
+      "sha256": "778f410fbaea11fc687201c45df9a8899c6057f2b7464acaf521df47db533ee2",
+      "bytes": 4480
+    },
+    {
+      "path": "mirror/config/mirror.env.example",
+      "sha256": "2961cfb54e2ab24388d2c1fabc1c4d94214ce746b1b2e48342aca695ac034268",
+      "bytes": 526
+    },
+    {
+      "path": "mirror/deploy/Caddyfile.template",
+      "sha256": "dcbb4e062d2c9c7e0dd84b1edffc0bec9d1c9b535c96bd1bd2c18d29c94639e7",
+      "bytes": 4187
+    },
+    {
+      "path": "mirror/deploy/ONE-LANE-INVENTORY.md",
+      "sha256": "83060e0e8b6a21861aea163e520c9b2d28ad2e501aa09283a75b0b1687039d9e",
+      "bytes": 9653
+    },
+    {
+      "path": "mirror/deploy/ONE-LANE-RUNBOOK.md",
+      "sha256": "cd83950d9a4b5c369769fbabd6c0b3fe0d1f2143ed39a302eede4e6e7625edfd",
+      "bytes": 9386
+    },
+    {
+      "path": "mirror/deploy/balancer/README.md",
+      "sha256": "7ca4a984df891d8675187e207808c710f1bda718c0b4062432f67e1bf9cb9bf3",
+      "bytes": 2497
+    },
+    {
+      "path": "mirror/deploy/balancer/haproxy.cfg.template",
+      "sha256": "f52cea3fa39de3664fa3614f3f6f23526af720c4ed935bb5f76e100f4d7fb042",
+      "bytes": 3615
+    },
+    {
+      "path": "mirror/deploy/balancer/keepalived.conf.template",
+      "sha256": "173eabaf239fa44020d0a1abb86144c9699db7f72ebdd13eb84eb125f7890015",
+      "bytes": 1444
+    },
+    {
+      "path": "mirror/deploy/bootstrap-vm.sh",
+      "sha256": "1ab3175888b953396128d44736318a1f4e4b48e7404883140b9fc19a749c40be",
+      "bytes": 5213
+    },
+    {
+      "path": "mirror/deploy/clone-workspace.sh",
+      "sha256": "0b35affd3b6c41d437e9fbf2669fa077aa08fe0d0eab705f102eef3070770455",
+      "bytes": 902
+    },
+    {
+      "path": "mirror/deploy/mirror-stream.service.template",
+      "sha256": "e209118724ac5fc4ed09715ff3a566ea14496b01f915326ba6e37f51bec6986a",
+      "bytes": 1257
+    },
+    {
+      "path": "mirror/deploy/nginx-lane.conf.template",
+      "sha256": "5bec00b167c38174f44986d2c38da04a81bc9babf729b30cd246c426f0b01eba",
+      "bytes": 5193
+    },
+    {
+      "path": "mirror/deploy/node-layout.md",
+      "sha256": "ba26ca061cc32f7ba1afa728eb491b97c334c03460b2d5e690b72ff0b1ff7850",
+      "bytes": 3677
+    },
+    {
+      "path": "mirror/deploy/pi-bootstrap.sh",
+      "sha256": "24d8989e6d99cf532379682c0c577237c79062c1579d4301337e403aebca4d95",
+      "bytes": 1308
+    },
+    {
+      "path": "mirror/deploy/rclone.conf.template",
+      "sha256": "54d7f910a1e143139d61b7ab78efaf76f5f2594aea0308b01d330db1997f171c",
+      "bytes": 612
+    },
+    {
+      "path": "mirror/deploy/sync-drive.sh",
+      "sha256": "a32c51c42db01c962c818a8da6c3d2e2089cc38d3d931997e3ab583661425115",
+      "bytes": 1368
+    },
+    {
+      "path": "mirror/generation/README.md",
+      "sha256": "c2b183fd414cac24ca16a8f7f5e5354a4062e5b3d6c633233a7c666e0cca5f06",
+      "bytes": 2950
+    },
+    {
+      "path": "mirror/generation/comfyui/dispatcher/dispatch.py",
+      "sha256": "742b12c1cea73948e3991e62e876ae997bcae65cdf09edc4d667458258a6f0db",
+      "bytes": 7543
+    },
+    {
+      "path": "mirror/generation/comfyui/docker-compose.yml",
+      "sha256": "aac34e77f0f4a16573d98fa1b729d287955221bc75f4ca8a7c7a0a042c67c3df",
+      "bytes": 1999
+    },
+    {
+      "path": "mirror/generation/comfyui/prompts/negative-ceiling.txt",
+      "sha256": "450b84256fa6654dcce347646bdedfdf95ce4d3672dfd8b7b086e16773fa05f2",
+      "bytes": 198
+    },
+    {
+      "path": "mirror/generation/comfyui/prompts/positive-avatar-pinup.template.txt",
+      "sha256": "b720f581b968edec340adc6bc835c1fce37e76651b4c97f15b43c6b25b62ced6",
+      "bytes": 342
+    },
+    {
+      "path": "mirror/generation/comfyui/workflows/avatar-img2img.api.json",
+      "sha256": "26970d0423715f415feffca02e3bea2cb37689f168c789eeb6368ea2a50f974a",
+      "bytes": 1278
+    },
+    {
+      "path": "mirror/generation/horde-worker/RUNBOOK.md",
+      "sha256": "23e184a2d48dbe1ff47011c18fcc37e5cb649f26f4e39c70511510b95d2905ec",
+      "bytes": 4768
+    },
+    {
+      "path": "mirror/generation/horde-worker/worker.env.example",
+      "sha256": "4f5d32df21a8a5cf7651a0917a4ac12bf869276549688225f0107a6663825ce4",
+      "bytes": 1056
+    },
+    {
+      "path": "mirror/generation/models/manifest.yaml",
+      "sha256": "4cceae4e65c622465fe8b1acc4b1314b05006005841fed685fde8316ec355dbb",
+      "bytes": 5381
+    },
+    {
+      "path": "mirror/generation/poc/horde_poc.py",
+      "sha256": "5ebc8d07bd678f55e188eda1c8d524b76a3ad2c8cf5c9aaefe08c65511e15174",
+      "bytes": 6564
+    },
+    {
+      "path": "mirror/manifest_pass.py",
+      "sha256": "93e7d0a6d78854f94acedd8325b1c47935b8feb6cc5818d65ae96a57d31ef886",
+      "bytes": 6848
+    },
+    {
+      "path": "mirror/package-lock.json",
+      "sha256": "3797fc5c6a72ccf429708249636fe5618d249e44cc397db64724f73c5d3fc1b1",
+      "bytes": 250
+    },
+    {
+      "path": "mirror/package.json",
+      "sha256": "2a98d3bdc3a35328368fee2624af53bfcc9c109164ad6ddfaff7dff36259ce5b",
+      "bytes": 829
+    },
+    {
+      "path": "mirror/service/stream_server.py",
+      "sha256": "3e1f047416400282817a77c1cb1fe738c83abe4b510bafb922d2f97d985927f0",
+      "bytes": 4620
+    },
+    {
+      "path": "mirror/test_manifest_pass.py",
+      "sha256": "55ffdd80a87e48e74556f321a5015520c0ed34dbb1d454cb3b76d46420b1d106",
+      "bytes": 3896
+    },
+    {
+      "path": "widgets/README.md",
+      "sha256": "4e2f6bda4c13e59afe80a5796384885d5c7d2808f21748a04e2df2c506db142c",
+      "bytes": 2578
+    },
+    {
+      "path": "widgets/dice-3d.html",
+      "sha256": "cdf413bb9306ee07930378652cb8dfd449c0c25ee098251741d153f7f4d74511",
+      "bytes": 3344
+    },
+    {
+      "path": "widgets/task-list-mini.html",
+      "sha256": "4654d8bc26cc20cebfe21d31cdf651cb710dae1de600035d70381ea3d20ced18",
+      "bytes": 2664
+    },
+    {
+      "path": "widgets/task-list.html",
+      "sha256": "fac9dc15bd2e70fdf22744291ebeb0246d8c68280a341edd791ae6f598ab28cb",
+      "bytes": 3594
+    }
+  ]
+}

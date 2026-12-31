@@ -1,0 +1,50 @@
+# LuHm VRAM-net — keepalived (VIP failover for the balancer)
+#
+# Staged Wed Dec 30, 2026. NOT DEPLOYED. keepalived owns the cluster VIP
+# 10.77.0.100 — the netplan stubs (oracle-vm/99-vram-*.yaml) deliberately
+# do NOT set it; it exists only while a live node holds it.
+#
+# Render at deploy time, once per participating node:
+#   master:  STATE=MASTER  PRIORITY=110
+#   backup:  STATE=BACKUP  PRIORITY=100
+#   sed -e 's/__IFACE__/enp0s6/g' -e 's/__STATE__/MASTER/g' \
+#       -e 's/__PRIORITY__/110/g' \
+#       keepalived.conf.template > /etc/keepalived/keepalived.conf
+# Validate on the node:  keepalived -t -f /etc/keepalived/keepalived.conf
+#
+# Failover contract: the VIP follows HAProxy, not the box. The health
+# script below drops this node's priority when its HAProxy dies, so the
+# backup takes the VIP even if the master itself is still up.
+
+global_defs {
+    router_id LUHM_VRAM_NET
+    enable_script_security
+    script_user root
+}
+
+vrrp_script chk_haproxy {
+    script "/usr/bin/killall -0 haproxy"
+    interval 2
+    weight -20
+    fall 2
+    rise 2
+}
+
+vrrp_instance LUHM_VIP {
+    state __STATE__
+    interface __IFACE__
+    virtual_router_id 77
+    priority __PRIORITY__
+    advert_int 1
+    # Unicast only — the cluster subnet is ours; no multicast chatter.
+    unicast_peer {
+        10.77.0.10
+        10.77.0.21
+    }
+    virtual_ipaddress {
+        10.77.0.100/24
+    }
+    track_script {
+        chk_haproxy
+    }
+}
