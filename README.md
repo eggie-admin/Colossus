@@ -1,5 +1,7 @@
 # Colossus
 
+**Colossus is Pirate Daddy Studios' public proof & record layer** — the place where the studio's builds keep their evidence: dated proof write-ups, deployment specs, a 48-entry catalog of human-centered bug fixes, and a shelf of small Python/AI toys. For anyone evaluating the studio's work: start with the [bug-fix catalog](mirror/canon/BUGFIX-CATALOG.md) and the [proof book](proofs/README.md). **MIT licensed — fork anything and build on it.**
+
 Little Python toys, made for fun. A change of gears from the big builds.
 
 One rule: small, self-contained, and it has to make the Professor grin.
