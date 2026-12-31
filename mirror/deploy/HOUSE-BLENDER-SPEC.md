@@ -1,0 +1,22 @@
+# House Blender — the mutation engine (Professor's vision, Dec 31, 2026 ~03:59 EST)
+
+**The idea, his words in substance:** take the Blender source package, throw all our AI mutations at it — all our assets, all our projects, the whole system — and come up with our own Blender mutation. Installed in the GitHub workspace, coded by the company, run on the Oracle VM.
+
+## What it is
+A house fork of Blender (`eggie-admin/blender`, forked Dec 31, 2026, verified) carrying the Pirate Daddy mutation layer as first-class citizens instead of scattered scripts:
+
+- **Mutation operators**: the outfit-mutation pipeline (locked base → outfit/makeup/decal/tattoo layers), chroma-mask prep, demux hand-offs (APNG + FLAC via FFmpeg), BodySlide-preset application, canon-shape application (heights/presets as data).
+- **Alignment tooling**: FO4/RE-rig → MetaHuman/UE5 checks, bone-contract diffing (the 94-bone lesson), texture-link audits (the claire-stage scramble class of bug, caught by the tool instead of by eye).
+- **Canon gates**: the eight-pass audit as panel checks inside the tool — likeness checklist against plates, layer separation enforced (base/clothing/animation/spine/rigging never flattened), donor/license marking on every asset it touches.
+- **Asset-vault awareness**: reads the separated vault (base-models/clothing/animations/spine-and-rigging/textures/tools) as its library; every export lands layered, marked, and proof-rendered.
+
+## The sane build order (never the hard way)
+1. **Addon suite first.** 90% of the house behavior ships as a bundled addon + startup config on top of upstream Blender — versioned in the fork, installable anywhere. This is where the work concentrates.
+2. **Source patches only where addons can't reach** (custom keymaps/splash/branding, any operator that must be core). Kept minimal and documented per patch, so upstream merges stay cheap.
+3. **Deploy target: the Oracle VM** (when provisioned) as the render/mutation node — the VM does the work, GitHub holds the code, per the standing architecture. GPU node joins it for the heavy passes when it exists.
+4. Blender CLI production (the existing skill) is the operating pattern: headless, scripted, proof-rendered — the house build extends it, never replaces it.
+
+## State
+- Fork: LIVE (eggie-admin/blender, isFork verified Dec 31, 2026).
+- Addon suite: NOT STARTED — first build target when Skuld's seat takes it up.
+- VM deployment: waits on the Oracle provision (the one paste).
