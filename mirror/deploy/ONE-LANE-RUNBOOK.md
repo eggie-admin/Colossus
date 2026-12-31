@@ -250,7 +250,14 @@ them, and an overrule lands here, not in a side file.*
 order; the list below is what it does, and the manual order if it is
 ever run by hand.
 
-1. Oracle VM stands (his API-key paste — RED).
+1. Oracle VM stands (his API-key paste — RED). **Posture (Dec 30,
+   2026 ~23:36, his ruling): headless VM, specced at the top of the
+   strict free tier (a capped $20–30/mo robustness window exists by
+   his approval-in-principle — any spend returns to him with real
+   numbers first); intranet services originate from his local host
+   mesh and publish through this VM's NGINX reverse topology over
+   the VPN fabric — detail in the Oracle goal record
+   (`~/workspace/goals/oracle-vm-web-and-file-server/GOAL.md`).**
 2. NGINX + certbot installed; **certbot signs off at NGINX**
    (`certbot certonly --nginx` for every lane name, per the template
    header) once DNS points at the VM (his hand); certbot.timer armed
