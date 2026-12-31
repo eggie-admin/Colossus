@@ -42,6 +42,13 @@ Run under Geoffrey's ~20:39 EST Cast: sanity check → merge/reconcile → fix g
 - **Avatar base active — PASS.** Reel-inspired mutation (`avatar-1798680220830552722-3-edit.webp`) is the active base; mutation-forward doctrine now in AGENTS.md and SOUL.md.
 - **Hangout built — PASS, masking fix AMBER.** Space `lum-hangout` built and builder-audited (true-alpha figure on black glass, Alive clips, Stage toggle). Geoffrey's eye then caught white still showing and an arm tearing in motion; fix edit dispatched and in flight at audit time. Stays AMBER until the fix lands and he grades it — his eye outranks the builder's report.
 - **3D Stage — AMBER.** Evening inspection confirmed 24% load stall, dances gated on load, actor inside `lum-v2.glb` unverified by render. Geoffrey authorized the alignment repair tonight; it is in flight. The earlier "repair not yet authorized" line in this proof is superseded (Open item above corrected).
+
+---
+
+## Rectification addendum — Dec 30, 2026, Cathedral pass
+
+- **Hangout masking line above is superseded:** the clean rebuild of the Hangout (AI MP4 City Club loop + layered parallax + masked full-body Lum, zero resting chrome) was built and verified SUCCEEDED ~20:59 EST. Status: AMBER only in the sense that it awaits Geoffrey's grade on the real phone — the build itself landed.
+- **3D Stage line above is superseded:** the alignment pass landed and was file-verified (gray-doll set nodes hidden, set grounded on the real floor node, full-phrase dance beats, ankle clamp, loader stall watchdog); live probe advanced past the old 24% stall with zero console errors. Not screenshot-verified (137 MB GLB parse blocks the sandbox renderer). The `lum-v2.glb` actor remains unverified by render; the re-export of verified Lum is still owed. Awaiting Geoffrey's eye on device.
 - **Proof doc — PASS.** This doc written same-evening; audit appended per his documenting order.
 - **Alex purge — PASS (library level), GAP (track level).** Both Agent 6 Protocol library items removed by Geoffrey's own hand in-app; closed. Track-level check inside the big Pirate Daddy Radio playlist remains open — needs an app-side editing session; not closable from files.
 - **VoIP — PASS as doctrine, GAP is his gates.** Want recorded in MEMORY.md; package staged (`~/workspace/voip/BUILD-STATUS.md`). Blockers are Geoffrey-side by design: Linphone password (secure-card step) and Oracle API-key paste. Pi path ungated, but no deploy was ordered tonight — nothing to close from the canon side.

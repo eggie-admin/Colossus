@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LuHm Shell — Toy Box</title>
+<style>
+  /* LuHm Shell Toy Box — v0.2.0.
+     The sealed Muse widget toys (dice, task list, task list mini) ride
+     inside the shell as encapsulated modules, per the widget-to-APK
+     doctrine: every piece skinnable from the one skin block below
+     (Winamp-modular spirit — change the tokens, the whole box re-skins).
+     Percent / viewport units only (layout law).
+     The hatchWidget bridge the toys were written against is provided by
+     the shell as a localStorage-backed shim, so the sealed toy files run
+     byte-for-byte unmodified. */
+  :root{
+    /* ——— SKIN TOKENS (the whole chrome re-skins from here) ——— */
+    --skin-bg:#0b0b10;
+    --skin-panel:#17171f;
+    --skin-panel-edge:#2c2c38;
+    --skin-bevel-light:#3d3d4f;
+    --skin-bevel-dark:#050508;
+    --skin-accent:#e8c97a;
+    --skin-accent-dim:rgba(232,201,122,.55);
+    --skin-text:#f2ede4;
+    --skin-text-dim:rgba(242,237,228,.62);
+    --skin-serif:Georgia,'Times New Roman',serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--skin-bg);}
+  body{font-family:var(--skin-serif);color:var(--skin-text);display:flex;flex-direction:column;}
+
+  .titlebar{
+    flex:0 0 auto;padding:2.2vh 5vw 1.6vh;
+    background:linear-gradient(180deg,var(--skin-panel),var(--skin-bg));
+    border-bottom:1px solid var(--skin-accent-dim);
+    text-align:center;
+  }
+  .titlebar .name{font-size:6.4vw;letter-spacing:.3em;text-indent:.3em;color:var(--skin-accent);text-transform:uppercase;}
+  .titlebar .sub{margin-top:.6vh;font-size:3.2vw;letter-spacing:.22em;text-indent:.22em;color:var(--skin-text-dim);text-transform:uppercase;}
+
+  .modules{flex:0 0 auto;display:flex;gap:2.5vw;padding:2vh 4vw 0;}
+  .mod{
+    flex:1 1 0;padding:1.6vh 1vw;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;
+    font-size:3.6vw;letter-spacing:.08em;color:var(--skin-text);
+    background:linear-gradient(180deg,var(--skin-panel),#101018);
+    border:1px solid var(--skin-panel-edge);border-radius:1.2vw;
+    box-shadow:inset 0 1px 0 var(--skin-bevel-light),inset 0 -2px 0 var(--skin-bevel-dark),0 .6vh 1.4vh rgba(0,0,0,.5);
+  }
+  .mod.active{color:var(--skin-accent);border-color:var(--skin-accent-dim);}
+
+  .stage{
+    flex:1 1 auto;margin:2vh 4vw 1.5vh;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 38%,#1b1b26 0%,var(--skin-bg) 78%);
+    border:1px solid var(--skin-panel-edge);border-radius:1.6vw;
+    box-shadow:inset 0 1px 0 var(--skin-bevel-light),inset 0 0 6vw rgba(0,0,0,.55);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stage .hint{color:var(--skin-text-dim);font-size:3.8vw;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:0 8vw;}
+  #toyHost{width:100%;display:flex;justify-content:center;}
+
+  .backbar{flex:0 0 auto;padding:0 4vw 2.4vh;text-align:center;}
+  .backbar a{color:var(--skin-accent);font-size:3.6vw;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;}
+</style>
+</head>
+<body>
+  <div class="titlebar">
+    <div class="name">Toy Box</div>
+    <div class="sub">LuHm Shell — Encapsulated Widgets</div>
+  </div>
+
+  <div class="modules">
+    <div class="mod" data-toy="dice-3d.html">Boss Dice</div>
+    <div class="mod" data-toy="task-list.html">Task List</div>
+    <div class="mod" data-toy="task-list-mini.html">List · Mini</div>
+  </div>
+
+  <div class="stage"><div id="toyHost"><div class="hint">Pick a module</div></div></div>
+
+  <div class="backbar"><a href="../stage/index.html">‹ Back to Stage</a></div>
+
+<script>
+  /* Shell-side hatchWidget shim: the toys were sealed against the Muse
+     widget bridge (getState/setState + 'hatch-widget-state' events). The
+     shell provides the same contract over localStorage, keyed per toy,
+     so the sealed files run unmodified. */
+  var __toyKey = 'toys';
+  window.hatchWidget = {
+    getState: function(defaults){
+      try{
+        var raw = localStorage.getItem('luhm-shell:' + __toyKey);
+        if(raw){ return JSON.parse(raw); }
+      }catch(e){}
+      return JSON.parse(JSON.stringify(defaults));
+    },
+    setState: function(next){
+      try{ localStorage.setItem('luhm-shell:' + __toyKey, JSON.stringify(next)); }catch(e){}
+      window.dispatchEvent(new CustomEvent('hatch-widget-state', {detail:{state: next}}));
+    }
+  };
+
+  function loadToy(file){
+    __toyKey = file;
+    var host = document.getElementById('toyHost');
+    host.innerHTML = '';
+    fetch(file).then(function(r){ return r.text(); }).then(function(html){
+      var scripts = [];
+      var cleaned = html.replace(/<script>([\s\S]*?)<\/script>/g, function(m, code){ scripts.push(code); return ''; });
+      host.innerHTML = cleaned;
+      scripts.forEach(function(code){ new Function(code)(); });
+    }).catch(function(){
+      host.innerHTML = '<div class="hint">Toy failed to load</div>';
+    });
+  }
+
+  document.querySelectorAll('.mod').forEach(function(el){
+    el.addEventListener('click', function(){
+      document.querySelectorAll('.mod').forEach(function(m){ m.classList.remove('active'); });
+      el.classList.add('active');
+      loadToy(el.getAttribute('data-toy'));
+    });
+  });
+</script>
+</body>
+</html>

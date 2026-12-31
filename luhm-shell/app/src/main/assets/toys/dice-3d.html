@@ -1,0 +1,32 @@
+<div style="box-sizing:border-box;width:100%;background:transparent;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 0 8px;">
+<style>
+.wd-wrap{position:relative;width:120px;height:132px;display:flex;justify-content:center;}
+.wd-shadow{position:absolute;bottom:2px;left:50%;width:96px;height:20px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.42),rgba(0,0,0,0) 68%);transform:translateX(-50%) scale(.55);animation:wdsh 1.7s cubic-bezier(.25,.7,.3,1) forwards;}
+@keyframes wdsh{0%{transform:translateX(-50%) scale(.4);opacity:.35}55%{transform:translateX(-50%) scale(.85);opacity:.7}82%{transform:translateX(-50%) scale(1.04);opacity:.95}100%{transform:translateX(-50%) scale(1);opacity:.9}}
+.wd-scene{width:110px;height:110px;perspective:600px;}
+.wd-cube{width:110px;height:110px;position:relative;transform-style:preserve-3d;animation:wdt 1.7s cubic-bezier(.25,.7,.3,1) forwards;}
+@keyframes wdt{0%{transform:translateY(-16px) rotateX(0) rotateY(0)}28%{transform:translateY(-6px) rotateX(345deg) rotateY(195deg)}52%{transform:translateY(2px) rotateX(625deg) rotateY(440deg)}74%{transform:translateY(0) rotateX(700deg) rotateY(712deg)}88%{transform:translateY(-3px) rotateX(713deg) rotateY(744deg)}100%{transform:translateY(0) rotateX(708deg) rotateY(738deg)}}
+.wd-face{position:absolute;inset:0;background:linear-gradient(150deg,#ffffff 0%,#f1f1f1 55%,#d8d8d8 100%);border-radius:17px;border:1px solid #acacac;box-shadow:inset 0 2px 5px rgba(255,255,255,.9),inset 0 -8px 14px rgba(0,0,0,.10),inset 0 0 16px rgba(0,0,0,.06);display:grid;padding:16px;box-sizing:border-box;}
+.wd-pip{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a4a4e,#101012 70%);place-self:center;box-shadow:inset 0 2px 3px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.5);}
+.wd-f6{transform:rotateY(0) translateZ(55px);grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;}
+.wd-f1{transform:rotateY(180deg) translateZ(55px);}
+.wd-f2{transform:rotateY(90deg) translateZ(55px);grid-template-columns:1fr 1fr;}
+.wd-f5{transform:rotateY(-90deg) translateZ(55px);grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;}
+.wd-f3{transform:rotateX(90deg) translateZ(55px);grid-template-columns:1fr 1fr 1fr;}
+.wd-f4{transform:rotateX(-90deg) translateZ(55px);grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;}
+</style>
+<div class="wd-wrap">
+<div class="wd-scene"><div class="wd-cube">
+<div class="wd-face wd-f6"><div class="wd-pip"></div><div class="wd-pip"></div><div class="wd-pip"></div><div class="wd-pip"></div><div class="wd-pip"></div><div class="wd-pip"></div></div>
+<div class="wd-face wd-f1"><div class="wd-pip"></div></div>
+<div class="wd-face wd-f2"><div class="wd-pip"></div><div class="wd-pip"></div></div>
+<div class="wd-face wd-f5"><div class="wd-pip"></div><div class="wd-pip"></div><div class="wd-pip"></div><div class="wd-pip"></div></div>
+<div class="wd-face wd-f3"><div class="wd-pip"></div><div class="wd-pip"></div><div class="wd-pip"></div></div>
+<div class="wd-face wd-f4"><div class="wd-pip"></div><div class="wd-pip"></div><div class="wd-pip"></div><div class="wd-pip"></div></div>
+</div></div>
+<div class="wd-shadow"></div>
+</div>
+<script>
+(function(){window.__diceResult = 1 + Math.floor(Math.random() * 20);})();
+</script>
+</div>
