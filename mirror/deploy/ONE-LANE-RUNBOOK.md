@@ -54,7 +54,7 @@ The substrate, whole, as he named it — nothing missing:
 - **Reverse topology, per FQDN:** the repositories align to a
   reverse-proxy topology keyed to each FQDN's focus — the domain name
   is the routing table (showcase / stream / generation / terminal /
-  façade), and the repo layout mirrors the map. The canonical
+  admin / façade), and the repo layout mirrors the map. The canonical
   statement is the topology block at the top of
   `nginx-lane.conf.template`.
 - **Install runs the enterprise approach through NPM:** from the
@@ -68,10 +68,47 @@ The substrate, whole, as he named it — nothing missing:
   [`showcase/`](showcase/), with its notes in GitHub
   (`showcase/README.md`). It is the one public vhost on the node and
   carries nothing from the private lane.
-- **Webmin — OPEN QUESTION, not decided.** The Professor's words,
-  Dec 30, 2026: "we might move to Webmin eventually. I don't know if
-  we need to do that." Not adopted, not installed, not staged. It
-  stays a question in this runbook until he rules.
+- **Webmin — ADOPTED (PROPOSED), Dec 30, 2026 ~23:08.** The
+  Professor ruled: Webmin makes sense as the website that handles
+  the VM-manager back end — MariaDB, Python, uv, Gradle managed
+  through it once the VM stands — and the costs are accepted with
+  eyes open (it runs as root, its repo is pulled into apt, install
+  and setup are a real sitting). He does NOT like Webmin's own web
+  server, so miniserv never faces the lane: it binds **localhost
+  only (127.0.0.1:10000)** and **NGINX fronts it** on the gated
+  `admin.` vhost (see the topology block in
+  `nginx-lane.conf.template`). PROPOSED-adopted — Crown promotes;
+  nothing is installed anywhere until a VM stands. Bring-up below.
+
+### Webmin bring-up (on the node, at VM birth — nothing installs tonight)
+
+1. **Apt repo in (the cost he named, paid once):** add the official
+   Webmin repository — signing key from
+   `https://download.webmin.com/jcameron-key.asc`, then
+   `deb https://download.webmin.com/download/repository sarge contrib`
+   in `/etc/apt/sources.list.d/webmin.list`; `apt-get update`, then
+   `apt-get install webmin`. (Webmin ships from its own vendor apt
+   repo, not a GitHub fork — the vendor rule's apt-shaped case.)
+2. **Miniserv to loopback** (`/etc/webmin/miniserv.conf`):
+   `bind=127.0.0.1`, `port=10000`, `ssl=0` — TLS terminates at NGINX;
+   miniserv speaks plain HTTP to the proxy on the same box and to
+   nothing else. Restart with `/etc/webmin/restart`.
+3. **Proxy trust** (`/etc/webmin/config`): `referers=admin.piratedaddystudios.games`
+   — Webmin's referer check must trust the name the browser actually
+   used, or it rejects its own proxied pages. No `webprefix`: the
+   `admin.` vhost serves Webmin at its root. Because every request
+   arrives from 127.0.0.1 (NGINX), Webmin's own IP access control is
+   meaningless here — the gate is NGINX's (source range + basic
+   auth), exactly like `term.`.
+   *Experience note, Dec 30, 2026 ~23:08, the Professor: he used to
+   REPLACE miniserv outright, but found it works better when
+   miniserv and the front server work together — which is this
+   pattern, and why it is staged this way.*
+4. **First login** is through the lane only:
+   `https://admin.piratedaddystudios.games/` from an allowed range, NGINX
+   basic auth first, then Webmin's own login (root or a sudo user).
+   There is no other road in — port 10000 is never opened in any
+   firewall, on any interface, ever.
 
 ## Onboarding a class-A service (one at a time, on his word)
 

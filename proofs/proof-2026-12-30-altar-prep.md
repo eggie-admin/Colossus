@@ -84,3 +84,13 @@ glue inside the serving process).
 **Final line: THE ALTAR IS PREPPED.** Forge true, build green,
 daemons inventoried, canon buttoned, notes landed. Awaiting the
 Professor's word.
+
+---
+
+*Addendum, Dec 30, 2026 ~23:08 (appended, not a rewrite): the
+Professor adopted Webmin as the VM backend manager — miniserv on
+127.0.0.1:10000, NGINX fronting it at `admin.`. `webmin.service`
+joins the summon checklist above, and the inventory count moves
+from the 12 units counted here to **13 units** (11 services +
+2 timers). The delta is recorded in HEADLESS-SPELLS.md and sealed
+in proof-2026-12-30-webmin-alignment.md.*

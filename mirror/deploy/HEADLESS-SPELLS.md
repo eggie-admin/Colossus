@@ -32,6 +32,7 @@ Blue Mage model requires.
 | 6 | **Reverse proxy** | NGINX (distro) | — | BSD-2 (distro) | `nginx.service` | Distro-native; no hunt. Config is ours: `nginx-lane.conf.template` in this folder. |
 | 7 | **Strict SQL** | MariaDB (distro) | — | GPL-2.0 (distro) | `mariadb.service` | Distro-native; no hunt. Hardened by the DevSec role from our fork (`eggie-admin/ansible-collection-hardening`), sealed step `install-mariadb.sh`. |
 | 8 | **Certificates** | certbot (distro) | — | Apache-2.0 (distro) | `certbot.timer` | Distro-native; no hunt. Signs off at NGINX per the template header; Let's Encrypt only. |
+| 9 | **VM backend manager** (`admin.` → the website that runs the node's back end) | Webmin (vendor apt repo — `download.webmin.com/download/repository`) | — (apt-shaped vendor case, no GitHub fork) | GPL-3.0 family | `webmin.service` (miniserv) | **Adopted Dec 30, 2026 ~23:08 (PROPOSED).** Miniserv binds **127.0.0.1:10000 only**, its own TLS off; **NGINX fronts it** on the gated `admin.` vhost (source range + basic auth + no-store, certbot TLS at NGINX) — his experience: replacing miniserv outright worked worse than miniserv and the front server working together. Manages MariaDB / Python / uv / Gradle once the VM stands. Bring-up: runbook, "Webmin bring-up". |
 
 ## Runner-ups and honest notes
 
@@ -81,3 +82,10 @@ Blue Mage model requires.
 4. **Summon check:** a service counts as *in place* when its daemon
    answers on loopback behind the proxy — the daemon inventory is
    the altar inventory.
+
+*Count annotation, Dec 30, 2026 ~23:08: the altar-prep inventory
+(proof-2026-12-30-altar-prep.md) counted **12 units** (10 services +
+2 timers). Webmin's adoption adds `webmin.service` (miniserv) as an
+eleventh service — the summon list now stands at **13 units**
+(11 services + 2 timers). The altar-prep proof's count stands as
+written for its moment; this note is the delta, not a rewrite.*

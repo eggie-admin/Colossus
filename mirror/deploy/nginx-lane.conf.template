@@ -24,7 +24,7 @@
 #          -d __LANE_DOMAIN__ -d www.__LANE_DOMAIN__ \
 #          -d stream.__LANE_DOMAIN__ -d gen.__LANE_DOMAIN__ \
 #          -d genapi.__LANE_DOMAIN__ -d term.__LANE_DOMAIN__ \
-#          -d api.__LANE_DOMAIN__
+#          -d admin.__LANE_DOMAIN__ -d api.__LANE_DOMAIN__
 #      (api. included even though the façade ships dark — its vhost
 #      references a cert path, and nginx -t fails on a missing file.)
 #      (authenticator only — it does not rewrite this file; the cert
@@ -56,6 +56,9 @@
 #   gen.__LANE_DOMAIN__           GENERATION FRONT DOOR  127.0.0.1:7801 (SwarmUI)
 #   genapi.__LANE_DOMAIN__        GENERATION API         127.0.0.1:8188 (ComfyUI)
 #   term.__LANE_DOMAIN__          WATCH TERMINAL         127.0.0.1:7681 (ttyd, read-only)
+#   admin.__LANE_DOMAIN__         VM BACKEND MANAGER     127.0.0.1:10000 (Webmin miniserv,
+#                                                        localhost only — NGINX fronts it;
+#                                                        runbook, "Webmin bring-up")
 #   api.__LANE_DOMAIN__           EGRESS FAÇADE          dark — per-service routes are
 #                                                        added one at a time (runbook)
 #
@@ -80,7 +83,7 @@ server {
     server_name __LANE_DOMAIN__ www.__LANE_DOMAIN__
                 stream.__LANE_DOMAIN__ gen.__LANE_DOMAIN__
                 genapi.__LANE_DOMAIN__ term.__LANE_DOMAIN__
-                api.__LANE_DOMAIN__;
+                admin.__LANE_DOMAIN__ api.__LANE_DOMAIN__;
 
     location /.well-known/acme-challenge/ {
         root /var/www/certbot;
@@ -244,6 +247,44 @@ server {
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
         # TTL law: the watch surface is never cacheable.
+        add_header Cache-Control "no-store";
+    }
+}
+
+# --- The VM backend manager (Webmin miniserv, behind NGINX) ------------
+# ADOPTED Dec 30, 2026 ~23:08 (PROPOSED — Crown promotes). The
+# Professor's shape: Webmin manages the node's back end (MariaDB,
+# Python, uv, Gradle) through a website — but miniserv, Webmin's own
+# web server, never faces the lane. It binds 127.0.0.1:10000 with its
+# own TLS off (miniserv.conf: bind=127.0.0.1, port=10000, ssl=0) and
+# NGINX fronts it here — his experience: replacing miniserv outright
+# worked worse than miniserv and the front server working together.
+# Gated exactly like term.: source range + basic auth; TLS is
+# certbot's, at NGINX. Webmin must trust the proxied name
+# (webmin/config: referers=admin.__LANE_DOMAIN__) or it rejects its
+# own pages. Bring-up: ONE-LANE-RUNBOOK.md, "Webmin bring-up".
+server {
+    listen 443 ssl;
+    server_name admin.__LANE_DOMAIN__;
+
+    ssl_certificate     /etc/letsencrypt/live/admin.__LANE_DOMAIN__/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/admin.__LANE_DOMAIN__/privkey.pem;
+
+    allow __TAILNET_RANGE__;
+    allow __HOME_RANGE__;
+    deny all;
+
+    auth_basic "private lane";
+    auth_basic_user_file /etc/nginx/luhm.htpasswd;
+
+    location / {
+        proxy_pass http://127.0.0.1:10000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        # TTL law: the manager surface is never cacheable.
         add_header Cache-Control "no-store";
     }
 }
