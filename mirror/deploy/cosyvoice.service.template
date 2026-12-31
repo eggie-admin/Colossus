@@ -1,0 +1,53 @@
+# LuHm Lane — systemd unit template for the VOICE lane, spell #1:
+# CosyVoice 2 headless API server (our fork: eggie-admin/CosyVoice).
+#
+# PURPOSE: Lum's tuned voice is built from the GitHub anime-voice
+# spells stack — NEVER the harness voice designer (voice law,
+# 2026-12-30). CosyVoice 2 is the first spell in the law's order
+# (CosyVoice 2 / Qwen3-TTS first, GPT-SoVITS fine-tune after) and
+# carries the production streaming recommendation in the voice report
+# (~/workspace/research_notes/github-anime-voice-spells-20261225-0255/report.md).
+# It serves headless via the fork's own bundled FastAPI runtime —
+# no wrapper was hunted or written (HEADLESS-SPELLS.md, row 4).
+#
+# bootstrap-vm.sh renders this file by substituting the placeholders
+# below and installing the result as `cosyvoice.service`:
+#   system unit -> /etc/systemd/system/cosyvoice.service
+#   user unit   -> ~/.config/systemd/user/cosyvoice.service
+#     (user installs: delete the User= line)
+#
+# No secrets appear here or in the rendered unit. The upstream server
+# binds 0.0.0.0 by its own design and has NO auth of its own — the raw
+# port is therefore never exposed: the node firewall keeps it lane-only
+# and the only sanctioned path in is the NGINX lane proxy, the same
+# pattern as genapi. (ONE-LANE-RUNBOOK.md.)
+#
+# The model directory is staged by the sealed model step in
+# mirror/voice/VOICE-SPELLS-RUNBOOK.md — this unit assumes it exists.
+#
+# Placeholders:
+#   __PYTHON__     python from the cosyvoice venv (stage-cosyvoice.sh)
+#   __BASE__       lane base dir (e.g. /srv/luhm, or ~/luhm on the Pi)
+#   __USER__       node user who owns the lane services (system units)
+#   __VOICEPORT__  upstream FastAPI port (upstream default 50000)
+#   __MODEL_DIR__  CosyVoice2-0.5B model dir on the node
+#   __WANTEDBY__   multi-user.target (system) or default.target (user)
+
+[Unit]
+Description=LuHm Lane — voice spell #1: CosyVoice 2 headless TTS (eggie-admin/CosyVoice)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__BASE__/src/CosyVoice
+Environment=PYTHONPATH=__BASE__/src/CosyVoice:__BASE__/src/CosyVoice/third_party/Matcha-TTS
+ExecStart=__PYTHON__ runtime/python/fastapi/server.py --port __VOICEPORT__ --model_dir __MODEL_DIR__
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=__WANTEDBY__

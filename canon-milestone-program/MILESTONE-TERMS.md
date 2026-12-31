@@ -158,6 +158,7 @@ This book only names and orders the milestones. The one-by-one audits come after
 - **Finished means:** the stack actually run; a tuned Lum voice produced and heard by him.
 - **Depends on:** nothing Lum-side. Feeds #27 (VoIP voice) and #33 (the Finale).
 - **Source:** `~/workspace/research_notes/github-anime-voice-spells-20261225-0255/report.md`; AGENTS.md voice law.
+- **Progress (Dec 30, 2026, stone #3):** package STAGED to the furthest honest point this VM supports — forks verified, spell #1 (CosyVoice) cloned to `~/workspace/voice-spells-stage/`, lane runbook + `cosyvoice.service` template + Lum voice profile (original designed voice; report-supported parameters set, the rest TBD-by-ear) + staging script sealed in `mirror/voice/` + `mirror/deploy/` (`proof-2026-12-30-voice-spells-build.md`). State stays **AMBER** — "finished" (stack run, tuned voice heard by him) is not met. Remaining: his go-ahead to process the clone in this sandbox (execution-risk stop), dependency install + CosyVoice2-0.5B weights on a GPU node (#29 or own iron), the by-ear tuning session.
 
 ### 26. Design Book v1 Crown
 - **What:** The cast design book, delivered, awaiting his Crown — including the open oni anime-vs-realistic call (the AKA MAO card shows bat wings + devil tail against the "traditional oni, horns only" line).
