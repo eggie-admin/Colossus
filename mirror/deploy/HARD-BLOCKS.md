@@ -10,3 +10,4 @@ Anything needing his click-through, and any hard block hit on the terminal, land
 6. Horde API key (his sign-up) + his word to run the generation PoC.
 7. By-ear voice session (sets the tbd_by_ear fields; Urd distinctness rides along).
 8. NLnet — 4 passages in his words + 1 submit sitting (deadline Jan 3, 2027, 06:00 EST).
+9. YouTube terminal pipeline — create the Google Cloud OAuth client (Desktop app, YouTube Data API v3 enabled, consent screen + his Gmail as test user), download the JSON to ~/workspace/youtube-pipeline/auth/client_secret.json. ~5 min at console.cloud.google.com via his Google sign-in. Everything else is built (venv, upload.py, forever-refresh token model); this one file is the only gap. Full click-path: ~/workspace/youtube-pipeline/README.md.
