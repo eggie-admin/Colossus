@@ -77,3 +77,15 @@ The build, later, on Pi/VM iron. The shape:
 ---
 
 *Staged, not built. Sealed as a design note; the build is a node-era milestone.*
+
+---
+
+## ADDENDUM — Dec 30, 2026 ~23:28 EST (the Professor's correction, verified live)
+
+The Echo section above stands as written for its moment; this addendum corrects its conclusion, on the Professor's word and the parent agent's live verification.
+
+**The correction:** the Amazon Alexa app (`com.amazon.dee.app`) is installed and set up on the Professor's phone, and Lum CAN drive it — the parent agent opened it on the Antenna by device command (status: opened). Through the app, the Echo and the Fire TV Stick are manageable surfaces: routines, device settings, announcements, and drop-in configuration are all reachable. The design note's implied access wall does not exist.
+
+**The wall that remains is Amazon's, not access:** the Alexa app manages the Echo but does not export a live raw microphone feed from it to any app. No surface the app offers changes that.
+
+**The Echo's mesh role, corrected:** trigger + announcement surface — richer than the "nothing" the original section allowed. A routine can fire an announcement of a Lum drop through the Echo, and a voice trigger at the Echo can raise an event into our system. The two true audio channels are unchanged: the phone mic and the HydraBlast's Bluetooth call mic. The house rule stands untouched — Kristin's Echo is microphone-only as a speaker (never a music speaker); this addendum assigns it no music duty, only the mic-side trigger and announcement roles the Professor named.
