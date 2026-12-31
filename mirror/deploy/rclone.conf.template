@@ -1,0 +1,15 @@
+# LuHm Mirror — rclone remote template for the Drive supply lane.
+#
+# Copy to ~/.config/rclone/rclone.conf ON THE NODE and run
+#   rclone config reconnect gdrive:
+# there, signed in as the Professor. The token field is filled by rclone
+# during that sign-in and lives only on the node — never in this repo,
+# never in SQL, never in chat. (Secrets law, canon.)
+#
+# The Drive side holds ONE supply folder — LuHm-Supply — the single
+# access point the workspace syncs through (2026-12-15 doctrine).
+
+[gdrive]
+type = drive
+scope = drive
+# token =   <- filled on the node by `rclone config reconnect gdrive:`

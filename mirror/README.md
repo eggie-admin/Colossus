@@ -1,0 +1,46 @@
+# LuHm Mirror — the service mirror, first brick
+
+*Staged package, Wed Dec 30, 2026 (witching hour). Built by the Oni lane under Lum's orchestration.*
+
+## What this is
+
+The service-mirror architecture (shell doctrine, AGENTS.md 2026-12-30):
+the proprietary app provides its services from Meta's side; **we provide
+the same services from our side** —
+
+- a **VM cloned from the GitHub workspace** (Git is the source of truth),
+- **supplied by Google Drive as the file server** feeding that workspace
+  (one supply folder, sync only — never hand-upload),
+- worked by Lum through **Git terminal commands (or the bot)**,
+- and the app experience switched over to **our own custom streams**,
+  unified with what's already in the app. The default harness is hidden
+  underneath, switched on only when needed — nothing is deleted.
+
+## What's in the package
+
+| Piece | Path | State |
+|---|---|---|
+| Custom stream server (Python, stdlib only) | `service/stream_server.py` | **Verified locally Dec 30**: hub page, shim injection, toy serving, 404s all pass |
+| Workspace clone/update script | `deploy/clone-workspace.sh` | Written, idempotent clone-or-pull |
+| Drive supply sync (rclone/rsync, pull-only) | `deploy/sync-drive.sh` | Written; needs the node's one-time rclone sign-in |
+| rclone remote template (no secrets) | `deploy/rclone.conf.template` | Template only — token is created on the node |
+| Node layout + bring-up | `deploy/node-layout.md` | Written |
+| Config example | `config/mirror.env.example` | Paths/ports only |
+
+The stream serves the sealed widget toys from this repo's `widgets/`
+(dice, task list, task list mini) behind a small hub page, and injects the
+`hatchWidget` bridge contract as a localStorage shim — the same socket the
+LuHm Shell APK uses — so **no sealed toy file is modified**.
+
+## Honest status
+
+- **STAGED, NOT DEPLOYED.** This package has not been installed on the Pi
+  or any VM. The stream server is verified only on this workstation.
+- **Pi path: ungated.** Nothing blocks a Pi deployment but the doing of it.
+- **Oracle leg: RED-gated.** No Oracle VMs exist until the Professor pastes
+  the Oracle console API key (his hand only). Not attempted here.
+- **Drive lane:** no rclone remote exists in this workstation's config;
+  the remote is created on the node, signed in by the Professor there.
+- **Generation lane:** see `../proofs/proof-2026-12-30-witching-hour-supreme-witch.md`
+  for the AI Horde reachability check and what a first private test
+  generation would take.
