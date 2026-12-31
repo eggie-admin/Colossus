@@ -1,0 +1,130 @@
+# LuHm One-Lane — reverse proxy (nginx, alternative)
+#
+# Staged Wed Dec 30, 2026. NOT DEPLOYED. Use ONLY if Caddy cannot
+# express something the lane needs; Caddy (Caddyfile.template) is the
+# primary because it gives automatic Let's Encrypt TLS per canon.
+#
+# Render at deploy time:
+#   sed -e 's/__LANE_DOMAIN__/piratedaddystudios.games/g' \
+#       -e 's/__TAILNET_RANGE__/100.64.0.0\/10/g' \
+#       -e 's/__HOME_RANGE__/HOME_CIDR/g' \
+#       nginx-lane.conf.template > /etc/nginx/conf.d/luhm-lane.conf
+#
+# Differences from the Caddy version, stated honestly:
+#   * TLS is NOT automatic here. Certificates come from certbot
+#     (Let's Encrypt) run by hand at deploy:
+#       certbot --nginx -d stream.__LANE_DOMAIN__ ...
+#     Renewal is certbot's systemd timer.
+#   * Basic-auth passwords live in /etc/nginx/luhm.htpasswd, created on
+#     the node (openssl passwd -apr1) — a node-local secret, never in
+#     git, never in SQL (pointer only).
+#   * DNS must point at the VM before certbot runs; DNS records are the
+#     Professor's hand wherever DNS lives — Cloudflare config is never
+#     touched by this program.
+
+# --- The mirror stream -------------------------------------------------
+server {
+    listen 443 ssl;
+    server_name stream.__LANE_DOMAIN__;
+
+    ssl_certificate     /etc/letsencrypt/live/stream.__LANE_DOMAIN__/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/stream.__LANE_DOMAIN__/privkey.pem;
+
+    allow __TAILNET_RANGE__;
+    allow __HOME_RANGE__;
+    deny all;
+
+    location / {
+        proxy_pass http://127.0.0.1:8787;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+# --- Generation front door (SwarmUI) -----------------------------------
+server {
+    listen 443 ssl;
+    server_name gen.__LANE_DOMAIN__;
+
+    ssl_certificate     /etc/letsencrypt/live/gen.__LANE_DOMAIN__/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/gen.__LANE_DOMAIN__/privkey.pem;
+
+    allow __TAILNET_RANGE__;
+    allow __HOME_RANGE__;
+    deny all;
+
+    auth_basic "private lane";
+    auth_basic_user_file /etc/nginx/luhm.htpasswd;
+
+    location / {
+        proxy_pass http://127.0.0.1:7801;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # SwarmUI is websocket-driven.
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}
+
+# --- Generation API (ComfyUI — no auth of its own; gate is here) -------
+server {
+    listen 443 ssl;
+    server_name genapi.__LANE_DOMAIN__;
+
+    ssl_certificate     /etc/letsencrypt/live/genapi.__LANE_DOMAIN__/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/genapi.__LANE_DOMAIN__/privkey.pem;
+
+    allow __TAILNET_RANGE__;
+    allow __HOME_RANGE__;
+    deny all;
+
+    auth_basic "private lane";
+    auth_basic_user_file /etc/nginx/luhm.htpasswd;
+
+    client_max_body_size 256m;  # source-image uploads for img2img
+
+    location / {
+        proxy_pass http://127.0.0.1:8188;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 600s;  # generation jobs are long
+    }
+}
+
+# --- Lane egress façade (reserved, ships dark) --------------------------
+server {
+    listen 443 ssl;
+    server_name api.__LANE_DOMAIN__;
+
+    ssl_certificate     /etc/letsencrypt/live/api.__LANE_DOMAIN__/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/api.__LANE_DOMAIN__/privkey.pem;
+
+    allow __TAILNET_RANGE__;
+    allow __HOME_RANGE__;
+    deny all;
+
+    location / {
+        return 404 "lane gateway — no services onboarded yet\n";
+    }
+}
+
+# No default server: unmatched names get dropped, not served.
+server {
+    listen 443 ssl default_server;
+    server_name _;
+    ssl_certificate     /etc/letsencrypt/live/stream.__LANE_DOMAIN__/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/stream.__LANE_DOMAIN__/privkey.pem;
+    return 444;
+}
+server {
+    listen 80 default_server;
+    server_name _;
+    return 444;
+}

@@ -29,6 +29,10 @@ the same services from our side** —
 | VM bootstrap (one-command bring-up) | `deploy/bootstrap-vm.sh` | Written Dec 30; idempotent, `bash -n` clean; renders + enables the stream unit, prints status |
 | systemd unit template | `deploy/mirror-stream.service.template` | Written Dec 30; rendered by the bootstrap (system or user unit) |
 | Pi bootstrap | `deploy/pi-bootstrap.sh` | Written Dec 30; same flow, `~/luhm` base + user unit deltas |
+| One-lane service inventory + lane map | `deploy/ONE-LANE-INVENTORY.md` | Written Dec 30 (one-lane alignment): every connector/wallet classed A/B/C/D, wallet boundary, FQDN map |
+| One-lane runbook | `deploy/ONE-LANE-RUNBOOK.md` | Written Dec 30: onboarding, secret-store custody (pointers only), egress rules, private/public split |
+| Reverse proxy — Caddy (primary) | `deploy/Caddyfile.template` | Written Dec 30; static-checked (no caddy binary in sandbox — validate on node at deploy) |
+| Reverse proxy — nginx (alternative) | `deploy/nginx-lane.conf.template` | Written Dec 30; static-checked (same caveat) |
 
 The stream serves the sealed widget toys from this repo's `widgets/`
 (dice, task list, task list mini) behind a small hub page, and injects the

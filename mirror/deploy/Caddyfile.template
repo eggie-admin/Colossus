@@ -1,0 +1,101 @@
+# LuHm One-Lane — reverse proxy (Caddy, primary)
+#
+# Staged Wed Dec 30, 2026. NOT DEPLOYED. Render at deploy time:
+#   sed -e 's/__LANE_DOMAIN__/piratedaddystudios.games/g' \
+#       -e 's/__TAILNET_RANGE__/100.64.0.0\/10/g' \
+#       -e 's/__HOME_RANGE__/HOME_CIDR/g' \
+#       -e 's/__AUTH_USER__/lum/g' \
+#       -e 's|__AUTH_HASH__|HASH|g' \
+#       Caddyfile.template > /etc/caddy/Caddyfile
+# Generate the hash ON THE NODE:  caddy hash-password
+# The hash is a node-local secret — never committed, never in git,
+# never in SQL (pointer only, per secrets-never-in-SQL law).
+#
+# TLS: Caddy automatic HTTPS with Let's Encrypt — canon (Let's Encrypt
+# only). DNS for these names must point at the VM BEFORE first run or
+# issuance fails; DNS records are added by the Professor wherever DNS
+# lives — Cloudflare config is never touched by this program.
+#
+# PRIVATE LANE: every vhost below is a private surface. Each site gates
+# on source range first (@allowed: tailnet CGNAT + his home range) and
+# the generation sites add basic auth on top. If a range is unknown at
+# deploy time, leave the gate CLOSED rather than open — an unfilled
+# __HOME_RANGE__ placeholder fails the config load, which is the safe
+# direction.
+
+{
+	# Let's Encrypt account contact — the lane's own FQDN mailbox.
+	email bigdaddy@__LANE_DOMAIN__
+	# No admin endpoint on any network interface.
+	admin off
+}
+
+# --- The mirror stream: our custom stream, our side -------------------
+stream.__LANE_DOMAIN__ {
+	@allowed remote_ip __TAILNET_RANGE__ __HOME_RANGE__
+	handle @allowed {
+		reverse_proxy 127.0.0.1:8787
+	}
+	handle {
+		respond "private lane" 403
+	}
+	encode zstd gzip
+	log {
+		output file /var/log/caddy/stream.log
+	}
+}
+
+# --- Generation front door (SwarmUI over the ComfyUI backend) ---------
+# Human surface. Gated twice: source range + basic auth.
+gen.__LANE_DOMAIN__ {
+	@allowed remote_ip __TAILNET_RANGE__ __HOME_RANGE__
+	handle @allowed {
+		basic_auth {
+			__AUTH_USER__ __AUTH_HASH__
+		}
+		reverse_proxy 127.0.0.1:7801
+	}
+	handle {
+		respond "private lane" 403
+	}
+	encode zstd gzip
+}
+
+# --- Generation API (ComfyUI /prompt, /history, upload) ---------------
+# ComfyUI ships with NO authentication of its own (generation package
+# security law). It is reachable ONLY through this vhost: source range +
+# basic auth, and in practice only the lane dispatcher should call it.
+genapi.__LANE_DOMAIN__ {
+	@allowed remote_ip __TAILNET_RANGE__ __HOME_RANGE__
+	handle @allowed {
+		basic_auth {
+			__AUTH_USER__ __AUTH_HASH__
+		}
+		reverse_proxy 127.0.0.1:8188 {
+			# Generation jobs are long; do not cut them off.
+			transport http {
+				response_header_timeout 600s
+			}
+		}
+	}
+	handle {
+		respond "private lane" 403
+	}
+}
+
+# --- Lane egress façade (future) ---------------------------------------
+# Reserved by the 1:1:1 map (ONE-LANE-INVENTORY.md). Per-service gateway
+# routes get added here ONE service at a time, per the runbook, as each
+# class-A service is onboarded. Ships dark: nothing proxied yet.
+api.__LANE_DOMAIN__ {
+	@allowed remote_ip __TAILNET_RANGE__ __HOME_RANGE__
+	handle @allowed {
+		respond "lane gateway — no services onboarded yet" 404
+	}
+	handle {
+		respond "private lane" 403
+	}
+}
+
+# No default site, no catch-all vhost on this VM: a name that is not
+# listed above is not a service.
