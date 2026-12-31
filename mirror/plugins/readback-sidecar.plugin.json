@@ -1,0 +1,21 @@
+{
+  "schema": "luhm.plugin/1",
+  "id": "readback-sidecar",
+  "name": "Read-back Sidecar — chat text, spoken back",
+  "seat": "lum",
+  "kind": "service",
+  "version": "1.0.0",
+  "entry_points": {
+    "python": "git:Colossus/mirror/plugins/readback_sidecar.py"
+  },
+  "capabilities": [
+    "voice:read-back",
+    "tts:synthesize-script",
+    "chat:voice-note"
+  ],
+  "sot": {
+    "ref": "sot:hexRegistry/1e7b95658c3cf8af9784d0d4717c0e98de484d2983de633d0e814aba1ebc2393",
+    "sigHex": "00305c33d87c3f192ff3033ad7db4ba445713c065a8a9319f307904bb3601fce6c1a4e54c2ca1f2940caecacd953f5f5de5a4a3dae596cacb4ad702a22715020a20b001e477c7fc1090412921ff54bf3d94df6d2b2a61df92f00c668998ac8d5c3341340e9a361be26ac2a6d76718075a659a36edfebfd3d07f6b061d262f5e2dae9557a"
+  },
+  "sha256": "2c04b79d101d84ad43efc7c139d041c24db303ee9a0d4cdad9ed91ae27489fbf"
+}

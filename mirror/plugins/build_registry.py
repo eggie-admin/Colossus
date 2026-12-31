@@ -77,6 +77,13 @@ PLUGINS = [
         ["generation:dispatch", "comfyui:prompt", "ceiling:enforce"],
         MIRROR / "generation/comfyui/dispatcher/dispatch.py",
     ),
+    (
+        "readback-sidecar", "Read-back Sidecar — chat text, spoken back",
+        "lum", "service", "1.0.0",
+        {"python": "git:Colossus/mirror/plugins/readback_sidecar.py"},
+        ["voice:read-back", "tts:synthesize-script", "chat:voice-note"],
+        HERE / "readback_sidecar.py",
+    ),
 ]
 
 

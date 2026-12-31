@@ -86,11 +86,43 @@ per plugin signs the SHA-256 of the real artifact bytes):
 | `task-list-mini` | widget | lum | 1.0.0 | `widgets/task-list-mini.html` — the glance variant |
 | `mirror-stream` | service | local-ai | 0.2.0 | `mirror/service/stream_server.py` — the custom stream |
 | `generation-dispatcher` | generation | local-ai | 0.2.0 | `mirror/generation/comfyui/dispatcher/dispatch.py` |
+| `readback-sidecar` | service | lum | 1.0.0 | `mirror/plugins/readback_sidecar.py` — the read-back voice note (below) |
 
 (Node-service versions are their package home's version — the mirror
 package, `@luhm/mirror-tools` 0.2.0; the toys are at their first sealed
 version.) Regenerate or extend the registry with
 `python3 plugins/build_registry.py`.
+
+## The read-back sidecar
+
+Registered Dec 30, 2026 as the sixth plugin (`readback-sidecar`,
+service, seat **lum**, v1.0.0) — the Blue Mage absorption of the
+read-back spell the Professor cast that night: a 4-minute-21-second
+voice note of his own notes, synthesized from a speaker-labeled
+script through the tts CLI. The sidecar
+([`plugins/readback_sidecar.py`](plugins/readback_sidecar.py), stdlib
+only) takes chat text — or a ready script file — chunks it into
+speaker turns sized under the synthesizer's chunk limit, renders
+through `tts synthesize-script` with the default (speaking) voice to
+a uniquely named MP3, and returns the artifact path with its byte
+count and duration. A `--dry-run` mode prints the chunking without
+synthesizing, so the shape is checkable before a render is spent.
+Its registry identity is the same shape as every plugin's: a Tier-3
+signed candidate-state statement over the SHA-256 of the module's own
+bytes, pointer + sigHex in the SoT (hexRegistry, kind OTHER per the
+column's constraint), manifest at
+`plugins/readback-sidecar.plugin.json`, index entry in
+`plugins/registry.json`.
+
+The honest platform note, stated once and plainly: **inside our own
+shell surfaces, autoplay is our design choice** — the LuHm Shell can
+start a voice note the moment it lands, because the surface is ours.
+**Inside the Muse app, an attached voice note still starts on the
+listener's tap.** That is the host app's playback gesture, and no
+sidecar, plugin, or manifest can override it from inside a chat. The
+sidecar's job is to make the note — instantly, in the right voice,
+every time the Professor asks for a read-back — not to reach through
+a surface it doesn't own.
 
 ## The substrate it rides on
 
