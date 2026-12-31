@@ -16,6 +16,12 @@
 # issuance fails; DNS records are added by the Professor wherever DNS
 # lives — Cloudflare config is never touched by this program.
 #
+# TTL LAW (ONE-LANE-RUNBOOK.md, "Time-to-live law"): credential-bearing
+# and private responses are never cacheable (no-store / no-cache);
+# only the stream's sealed, versioned toy assets carry a long cache
+# TTL (86400s). The header directives in each vhost below are the
+# mechanical half of that law — keep the two files in step.
+
 # PRIVATE LANE: every vhost below is a private surface. Each site gates
 # on source range first (@allowed: tailnet CGNAT + his home range) and
 # the generation sites add basic auth on top. If a range is unknown at
@@ -33,6 +39,11 @@
 # --- The mirror stream: our custom stream, our side -------------------
 stream.__LANE_DOMAIN__ {
 	@allowed remote_ip __TAILNET_RANGE__ __HOME_RANGE__
+	# TTL law: sealed toy assets cache long; everything else revalidates.
+	@static path *.js *.css *.png *.jpg *.jpeg *.webp *.svg *.ico *.woff *.woff2 *.mp4 *.apng *.glb
+	@dynamic not path *.js *.css *.png *.jpg *.jpeg *.webp *.svg *.ico *.woff *.woff2 *.mp4 *.apng *.glb
+	header @static Cache-Control "public, max-age=86400, immutable"
+	header @dynamic Cache-Control "no-cache"
 	handle @allowed {
 		reverse_proxy 127.0.0.1:8787
 	}
@@ -49,6 +60,8 @@ stream.__LANE_DOMAIN__ {
 # Human surface. Gated twice: source range + basic auth.
 gen.__LANE_DOMAIN__ {
 	@allowed remote_ip __TAILNET_RANGE__ __HOME_RANGE__
+	# TTL law: generation surfaces are never cacheable.
+	header Cache-Control "no-store"
 	handle @allowed {
 		basic_auth {
 			__AUTH_USER__ __AUTH_HASH__
@@ -67,6 +80,8 @@ gen.__LANE_DOMAIN__ {
 # basic auth, and in practice only the lane dispatcher should call it.
 genapi.__LANE_DOMAIN__ {
 	@allowed remote_ip __TAILNET_RANGE__ __HOME_RANGE__
+	# TTL law: generation API responses are never cacheable.
+	header Cache-Control "no-store"
 	handle @allowed {
 		basic_auth {
 			__AUTH_USER__ __AUTH_HASH__

@@ -33,6 +33,8 @@ the same services from our side** —
 | One-lane runbook | `deploy/ONE-LANE-RUNBOOK.md` | Written Dec 30: onboarding, secret-store custody (pointers only), egress rules, private/public split |
 | Reverse proxy — Caddy (primary) | `deploy/Caddyfile.template` | Written Dec 30; static-checked (no caddy binary in sandbox — validate on node at deploy) |
 | Reverse proxy — nginx (alternative) | `deploy/nginx-lane.conf.template` | Written Dec 30; static-checked (same caveat) |
+| JS tooling manifest (npm) | `package.json` + `package-lock.json` | Written Dec 30 (netplan/npm/TTL close-out): structure + scripts only, zero dependencies; lockfile generated offline, nothing pulled |
+| TTL law | `deploy/ONE-LANE-RUNBOOK.md` § "Time-to-live law" + header directives in both proxy templates | Written Dec 30: cache/session/token/signed-link/DNS TTL defaults, aligned to the ECDSA tier doc's TTL discipline |
 
 The stream serves the sealed widget toys from this repo's `widgets/`
 (dice, task list, task list mini) behind a small hub page, and injects the
