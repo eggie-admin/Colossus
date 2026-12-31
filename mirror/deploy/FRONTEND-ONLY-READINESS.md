@@ -176,3 +176,9 @@ hand or Lum's work that starts the moment a gate falls. The
 critical path is one paste (Oracle) and one password (Linphone)
 away from a phone system, and one go-ahead plus one sitting away
 from a voice.
+
+## Addendum — the Oracle VM does the work (Dec 31, 2026 ~01:15, Professor)
+- The four pipelines get replaced by mutating this app a little, with **MCP** run from the **Cloudflare traffic controller** to the **Oracle VM**. The Oracle VM is the workhorse that does all the work.
+- The **GitHub workspace steps back from runtime**: it stays the alignment and record layer (canon, proofs, the AI aligned to it) — not the compute. This refines the earlier "services from the Oracle VM and the GitHub remote workspace" phrasing: VM works, GitHub remembers.
+- Cloudflare's role stays the canon one — serving/traffic control at the edge; its config is still never touched (standing law).
+- **Off-the-hook rule (same sitting):** anything that needs the Professor's click-through, and any hard block hit on the terminal, gets COLLECTED (see HARD-BLOCKS.md), never chased at night. The collection is worked out with him tomorrow.
