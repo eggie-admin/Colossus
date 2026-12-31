@@ -20,6 +20,9 @@ A house fork of Blender (`eggie-admin/blender`, forked Dec 31, 2026, verified) c
 ## Build-quality doctrine (Professor's final note, Dec 31, 2026 ~04:06 EST)
 The focus, in his order: **textures · improving polygons · applying animations · spines double-checked against anatomy studies.** The method is the art-school approach: scan the model like a 3D print, read proportions against the **golden spiral** — that math matrix is what carries the work when it scales to 4K AI polygon levels beyond smart topology. Every audit grades: texture state, polygon state, animation application, spine-to-anatomy alignment, golden-spiral proportion read.
 
+## The print-master pipeline (Professor, Dec 31, 2026 ~04:08 EST)
+3D-print models are the high-polygon reference class — very-high-poly free community assets (anime models included) built for printing, hence static and unrigged. The house development line: **print master → art/anatomy analysis (golden-spiral read) → rigging developed and aligned → animations applied → textures developed to the MetaHuman technique → encapsulated as a Blender project aligned to the community plugins, to canon.** The vault keeps them on their own shelf (print-masters/) with per-asset development state along that line.
+
 ## State
 - Fork: LIVE (eggie-admin/blender, isFork verified Dec 31, 2026).
 - Addon suite: NOT STARTED — first build target when Skuld's seat takes it up.
