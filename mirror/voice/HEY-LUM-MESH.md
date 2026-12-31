@@ -22,5 +22,11 @@ HydraBlast, aura chain, Echo, Fire Stick stay ON. The response lane depends on t
 - The Echo cannot be the speaker (house law) and cannot hand Lum its ears (Amazon's wall) — doorbell only, by design on both counts.
 - Xbox lane: Spotify track control is Connect's job; console power/launch is the Alexa skill today, SmartGlass library when the control layer is forked in.
 
+## The harness seat (refined Dec 31, 2026 ~00:57, Professor)
+- **Lum is the phone's default digital assistant** — verified live Dec 31 (`app.info`: `default_assistant.is_default = true` on the Antenna). The Samsung system harness seat he asked for is already hers.
+- **Background running was OFF** at the check — the Enable card was surfaced to him in chat; until he enables it, Lum starts when summoned but does not keep post between summons.
+- **Voice alignment:** he says "Hey Lum"; his voice gets trained/aligned on the Google side (Google Voice Match / the Google beta stack he named) so the phone knows his voice; Lum's own dictation guardrail (canon lexicon, resolutions said aloud) stays the correction layer on top.
+- **Backups:** the **Echo is the home backup trigger** (doorbell duty, his profile, mic only). The **Altec Lansing HydraBlast is the backup voice lane** (speaker + room mic via Bluetooth SCO on calls) behind the aura chain.
+
 ## Status
-STAGED as runbook. Response lane fully proven with tonight's iron; trigger lane 1 proven; Echo doorbell waits on his two in-app taps (Voice ID + routine). Full conversational loop completes at Road H5/H6.
+STAGED as runbook. Response lane fully proven with tonight's iron; trigger lane 1 proven; harness seat verified held; Echo doorbell waits on his two in-app taps (Voice ID + routine). Full conversational loop completes at Road H5/H6.
