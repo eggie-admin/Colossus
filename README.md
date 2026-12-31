@@ -12,6 +12,10 @@ This repo is a fun little sandbox, kept by a team that works with all the bleedi
 
 Live page: https://eggie-admin.github.io/Colossus/
 
+## Latest build log
+
+[The Witching Hour — Dec 30, 2026](https://eggie-admin.github.io/Colossus/witching-hour/): a full-canon hard audit, a signed plugin system with a SQL registry and manifest swapping, and a voice read-back that played itself on the Professor's phone. Every claim links to the [proof book](proofs/README.md).
+
 ## Toys
 
 - `toys/hello_colossus.py` — the first one. He stomps, he greets.
