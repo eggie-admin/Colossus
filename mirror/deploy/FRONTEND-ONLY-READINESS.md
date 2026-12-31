@@ -59,13 +59,16 @@ inconsistencies were found beyond that wording.
   Wan 2.1-1.3B class, fit an 8 GB card) and the headless-spells
   forks are made (ComfyUI, SwarmUI, mediamtx for streaming);
   AI Horde has **zero video models**, so video is own-GPU only.
-  No video workflow file is staged yet; no Space console exists.
+  Video workflow skeletons (LTX-Video 2B + Wan 2.1-1.3B img2vid),
+  a video model manifest, and a video runbook were staged Dec 31
+  (proof-2026-12-31-video-lane-staging.md) — skeletons only, no
+  weights, nothing run; no Space console exists.
 - **What stands it up:** the same GPU node as image (shared
   stand-up), then a video workflow in ComfyUI + the console.
 - **Professor's hand (RED):** none beyond the shared node gates
   (Oracle paste below; the CosyVoice-style go-ahead is not
   needed here — no flagged repo is in the video path).
-- **Lum's work once unblocked:** video workflow, console, proof.
+- **Lum's work once unblocked:** console wiring, first run, proof.
   Honest note: this service inherits the image lane's node; it
   has no independent gate and no independent progress until then.
 

@@ -21,6 +21,9 @@ Supporting pieces:
 |---|---|
 | Model manifest (versions + licences pinned, **no weights downloaded**) | `models/manifest.yaml` |
 | Proof-of-concept client (**dry-run only, unrun**) | `poc/horde_poc.py` |
+| Video workflow skeletons (LTX-Video 2B + Wan 2.1-1.3B img2vid, **unrun**) | `comfyui/workflows/video-*.api.json` |
+| Video model manifest (same discipline, **no weights downloaded**) | `models/video-manifest.yaml` |
+| Video lane runbook (own-GPU only — Horde has zero video models) | `comfyui/VIDEO-RUNBOOK.md` |
 
 ## The ceiling (canon, AGENTS.md 2026-12-30 — non-negotiable)
 

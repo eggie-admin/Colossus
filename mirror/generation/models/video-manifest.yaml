@@ -1,0 +1,47 @@
+# Video model manifest — generation lane
+#
+# Staged Thu Dec 31, 2026, alongside models/manifest.yaml and in its
+# format. NO WEIGHTS ARE DOWNLOADED OR STORED IN THIS REPO. This
+# manifest pins what may be downloaded, from where, under what
+# licence — the node pulls weights from the source at deploy time and
+# verifies sha256 against the value recorded here (a null sha256 means
+# "not yet downloaded, do not trust any copy on disk").
+#
+# LICENCE LAW (same as the image manifest): check the file, not the
+# family. Licence notes below are as known at staging time and are
+# flagged VERIFY — re-read the exact licence file of the pinned
+# version at download, before any use, and record what it says here.
+#
+# SCOPE: both candidates are the 8 GB-fitting class named in the
+# front-end-only readiness audit (Dec 31, 2026 §2). Video is own-GPU
+# only — AI Horde carries zero video models, so there is no Horde
+# section in this manifest and never will be unless that changes.
+
+manifest_version: 1
+updated: 2026-12-31
+kind: video
+
+models:
+  - name: LTX-Video 2B
+    role: primary video candidate — fast img2vid/txt2vid, real-time-class 2B model; the first video workflow staged (workflows/video-ltxv-img2vid.api.json)
+    family: LTX-Video (Lightricks)
+    version_to_pin: "PIN AT DOWNLOAD — record the exact version string here (0.9.x line at staging time)"
+    file: "ltx-video-2b-*.safetensors (exact filename at download; single checkpoint bundles model + text encoder + VAE)"
+    source: "Hugging Face, Lightricks/LTX-Video"
+    licence: "VERIFY — Lightricks custom open licence (LTX-Video Open Access License): as known at staging, free use including commercial below a company revenue threshold (reported US$10M/yr at release); above the threshold a paid licence is required. This private, non-monetised pipeline sits below any such threshold — but read the pinned version's licence file at download and record it here."
+    licence_trap: "Custom licence, not Apache/MIT: the revenue threshold and any terms changes ride with the version. Pin version + hash, never float; re-check before any commercialisation."
+    sha256: null
+    size_class: "~5 GB checkpoint class; runs in ~8 GB VRAM at skeleton defaults"
+    status: candidate — not downloaded
+
+  - name: Wan 2.1 T2V/I2V 1.3B
+    role: alternate video candidate — 1.3B class, img2vid via WanImageToVideo (workflows/video-wan21-img2vid.api.json); the small sibling of the 14B line, chosen because it fits the 8 GB node
+    family: Wan 2.1 (Alibaba Wan team)
+    version_to_pin: "PIN AT DOWNLOAD — record the exact version string here"
+    file: "THREE files, all pinned: wan2.1_*_1.3B_*.safetensors (UNET) + umt5_xxl_*.safetensors (CLIP) + wan_2.1_vae.safetensors (VAE) — exact filenames at download"
+    source: "Hugging Face, Wan-AI/Wan2.1-T2V-1.3B (and the matching I2V 1.3B repo if the pinned I2V weights are separate — record which at download)"
+    licence: "Apache-2.0, as known at staging (the Wan 2.1 release licence) — VERIFY the licence file in the pinned repo at download; Apache-2.0 is the cleanest reading in this lane if it holds."
+    licence_trap: "None known at this version. The trap is substitution: the 14B siblings and later Wan versions are different files with their own cards — this manifest pins the 1.3B class only."
+    sha256: null
+    size_class: "~1.3B UNET (~3 GB fp16 class) + umt5 CLIP (~6 GB class, offloadable) + small VAE; fits ~8 GB VRAM at skeleton defaults (832x480, 81 frames)"
+    status: candidate — not downloaded
