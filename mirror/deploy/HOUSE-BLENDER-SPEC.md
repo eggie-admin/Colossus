@@ -17,6 +17,9 @@ A house fork of Blender (`eggie-admin/blender`, forked Dec 31, 2026, verified) c
 4. Blender CLI production (the existing skill) is the operating pattern: headless, scripted, proof-rendered — the house build extends it, never replaces it.
 5. **Headless and terminal-driven on any remote service** (Professor, ~04:00): no GUI on the wire, ever — the house build runs from the terminal on a minimal Ubuntu install; the VM's Ubuntu 26 image is the reference target. If a step needs a GUI, it's the wrong step.
 
+## Build-quality doctrine (Professor's final note, Dec 31, 2026 ~04:06 EST)
+The focus, in his order: **textures · improving polygons · applying animations · spines double-checked against anatomy studies.** The method is the art-school approach: scan the model like a 3D print, read proportions against the **golden spiral** — that math matrix is what carries the work when it scales to 4K AI polygon levels beyond smart topology. Every audit grades: texture state, polygon state, animation application, spine-to-anatomy alignment, golden-spiral proportion read.
+
 ## State
 - Fork: LIVE (eggie-admin/blender, isFork verified Dec 31, 2026).
 - Addon suite: NOT STARTED — first build target when Skuld's seat takes it up.
