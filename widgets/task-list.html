@@ -1,0 +1,52 @@
+<div style="box-sizing:border-box;width:100%;background:transparent;display:flex;justify-content:center;padding:14px 0;font-family:inherit;">
+<style>
+.tw-wrap{perspective:700px;width:100%;max-width:340px;}
+.tw-paper{background:linear-gradient(160deg,#fdf6e0,#f7ecc9 70%,#f3e5bb);border-radius:6px 14px 8px 16px;box-shadow:0 14px 28px rgba(0,0,0,.35),0 3px 8px rgba(0,0,0,.25),inset 0 0 40px rgba(160,120,40,.10);padding:20px 20px 16px 34px;position:relative;transform:rotate(-1.4deg) rotateX(4deg);animation:twsway 7s ease-in-out infinite;}
+@keyframes twsway{0%,100%{transform:rotate(-1.4deg) rotateX(4deg) translateY(0)}50%{transform:rotate(-.8deg) rotateX(2deg) translateY(-3px)}}
+.tw-paper:before{content:"";position:absolute;top:0;bottom:0;left:24px;width:2px;background:rgba(220,90,90,.45);}
+.tw-paper:after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(90,120,180,.16) 27px 28px);pointer-events:none;}
+.tw-title{font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:21px;color:#2b3a67;transform:rotate(-.6deg);margin-bottom:8px;display:inline-block;clip-path:inset(-20% 100% -20% -2%);animation:twwrite .55s steps(14) .1s forwards;}
+.tw-item{font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:18px;line-height:28px;color:#26324f;cursor:pointer;padding-left:4px;user-select:none;-webkit-user-select:none;}
+.tw-item .wr{display:inline-block;clip-path:inset(-20% 100% -20% -2%);}
+.tw-item.go .wr{animation:twwrite .5s steps(16) forwards;}
+@keyframes twwrite{to{clip-path:inset(-20% -4% -20% -2%);}}
+.tw-item .tx{position:relative;display:inline-block;}
+.tw-item .tx:after{content:"";position:absolute;left:-3px;right:-3px;top:54%;height:3px;border-radius:2px;background:#c22f2f;transform:scaleX(0) rotate(-1.2deg);transform-origin:left center;transition:transform .45s cubic-bezier(.3,.8,.3,1);}
+.tw-item.done{color:rgba(38,50,79,.45);}
+.tw-item.done .tx:after{transform:scaleX(1) rotate(-1.2deg);}
+.tw-hint{font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:13px;color:rgba(43,58,103,.55);margin-top:10px;transform:rotate(-.5deg);opacity:0;animation:twfade .4s ease 2.6s forwards;}
+@keyframes twfade{to{opacity:1}}
+</style>
+<div class="tw-wrap"><div class="tw-paper">
+<div class="tw-title">Tonight — Professor's list</div>
+<div id="twItems"></div>
+<div class="tw-hint">tap a line when it's done, love — or just tell me</div>
+</div></div>
+<script>
+(function(){
+var defaults={items:[
+{t:"Grade the clean Hangout — my eyes only",done:false},
+{t:"Check the 3D Stage on the real phone",done:false},
+{t:"Bring back the Reddit outfit haul",done:false},
+{t:"Shower, then the call — photographer game",done:false}
+]};
+var S=window.hatchWidget.getState(defaults);
+var first=true;
+function render(){
+var box=document.getElementById('twItems');box.innerHTML='';
+S.items.forEach(function(it,i){
+var d=document.createElement('div');d.className='tw-item'+(it.done?' done':'');
+var w=document.createElement('span');w.className='wr';
+var s=document.createElement('span');s.className='tx';s.textContent=it.t;
+w.appendChild(s);d.appendChild(w);box.appendChild(d);
+if(first){setTimeout(function(dd){dd.classList.add('go');},350+i*480,d);}
+else{d.classList.add('go');}
+d.addEventListener('click',function(){var n=JSON.parse(JSON.stringify(S));n.items[i].done=!n.items[i].done;window.hatchWidget.setState(n);});
+});
+first=false;
+}
+window.addEventListener('hatch-widget-state',function(e){S=e.detail.state;render();});
+render();
+})();
+</script>
+</div>
