@@ -1,0 +1,32 @@
+# LuHm Mirror — systemd unit template for the custom stream server.
+#
+# bootstrap-vm.sh renders this file by substituting the placeholders
+# below and installing the result as `mirror-stream.service`:
+#   system unit -> /etc/systemd/system/mirror-stream.service
+#   user unit   -> ~/.config/systemd/user/mirror-stream.service
+#
+# No secrets appear here or in the rendered unit. Runtime config comes
+# from mirror.env on the node (see ../config/mirror.env.example).
+#
+# Placeholders:
+#   __PYTHON__       absolute path to python3 on the node
+#   __BASE__         mirror base dir (e.g. /srv/luhm, or ~/luhm on the Pi)
+#   __PORT__         stream port (from mirror.env MIRROR_PORT, default 8787)
+#   __CONTENT_ROOT__ content root served by the stream
+#   __WANTEDBY__     multi-user.target (system) or default.target (user)
+
+[Unit]
+Description=LuHm Mirror — custom stream server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__BASE__/src/Colossus/mirror/service
+EnvironmentFile=-__BASE__/src/Colossus/mirror/config/mirror.env
+ExecStart=__PYTHON__ __BASE__/src/Colossus/mirror/service/stream_server.py --port __PORT__ --root __CONTENT_ROOT__
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=__WANTEDBY__
