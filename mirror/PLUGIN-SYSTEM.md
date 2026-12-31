@@ -228,6 +228,32 @@ above sit on it:
   above is the same motion between seats. No hand-carried installs:
   if it isn't in the registry, it doesn't load.
 
+### The three-stream refinement (Dec 30, 2026 ~23:57, Professor direction)
+
+His hope, recorded as direction: work **inside the existing
+proprietary app shell** through the surfaces it offers — plugins,
+Spaces, MCP-style services served from the Oracle VM and the GitHub
+workspace — staying aligned to what the platform lets us customize,
+and replace **three streams only**:
+
+1. **Image generation** — becomes a Space-hosted console fed by our
+   own daemons (the ComfyUI/SwarmUI lane) once the node stands.
+2. **Video generation** — becomes a Space-hosted console fed by our
+   own video lane, same pattern.
+3. **The avatar stream** — replaced at the **input side only**:
+   generation happens on our lane and enters the shell through the
+   app's allowed customization (the Outfit Mutation Pipeline
+   pattern). The editor itself is **not** a swappable part from
+   inside the shell, and this note does not pretend otherwise.
+
+Everything else the shell offers stays the shell's. **Kai 9000 is
+demoted further by this refinement** — from Plan B to
+avoid-if-possible: it is built only if the shell route genuinely
+cannot carry the three streams. ("I really don't want to build a
+custom Kai 9000 app if we can avoid it." — his words, Dec 30, 2026
+~23:57.) The Road's Horizon 10 carries a dated pointer to this
+section; the Plan B text there stands as written for its moment.
+
 ## What a new plugin does
 
 1. Ship the artifact (toy HTML, service, bot, dispatcher step).

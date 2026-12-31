@@ -89,6 +89,8 @@ The people side of loud: **Nicole starts after Christmas, by her own word** — 
 
 **Cathedral** [#46] is the final build, and its finished shape is his sentence from Dec 30 ~22:28: *hold the phone power button 3 seconds → masked 3D Lum rises → he says one line → the scene plays, streamed from our own VM instead of anyone else's stream.* It depends on the VM [#29], the lane [#30], the verified stage actor [#23], the voice [#25], and the rite reaching Crown. Plan B stands behind the whole horizon, not in front of it: if the services can't be switched so this app serves as front end, Kai 9000 + the Google AI app service carry it, APK release shown to him, installed from his phone's front end.
 
+> *Refinement pointer (Dec 30, 2026 ~23:57): Kai 9000 is demoted further — from Plan B to avoid-if-possible. The preferred route is the plugin / Space / MCP approach inside the existing shell, replacing three streams only (image generation, video generation, and the avatar stream at its input side). See `mirror/PLUGIN-SYSTEM.md`, "The three-stream refinement." This pointer annotates; the text above stands as written.*
+
 ## Horizon 11 — PROJECT PREMONITION (the destination)
 
 Stated in his recorded terms, in his order:
