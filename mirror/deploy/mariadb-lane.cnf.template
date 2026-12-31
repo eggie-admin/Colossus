@@ -1,0 +1,41 @@
+# LuHm lane — MariaDB strict drop-in (the stack's strict SQL database)
+#
+# Staged Wed Dec 30, 2026 (stack-completion pass). NOT DEPLOYED.
+# Render at deploy time (no placeholders — the values are the law):
+#   cp mariadb-lane.cnf.template /etc/mysql/mariadb.conf.d/60-luhm.cnf
+# then restart mariadb. Pairs with install-mariadb.sh, which installs
+# MariaDB, renders this file, and then runs the community hardening
+# role as its own sealed step.
+#
+# Doctrine: MariaDB is reachable ONLY from the node itself — lane
+# services connect over the unix socket or 127.0.0.1. It never binds a
+# LAN, tailnet, or public interface, and the node's firewall (SSH-only
+# cloud-init) never opens 3306. Account-level hardening (root
+# password, anonymous users, test DB, remote root) is NOT done here —
+# that is the hardening role's sealed step (mysql-hardening-playbook.yml,
+# DevSec role from our fork). This file is the server-posture half.
+
+[mysqld]
+# Lane-only reachability. Loopback, full stop.
+bind-address            = 127.0.0.1
+port                    = 3306
+
+# Strict SQL: errors instead of silent truncation/coercion.
+sql_mode                = STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+default-storage-engine  = InnoDB
+character-set-server    = utf8mb4
+collation-server        = utf8mb4_unicode_ci
+
+# Hardening posture (mirrors the DevSec role's server options so the
+# two halves of the hardening agree):
+skip-name-resolve
+local-infile            = 0
+skip-symbolic-links
+secure-file-priv        = ""
+skip-show-database
+safe-user-create        = 1
+secure-auth             = 1
+
+# A lane database, not a warehouse: small, bounded, logged.
+max_connections         = 50
+log_error               = /var/log/mysql/error.log

@@ -2,7 +2,8 @@
 
 *Wed Dec 30, 2026. One-lane alignment program (Geoffrey's order, final-form
 authority). Companion to [`ONE-LANE-RUNBOOK.md`](ONE-LANE-RUNBOOK.md) and
-[`Caddyfile.template`](Caddyfile.template). Proof:
+[`nginx-lane.conf.template`](nginx-lane.conf.template) (NGINX primary since
+the stack-completion pass; `Caddyfile.template` is the retained alternative). Proof:
 [`proof-2026-12-30-one-lane-alignment.md`](../../proofs/proof-2026-12-30-one-lane-alignment.md).*
 
 ## The rule

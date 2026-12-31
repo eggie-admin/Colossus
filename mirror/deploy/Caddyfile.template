@@ -1,4 +1,12 @@
-# LuHm One-Lane — reverse proxy (Caddy, primary)
+# LuHm One-Lane — reverse proxy (Caddy, ALTERNATIVE — demoted)
+#
+# Staged Wed Dec 30, 2026 as the primary; DEMOTED to documented
+# alternative the same night by the Professor's stack-completion
+# correction (22:53 EST): NGINX is the lane's encapsulated web server,
+# and certbot signs off at NGINX. The PRIMARY template is
+# nginx-lane.conf.template in this folder. This file is retained —
+# annotated, not deleted — for the one case NGINX cannot express
+# something the lane needs. Do not deploy both against the same names.
 #
 # Staged Wed Dec 30, 2026. NOT DEPLOYED. Render at deploy time:
 #   sed -e 's/__LANE_DOMAIN__/piratedaddystudios.games/g' \

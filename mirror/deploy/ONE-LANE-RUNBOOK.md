@@ -1,8 +1,11 @@
 # One-Lane Runbook — onboarding a service to the private lane
 
 *Wed Dec 30, 2026. Companion to [`ONE-LANE-INVENTORY.md`](ONE-LANE-INVENTORY.md)
-(the map) and [`Caddyfile.template`](Caddyfile.template) (the door).
-Proof: [`proof-2026-12-30-one-lane-alignment.md`](../../proofs/proof-2026-12-30-one-lane-alignment.md).*
+(the map) and [`nginx-lane.conf.template`](nginx-lane.conf.template) (the door —
+NGINX primary since the stack-completion pass; `Caddyfile.template` is retained
+beside it as the documented alternative).
+Proof: [`proof-2026-12-30-one-lane-alignment.md`](../../proofs/proof-2026-12-30-one-lane-alignment.md);
+stack completion: [`proof-2026-12-30-stack-completion.md`](../../proofs/proof-2026-12-30-stack-completion.md).*
 
 ## What the lane is
 
@@ -18,6 +21,57 @@ The lane is a **client**, not a warehouse: it *calls* services with the
 Professor's own keys. It does not mirror other platforms' data, does
 not hold wallet material, and does not become a second copy of anything
 that already has a home.
+
+## The stack (completed Dec 30, 2026 — the Professor's corrections)
+
+The substrate, whole, as he named it — nothing missing:
+
+- **Operating system: Ubuntu 26 LTS on BOTH stacks** — the Oracle VM
+  stack and the GitHub workspace stack are Ubuntu 26 LTS aligned and
+  cloned as a pair: the VM is a clone of the GitHub workspace stack
+  (the service-mirror canon), so the two never drift in kind.
+- **Client layer: CSS, HTML5, JavaScript, WebGPU.** CSS parallax is a
+  named house technique (the Lum Hangout's layered-parallax trick).
+  The live layer aligns to **NPM JavaScript + WebGPU**, and live 3D
+  is the WebGPU lane's purpose — its asset feed is the Destiny Child
+  mutation pipeline (canon donor law: the Drive vault is the donor
+  source, mutated, never used raw as final).
+- **Backend: Python**, with **NPM** as the tooling home.
+- **Strict SQL database: MariaDB** on the node
+  (`mariadb-lane.cnf.template` — strict modes, loopback bind only,
+  lane-only reachability), installed and hardened as its own sealed
+  step (`install-mariadb.sh`): the community hardening role from the
+  DevSec Hardening Framework, taken from our fork
+  (`eggie-admin/ansible-collection-hardening`, vendor rule) and
+  applied by `mysql-hardening-playbook.yml` — root password set from
+  the secret store, anonymous users removed, test database removed,
+  remote root deleted, hardened server options written.
+- **Web server: NGINX, and only NGINX** — the encapsulated web server:
+  it serves the static showcase itself and reverse-proxies the rest.
+  **Certbot signs off at NGINX** (Let's Encrypt only, canon; issuance
+  flow in the template header, renewal by certbot's timer). The Caddy
+  template is retained as a documented alternative, nothing more.
+- **Reverse topology, per FQDN:** the repositories align to a
+  reverse-proxy topology keyed to each FQDN's focus — the domain name
+  is the routing table (showcase / stream / generation / terminal /
+  façade), and the repo layout mirrors the map. The canonical
+  statement is the topology block at the top of
+  `nginx-lane.conf.template`.
+- **Install runs the enterprise approach through NPM:** from the
+  mirror package, `npm run deploy:bootstrap` drives
+  `bootstrap-lane.sh` (packages → certbot → NGINX render → MariaDB
+  sealed step → workspace clone + stream). `npm run deploy:mariadb`
+  runs the MariaDB step alone; `npm run deploy:check` static-checks
+  the scripts.
+- **The FQDN showcase** (apex domain) is a simple static embed system
+  — latest Spotify, latest Instagram post, latest art piece —
+  [`showcase/`](showcase/), with its notes in GitHub
+  (`showcase/README.md`). It is the one public vhost on the node and
+  carries nothing from the private lane.
+- **Webmin — OPEN QUESTION, not decided.** The Professor's words,
+  Dec 30, 2026: "we might move to Webmin eventually. I don't know if
+  we need to do that." Not adopted, not installed, not staged. It
+  stays a question in this runbook until he rules.
 
 ## Onboarding a class-A service (one at a time, on his word)
 
@@ -47,7 +101,7 @@ that already has a home.
 5. **Egress through the façade.** Lane code calls the provider's API
    directly over HTTPS, outbound only. If the service needs a callback
    or webhook, it gets exactly one route added under
-   `api.<lane-domain>` in the Caddyfile — path-scoped to that service,
+   `api.<lane-domain>` in the nginx lane conf — path-scoped to that service,
    source-gated, and reviewed like a new door, because it is one.
    No inbound route exists by default; the façade ships dark.
 6. **Verify, then log.** One read-only call through the lane (list,
@@ -83,9 +137,9 @@ them, and an overrule lands here, not in a side file.*
 
 | Surface | TTL (default) | Why |
 |---|---|---|
-| Stream — sealed toy assets (`widgets/*.html` + static files) | `Cache-Control: public, max-age=86400` (24 h) | Toys are sealed and versioned in git; a cached copy can never be a stale secret. Longest-sane per canon. Enforced in `Caddyfile.template` (`stream.` vhost). |
+| Stream — sealed toy assets (`widgets/*.html` + static files) | `Cache-Control: public, max-age=86400` (24 h) | Toys are sealed and versioned in git; a cached copy can never be a stale secret. Longest-sane per canon. Enforced in `nginx-lane.conf.template` (`stream.` vhost). |
 | Stream — hub page and any dynamic response | `no-cache` (revalidate every load) | The hub reflects live lane state; a cached hub is a wrong hub. |
-| Generation surfaces (`gen.`, `genapi.`) | `no-store` | Private-lane only, forever. Nothing from the generation lane is ever cacheable. Enforced in `Caddyfile.template`. |
+| Generation surfaces (`gen.`, `genapi.`) | `no-store` | Private-lane only, forever. Nothing from the generation lane is ever cacheable. Enforced in `nginx-lane.conf.template`. |
 | Lane session tokens (any session a lane service issues — SwarmUI, dispatcher, future façade logins) | **8 h** maximum life, no silent renewal | Token-based authority is canon (ECDSA tier doc); a token with no clock on it is a standing credential. Basic-auth vhosts are stateless and issue no session — this row binds the first service that does. |
 | Dispatcher job / upload tokens (`genapi.` uploads, job handles) | **1 h** | A job handle is a capability; it should die with the job's working window. |
 | Signed / presigned links to Drive-fed **private** assets | **15 min** | Credential-bearing by construction — shortest sane TTL on the lane. (Public static assets need no signature and get none.) |
@@ -121,17 +175,29 @@ them, and an overrule lands here, not in a side file.*
 
 ## Bring-up order (when the RED gates clear)
 
+`npm run deploy:bootstrap` (mirror package) drives steps 2–5 in
+order; the list below is what it does, and the manual order if it is
+ever run by hand.
+
 1. Oracle VM stands (his API-key paste — RED).
-2. `bootstrap-vm.sh` clones the workspace and starts the stream.
-3. Caddy installed; `Caddyfile.template` rendered with the lane domain,
-   ranges, and a node-generated auth hash; DNS confirmed pointing at
-   the VM (his hand); `caddy validate` passes on the node before the
-   service starts.
-4. Stream answers at `stream.<domain>` from a tailnet address.
-5. Generation stack follows its own package
+2. NGINX + certbot installed; **certbot signs off at NGINX**
+   (`certbot certonly --nginx` for every lane name, per the template
+   header) once DNS points at the VM (his hand); certbot.timer armed
+   for renewal.
+3. `nginx-lane.conf.template` rendered with the lane domain and
+   ranges; htpasswd created on the node; `nginx -t` passes before
+   reload.
+4. MariaDB installed and hardened as its own sealed step
+   (`install-mariadb.sh` — strict drop-in, then the community
+   hardening role from our fork; seal check prints zero counts).
+5. `bootstrap-vm.sh` clones the workspace and starts the stream;
+   the showcase file is copied to `/srv/luhm/showcase/`.
+6. Stream answers at `stream.<domain>` from a tailnet address; the
+   showcase answers at the apex from anywhere.
+7. Generation stack follows its own package
    ([`../generation/`](../generation/)) behind `gen.` / `genapi.`.
-6. Class-A services onboard one at a time per the steps above.
-7. The watch terminal (below) comes up last — after the work it
+8. Class-A services onboard one at a time per the steps above.
+9. The watch terminal (below) comes up last — after the work it
    watches exists.
 
 ## The watch terminal (`term.`)
@@ -165,7 +231,7 @@ and only posture he gets through this surface is **VIEW**.
   her work is never interrupted by the bound.
 - **Templates:** `ttyd-watch.service.template`,
   `ttyd-watch-ttl.service.template`, `ttyd-watch-ttl.timer.template`
-  in this folder; the `term.` vhost in `Caddyfile.template`.
+  in this folder; the `term.` vhost in `nginx-lane.conf.template`.
 
 Bring-up (on the node, after step 3 of the bring-up order):
 
@@ -178,7 +244,7 @@ Bring-up (on the node, after step 3 of the bring-up order):
 3. Render the three unit templates (system or user scope, matching
    the other lane units), install, `systemctl daemon-reload`,
    `systemctl enable --now ttyd-watch.service ttyd-watch-ttl.timer`.
-4. Render the Caddyfile including the `term.` vhost; `caddy validate`
+4. Render the nginx lane conf including the `term.` vhost; `nginx -t`
    before reload.
 
 On-node validation (all five, in order):

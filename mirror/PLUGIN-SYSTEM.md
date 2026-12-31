@@ -139,12 +139,35 @@ above sit on it:
   work runs on node:crypto; a bare browser defers verification to the
   node servlet layer, because the pass is a synchronous contract and
   SubtleCrypto is async-only.
-- **Custom little server apps:** **HTML5 + NGINX** — the sealed toys
-  are the HTML5 face; the mirror stream and the lane's proxy templates
-  (`deploy/`) are the serving layer they ride on.
-- **Backend:** **Python + NPM** — Python is the authority (registry,
+- **Operating system: Ubuntu 26 LTS on both stacks** — the Oracle VM
+  stack and the GitHub workspace stack are Ubuntu 26 LTS aligned and
+  cloned as a pair: the VM is a clone of the GitHub workspace stack
+  (the service-mirror canon), so the pair never drifts in kind.
+- **Client layer: CSS, HTML5, JavaScript, WebGPU.** The sealed toys
+  are the HTML5 face. **CSS parallax** is a named house technique —
+  the Lum Hangout's layered-parallax trick is its reference build.
+  The live layer aligns fully to **NPM JavaScript + WebGPU**, and
+  **live 3D is the WebGPU lane's purpose**: its asset feed is the
+  **Destiny Child mutation pipeline** (canon donor law — the Destiny
+  Child Drive vault is the donor source; assets are mutated, never
+  used raw as final).
+- **Web server: NGINX, and only NGINX** — the encapsulated web server
+  (the Professor's stack-completion correction, Dec 30, 2026): it
+  serves the static FQDN showcase itself and reverse-proxies the
+  mirror stream and every lane surface (`deploy/nginx-lane.conf.template`,
+  primary; the Caddy template is retained as the documented
+  alternative). **Certbot signs off at NGINX** — Let's Encrypt only.
+- **Backend: Python + NPM** — Python is the authority (registry,
   swaps, the stream, the dispatcher); this package's `package.json`
-  is the npm home, and the test battery runs through it (`npm test`).
+  is the npm home, the test battery runs through it (`npm test`), and
+  the enterprise install path runs through it too
+  (`npm run deploy:bootstrap` → `deploy/bootstrap-lane.sh`).
+- **Strict SQL database: MariaDB** on the node — strict modes,
+  loopback-only bind, hardened as its own sealed step by the
+  community DevSec hardening role taken from our fork
+  (`deploy/install-mariadb.sh`, `deploy/mysql-hardening-playbook.yml`).
+  The plugin registry's authority remains the SoT exactly as built
+  above; MariaDB is the lane services' strict SQL store beside it.
 - **Package home:** **a Space holds the NPM files** — the npm package
   for the widget system lives in its Space, the sanest shelf for it.
 - **Encapsulation:** **Gradle** on the APK side (the LuHm Shell /

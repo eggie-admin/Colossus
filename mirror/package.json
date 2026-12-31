@@ -1,5 +1,5 @@
 {
-  "description": "LuHm Mirror \u2014 JS tooling manifest for the fleet's widget/servlet layer. Declares structure and scripts only: the stream server is Python (stdlib, zero dependencies) and the sealed widget toys are plain HTML. This manifest exists so npm tooling has one canon home in the fleet; it pulls nothing.",
+  "description": "LuHm Mirror \u2014 JS tooling manifest for the fleet's widget/servlet layer, and the npm home of the lane's enterprise bootstrap (the deploy:* scripts drive deploy/bootstrap-lane.sh: NGINX primary + certbot, MariaDB strict + community hardening). The stream server is Python (stdlib, zero dependencies) and the sealed widget toys are plain HTML. This manifest exists so npm tooling has one canon home in the fleet; it pulls nothing.",
   "engines": {
     "node": ">=18"
   },
@@ -12,7 +12,10 @@
     "cross:test": "python3 test_cross_impl.py",
     "test": "python3 test_manifest_pass.py && python3 test_plugin_system.py && python3 test_cross_impl.py",
     "stream": "python3 service/stream_server.py",
-    "stream:check": "python3 -m py_compile service/stream_server.py"
+    "stream:check": "python3 -m py_compile service/stream_server.py",
+    "deploy:bootstrap": "bash deploy/bootstrap-lane.sh",
+    "deploy:mariadb": "bash deploy/install-mariadb.sh",
+    "deploy:check": "bash -n deploy/bootstrap-lane.sh && bash -n deploy/install-mariadb.sh && bash -n deploy/bootstrap-vm.sh && echo 'deploy scripts: bash -n clean'"
   },
   "version": "0.2.0"
 }

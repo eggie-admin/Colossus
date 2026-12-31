@@ -1,0 +1,41 @@
+---
+# LuHm lane — MariaDB hardening playbook (the sealed hardening step)
+#
+# Staged Wed Dec 30, 2026. NOT RUN — no node exists yet (Oracle gate).
+# Applies the community MySQL hardening role from the DevSec Hardening
+# Framework, taken from OUR FORK per the vendor rule:
+#   upstream: https://github.com/dev-sec/ansible-collection-hardening
+#   our fork: https://github.com/eggie-admin/ansible-collection-hardening
+#             (forked Dec 30, 2026 via gh repo fork; isFork verified)
+# The role used is roles/mysql_hardening — verified by reading it:
+# it fails closed unless the root password is changed from its
+# placeholder, sets the root password and a 0400 ~/.my.cnf, removes
+# anonymous users, removes the test database, deletes every root row
+# that is not localhost/127.0.0.1/::1 (no remote root), and writes the
+# hardened server options. Its README requires "an existing
+# installation of MySQL or MariaDB" and its tasks handle MariaDB
+# >= 10.4 explicitly — it fits a strict MariaDB install.
+#
+# The root password is read from the node's secret store at run time
+# (runbook step: /srv/luhm/secrets/mariadb.root, mode 0600). It is
+# never in this file, never in git, never in SQL — pointer only.
+# install-mariadb.sh refuses to reach this playbook if that file is
+# missing.
+#
+# Run (on the node, by install-mariadb.sh):
+#   ansible-galaxy collection install \
+#     "git+https://github.com/eggie-admin/ansible-collection-hardening.git"
+#   ansible-playbook -i localhost, deploy/mysql-hardening-playbook.yml
+
+- name: LuHm lane — harden MariaDB (DevSec mysql_hardening, our fork)
+  hosts: localhost
+  connection: local
+  become: true
+  vars:
+    mysql_root_password: "{{ lookup('ansible.builtin.file', '/srv/luhm/secrets/mariadb.root') | trim }}"
+    mysql_remove_anonymous_users: true
+    mysql_remove_remote_root: true
+    mysql_remove_test_database: true
+    mysql_hardening_skip_show_database: true
+  roles:
+    - devsec.hardening.mysql_hardening

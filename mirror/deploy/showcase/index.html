@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!--
+  LuHm FQDN showcase — the studio's front window (STATIC TEMPLATE)
+  Staged Wed Dec 30, 2026 (stack-completion pass). NOT DEPLOYED.
+
+  This is the apex page for __LANE_DOMAIN__: a simple static embed
+  system — his latest Spotify, his latest Instagram post, his latest
+  art piece. Nothing dynamic, nothing from the private lane; every
+  block is an embed of already-public work. NGINX serves it as-is
+  from /srv/luhm/showcase (see ../nginx-lane.conf.template, apex
+  vhost). The notes for this page live in GitHub, beside the file:
+    mirror/deploy/showcase/README.md
+    https://github.com/eggie-admin/Colossus/blob/main/mirror/deploy/showcase/README.md
+
+  UPDATING = editing the three marked slots below and re-copying the
+  file to the node. Each slot carries a comment saying what to swap.
+  Layout law: percent / viewport units only — no hard-pixel layout.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pirate Daddy Studios</title>
+<meta name="description" content="Pirate Daddy Studios — the latest sounds, the latest post, the latest piece.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #0a0a0c;
+    color: #e8e2d5;
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header { width: 92%; max-width: 92%; padding: 4vh 0 2vh; text-align: center; }
+  header h1 { color: #f2ead8; font-size: 5.5vmin; letter-spacing: .12em; font-weight: normal; }
+  header p  { color: #ffb43c; font-size: 2.2vmin; letter-spacing: .3em; margin-top: 1vh; }
+  main {
+    width: 92%;
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2%;
+    justify-content: center;
+    align-items: flex-start;
+    padding-bottom: 3vh;
+  }
+  section.panel {
+    width: 31%;
+    min-width: 30%;
+    background: #101014;
+    border: 1px solid #2a2a33;
+    padding: 2%;
+  }
+  section.panel h2 {
+    color: #ffb43c;
+    font-size: 2.4vmin;
+    letter-spacing: .25em;
+    font-weight: normal;
+    text-align: center;
+    margin-bottom: 2vh;
+  }
+  section.panel iframe { width: 100%; border: 0; display: block; }
+  section.panel iframe.spotify { height: 42vh; }
+  section.panel figure { width: 100%; }
+  section.panel figure img { width: 100%; height: auto; display: block; }
+  section.panel figcaption {
+    color: #e8e2d5; text-align: center; margin-top: 1.5vh; font-size: 2vmin;
+  }
+  section.panel figcaption a { color: #ffb43c; text-decoration: none; }
+  footer { width: 92%; text-align: center; padding: 2vh 0 3vh; color: #8a8578; font-size: 1.8vmin; }
+  @media (max-width: 900px) {
+    section.panel { width: 100%; margin-bottom: 2vh; }
+    header h1 { font-size: 8vmin; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PIRATE DADDY STUDIOS</h1>
+  <p>THE LATEST &middot; ALWAYS THE LATEST</p>
+</header>
+
+<main>
+
+  <!-- ============ SLOT 1: LATEST SPOTIFY ============
+       The Pirate Daddy Radio embed. To change what's playing, swap
+       the playlist ID in the src below for another channel ID from
+       the Radio record (Pirate Daddy Radio Toy Space, space.json):
+         all-vibes        6s4oqg37MKeqMnRXtGTEbP   (default, below)
+         unfiled          7lR7hgEvQstmxMtCQm95cR
+         youtube-import   6yLCH7fEbp7bEHdwVVlgiC
+         video-bench      41jC9zOjsZBOi5KWwdRHRP
+         studio-woes-funk 21Nt4L3XT9w7mR7ZqSI0E3
+         concept-session  4lGKqlcu4h8TgI8KgP0RGq
+         dark-industrial  1SPC4hxJMQjHignPcJD9mt
+         after-dark       0E5zQIIVUodcuTDBXiVJRC
+       The playlist's contents update on Spotify itself — the embed
+       follows automatically; only a channel change touches this file. -->
+  <section class="panel">
+    <h2>NOW PLAYING</h2>
+    <iframe class="spotify" title="Pirate Daddy Radio on Spotify"
+      src="https://open.spotify.com/embed/playlist/6s4oqg37MKeqMnRXtGTEbP?utm_source=generator&amp;theme=0"
+      loading="lazy" allowfullscreen
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  </section>
+
+  <!-- ============ SLOT 2: LATEST INSTAGRAM POST ============
+       @eggiebagelface. Instagram has no "latest post" embed — the
+       permalink IS the post. To update: replace BOTH __INSTAGRAM_POST_URL__
+       occurrences below with the newest post's URL
+       (https://www.instagram.com/p/XXXXXXX/). Rotates by hand today;
+       a future bot rewrites exactly this one slot. -->
+  <section class="panel">
+    <h2>LATEST POST</h2>
+    <blockquote class="instagram-media" data-instgrm-captioned
+      data-instgrm-permalink="__INSTAGRAM_POST_URL__"
+      data-instgrm-version="14"
+      style="background:#101014; border:0; margin:0 auto; width:100%;">
+      <a href="__INSTAGRAM_POST_URL__" target="_blank" rel="noopener">@eggiebagelface on Instagram</a>
+    </blockquote>
+    <script async src="https://www.instagram.com/embed.js"></script>
+  </section>
+
+  <!-- ============ SLOT 3: LATEST ART PIECE ============
+       Replace the three __LATEST_ART_*__ placeholders with the newest
+       public piece: image URL (his public art shelf), its title, and
+       the page it lives on. Keep it public-lane work only — nothing
+       crosses from the private lane to this page, ever. -->
+  <section class="panel">
+    <h2>LATEST PIECE</h2>
+    <figure>
+      <a href="__LATEST_ART_LINK__">
+        <img src="__LATEST_ART_IMAGE__" alt="__LATEST_ART_TITLE__">
+      </a>
+      <figcaption>
+        <a href="__LATEST_ART_LINK__">__LATEST_ART_TITLE__</a>
+      </figcaption>
+    </figure>
+  </section>
+
+</main>
+
+<footer>Pirate Daddy Studios, Inc. &middot; Canton, Michigan</footer>
+
+</body>
+</html>

@@ -1,26 +1,122 @@
-# LuHm One-Lane — reverse proxy (nginx, alternative)
+# LuHm One-Lane — reverse proxy (NGINX, PRIMARY)
 #
-# Staged Wed Dec 30, 2026. NOT DEPLOYED. Use ONLY if Caddy cannot
-# express something the lane needs; Caddy (Caddyfile.template) is the
-# primary because it gives automatic Let's Encrypt TLS per canon.
+# Staged Wed Dec 30, 2026; promoted to PRIMARY the same night by the
+# Professor's stack-completion correction (22:53 EST): "we are
+# specifically just using NGINX to be its own encapsulated web server."
+# NGINX is the lane's encapsulated web server, full stop — it serves
+# the static showcase itself and reverse-proxies everything else.
+# Caddyfile.template is RETAINED in this folder as the documented
+# alternative (demoted, not deleted): use it only if NGINX cannot
+# express something the lane needs.
 #
-# Render at deploy time:
+# NOT DEPLOYED. Render at deploy time:
 #   sed -e 's/__LANE_DOMAIN__/piratedaddystudios.games/g' \
 #       -e 's/__TAILNET_RANGE__/100.64.0.0\/10/g' \
 #       -e 's/__HOME_RANGE__/HOME_CIDR/g' \
 #       nginx-lane.conf.template > /etc/nginx/conf.d/luhm-lane.conf
 #
-# Differences from the Caddy version, stated honestly:
-#   * TLS is NOT automatic here. Certificates come from certbot
-#     (Let's Encrypt) run by hand at deploy:
-#       certbot --nginx -d stream.__LANE_DOMAIN__ ...
-#     Renewal is certbot's systemd timer.
-#   * Basic-auth passwords live in /etc/nginx/luhm.htpasswd, created on
-#     the node (openssl passwd -apr1) — a node-local secret, never in
-#     git, never in SQL (pointer only).
-#   * DNS must point at the VM before certbot runs; DNS records are the
-#     Professor's hand wherever DNS lives — Cloudflare config is never
-#     touched by this program.
+# TLS: CERTBOT SIGNS OFF AT NGINX. Let's Encrypt only (canon).
+# Sealed issuance flow (run once, on the node, in this order):
+#   1. DNS for every name below points at the VM (the Professor's hand
+#      wherever DNS lives — Cloudflare config is never touched here).
+#   2. nginx installed with a throwaway port-80 default only, then:
+#        certbot certonly --nginx \
+#          -d __LANE_DOMAIN__ -d www.__LANE_DOMAIN__ \
+#          -d stream.__LANE_DOMAIN__ -d gen.__LANE_DOMAIN__ \
+#          -d genapi.__LANE_DOMAIN__ -d term.__LANE_DOMAIN__ \
+#          -d api.__LANE_DOMAIN__
+#      (api. included even though the façade ships dark — its vhost
+#      references a cert path, and nginx -t fails on a missing file.)
+#      (authenticator only — it does not rewrite this file; the cert
+#      paths below are exactly where certbot puts them.)
+#   3. Render + install this file, `nginx -t`, reload.
+#   4. Renewal is certbot's systemd timer (`systemctl enable --now
+#      certbot.timer`); prove it once with `certbot renew --dry-run`.
+# Port 80 exists only to answer ACME challenges and redirect to 443.
+#
+# Basic-auth passwords live in /etc/nginx/luhm.htpasswd, created on
+# the node (openssl passwd -apr1) — a node-local secret, never in
+# git, never in SQL (pointer only).
+#
+# ---------------------------------------------------------------------
+# REVERSE TOPOLOGY — one FQDN, one focus (the Professor's map, 22:54)
+#
+# The repositories align to a reverse-proxy topology keyed to each
+# FQDN's focus: the domain name IS the routing table. The repo layout
+# mirrors this map — each surface's code and notes live under the
+# path named here, and the showcase's notes live in GitHub
+# (deploy/showcase/README.md).
+#
+#   FQDN                          FOCUS                  UPSTREAM / SOURCE
+#   ----------------------------  ---------------------  ------------------------------
+#   __LANE_DOMAIN__ (+ www.)      SHOWCASE (public)      static /srv/luhm/showcase —
+#                                                        Spotify / Instagram / latest-art
+#                                                        embeds, served by NGINX itself
+#   stream.__LANE_DOMAIN__        MIRROR STREAM          127.0.0.1:8787 (mirror/service/)
+#   gen.__LANE_DOMAIN__           GENERATION FRONT DOOR  127.0.0.1:7801 (SwarmUI)
+#   genapi.__LANE_DOMAIN__        GENERATION API         127.0.0.1:8188 (ComfyUI)
+#   term.__LANE_DOMAIN__          WATCH TERMINAL         127.0.0.1:7681 (ttyd, read-only)
+#   api.__LANE_DOMAIN__           EGRESS FAÇADE          dark — per-service routes are
+#                                                        added one at a time (runbook)
+#
+# Every vhost except the showcase is a PRIVATE surface: source range
+# first (@allowed equivalent: tailnet CGNAT + his home range), the
+# generation + terminal sites add basic auth on top. If a range is
+# unknown at deploy time, leave the gate CLOSED — an unfilled
+# __HOME_RANGE__ placeholder fails the config load, which is the safe
+# direction. The showcase is public BY DESIGN: it carries embeds of
+# already-public work and nothing from the private lane, ever.
+#
+# TTL LAW (ONE-LANE-RUNBOOK.md, "Time-to-live law"): credential-bearing
+# and private responses are never cacheable (no-store / no-cache);
+# only sealed, versioned, public-safe assets carry a long cache TTL
+# (86400s). The add_header directives below are the mechanical half of
+# that law.
+# ---------------------------------------------------------------------
+
+# --- HTTP: ACME + redirect only ---------------------------------------
+server {
+    listen 80;
+    server_name __LANE_DOMAIN__ www.__LANE_DOMAIN__
+                stream.__LANE_DOMAIN__ gen.__LANE_DOMAIN__
+                genapi.__LANE_DOMAIN__ term.__LANE_DOMAIN__
+                api.__LANE_DOMAIN__;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# --- The FQDN showcase (apex — public, static, embeds) -----------------
+# The studio's front window: latest Spotify, latest Instagram post,
+# latest art piece — a static embedded page (deploy/showcase/), served
+# by NGINX itself from /srv/luhm/showcase. No lane data, no proxying,
+# no gate: everything on it is already public somewhere else.
+server {
+    listen 443 ssl;
+    server_name __LANE_DOMAIN__ www.__LANE_DOMAIN__;
+
+    ssl_certificate     /etc/letsencrypt/live/__LANE_DOMAIN__/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/__LANE_DOMAIN__/privkey.pem;
+
+    root /srv/luhm/showcase;
+    index index.html;
+
+    # TTL law: the page itself revalidates (the "latest" slots must
+    # not go stale); versioned static assets cache long.
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+    location ~* \.(js|css|png|jpe?g|webp|svg|ico|woff2?|mp4|apng|glb)$ {
+        add_header Cache-Control "public, max-age=86400, immutable";
+    }
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
 
 # --- The mirror stream -------------------------------------------------
 server {
@@ -34,9 +130,8 @@ server {
     allow __HOME_RANGE__;
     deny all;
 
-    # TTL law (ONE-LANE-RUNBOOK.md, "Time-to-live law"): sealed toy
-    # assets cache long; everything else revalidates. Same values as
-    # the Caddy primary — keep the two templates in step.
+    # TTL law: sealed toy assets cache long; everything else
+    # revalidates.
     location ~* \.(js|css|png|jpe?g|webp|svg|ico|woff2?|mp4|apng|glb)$ {
         proxy_pass http://127.0.0.1:8787;
         proxy_set_header Host $host;
@@ -110,6 +205,45 @@ server {
         proxy_set_header Connection "upgrade";
         proxy_read_timeout 600s;  # generation jobs are long
         # TTL law: generation API responses are never cacheable.
+        add_header Cache-Control "no-store";
+    }
+}
+
+# --- The watch terminal (ttyd, read-only) ------------------------------
+# PURPOSE (the Professor's correction, Dec 30, 2026): the terminal is
+# how he WATCHES Lum work — not a tool handed to him. ttyd runs
+# --readonly and the served command is a read-only tmux attach (-r):
+# no keystroke path exists through this vhost, ever. Interactive
+# terminal work stays Lum-side, on her own routes.
+# Gated exactly like genapi: source range + basic auth; ttyd itself
+# binds loopback only. Viewer sessions are bounded at 1h (TTL law
+# default for terminal sessions) by the ttyd-watch-ttl timer
+# restarting the glass — NOT by the proxy; Lum's tmux session
+# survives glass restarts.
+server {
+    listen 443 ssl;
+    server_name term.__LANE_DOMAIN__;
+
+    ssl_certificate     /etc/letsencrypt/live/term.__LANE_DOMAIN__/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/term.__LANE_DOMAIN__/privkey.pem;
+
+    allow __TAILNET_RANGE__;
+    allow __HOME_RANGE__;
+    deny all;
+
+    auth_basic "private lane";
+    auth_basic_user_file /etc/nginx/luhm.htpasswd;
+
+    location / {
+        proxy_pass http://127.0.0.1:7681;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # ttyd is websocket-driven.
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        # TTL law: the watch surface is never cacheable.
         add_header Cache-Control "no-store";
     }
 }

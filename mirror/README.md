@@ -31,8 +31,11 @@ the same services from our side** —
 | Pi bootstrap | `deploy/pi-bootstrap.sh` | Written Dec 30; same flow, `~/luhm` base + user unit deltas |
 | One-lane service inventory + lane map | `deploy/ONE-LANE-INVENTORY.md` | Written Dec 30 (one-lane alignment): every connector/wallet classed A/B/C/D, wallet boundary, FQDN map |
 | One-lane runbook | `deploy/ONE-LANE-RUNBOOK.md` | Written Dec 30: onboarding, secret-store custody (pointers only), egress rules, private/public split |
-| Reverse proxy — Caddy (primary) | `deploy/Caddyfile.template` | Written Dec 30; static-checked (no caddy binary in sandbox — validate on node at deploy) |
-| Reverse proxy — nginx (alternative) | `deploy/nginx-lane.conf.template` | Written Dec 30; static-checked (same caveat) |
+| Reverse proxy — NGINX (primary, encapsulated web server; certbot signs off at NGINX) | `deploy/nginx-lane.conf.template` | Written Dec 30; promoted to primary in the stack-completion pass; static-checked (no nginx binary in sandbox — validate on node at deploy) |
+| Reverse proxy — Caddy (alternative, retained) | `deploy/Caddyfile.template` | Written Dec 30; demoted to documented alternative in the stack-completion pass |
+| Lane bootstrap — enterprise, through NPM (`npm run deploy:bootstrap`) | `deploy/bootstrap-lane.sh` + `package.json` deploy:* scripts | Written Dec 30 (stack completion): packages → certbot → NGINX render → MariaDB sealed step → workspace clone + stream |
+| MariaDB — strict SQL (drop-in + sealed install/hardening step) | `deploy/mariadb-lane.cnf.template`, `deploy/install-mariadb.sh`, `deploy/mysql-hardening-playbook.yml` | Written Dec 30 (stack completion): loopback-only strict MariaDB; hardening = DevSec mysql_hardening role from our fork (eggie-admin/ansible-collection-hardening) |
+| FQDN showcase (static embed page + notes) | `deploy/showcase/index.html` + `deploy/showcase/README.md` | Written Dec 30 (stack completion): latest Spotify / Instagram / art embeds, percent layout, house style |
 | JS tooling manifest (npm) | `package.json` + `package-lock.json` | Written Dec 30 (netplan/npm/TTL close-out): structure + scripts only, zero dependencies; lockfile generated offline, nothing pulled |
 | TTL law | `deploy/ONE-LANE-RUNBOOK.md` § "Time-to-live law" + header directives in both proxy templates | Written Dec 30: cache/session/token/signed-link/DNS TTL defaults, aligned to the ECDSA tier doc's TTL discipline |
 
