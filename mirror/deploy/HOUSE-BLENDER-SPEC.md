@@ -23,6 +23,9 @@ The focus, in his order: **textures · improving polygons · applying animations
 ## The print-master pipeline (Professor, Dec 31, 2026 ~04:08 EST)
 3D-print models are the high-polygon reference class — very-high-poly free community assets (anime models included) built for printing, hence static and unrigged. The house development line: **print master → art/anatomy analysis (golden-spiral read) → rigging developed and aligned → animations applied → textures developed to the MetaHuman technique → encapsulated as a Blender project aligned to the community plugins, to canon.** The vault keeps them on their own shelf (print-masters/) with per-asset development state along that line.
 
+## Topology doctrine (Professor, Dec 31, 2026 ~04:10 EST)
+Once rigging topology is in place (smart topology first), remember what low-poly IS in this house: **the low-poly version exists to generate the texture matrix** — it is the cage the high-poly print master's detail bakes down through (normals/AO/maps) so the MetaHuman-grade textures carry the detail while the rig stays light and animatable. Low-poly is a tool of the texture pipeline, never the product and never the quality ceiling.
+
 ## State
 - Fork: LIVE (eggie-admin/blender, isFork verified Dec 31, 2026).
 - Addon suite: NOT STARTED — first build target when Skuld's seat takes it up.
