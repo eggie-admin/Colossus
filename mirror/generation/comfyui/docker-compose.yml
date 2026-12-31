@@ -1,0 +1,54 @@
+# Self-host generation lane — ComfyUI backend + SwarmUI front door
+#
+# Staged Wed Dec 30, 2026. NOT DEPLOYED. Skeleton per the deep-research
+# report §2/§4 (Dec 30, 2026).
+#
+# SECURITY LAW: ComfyUI ships with NO authentication. Both services bind
+# to localhost ONLY. Reach them from another machine exclusively through
+# an SSH tunnel or an authenticated reverse proxy / VPN — never expose
+# 8188 or 7801 bare to a network. A publicly reachable ComfyUI is an
+# open generation server for whoever finds it.
+#
+# At deploy time: pin image digests (do not float on tags), adjust the
+# volume mount points to the chosen image's internal layout, and record
+# the pins in this file.
+
+services:
+  comfyui:
+    # Widely used community ComfyUI image; pin the digest at deploy.
+    image: yanwk/comfyui-boot:cu124-slim
+    container_name: luhm-comfyui
+    restart: unless-stopped
+    # Localhost ONLY — see the security law above.
+    ports:
+      - "127.0.0.1:8188:8188"
+    volumes:
+      # Weights are pulled per ../models/manifest.yaml — never committed.
+      - ./data/models:/workspace/ComfyUI/models
+      - ./data/workflows:/workspace/ComfyUI/user/default/workflows
+      - ./data/input:/workspace/ComfyUI/input
+      - ./data/output:/workspace/ComfyUI/output
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # Optional human front door (research §2: best front door — simple
+  # Generate tab + A/B grid tooling over the same ComfyUI backend).
+  # Enable with: docker compose --profile swarm up -d
+  swarmui:
+    profiles: ["swarm"]
+    build:
+      context: https://github.com/mcmonkeyprojects/SwarmUI.git
+      dockerfile: .docker/SwarmUI.Dockerfile # verify path at deploy; SwarmUI's repo layout wins
+    container_name: luhm-swarmui
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7801:7801"
+    volumes:
+      - ./data/swarm:/Data
+    depends_on:
+      - comfyui

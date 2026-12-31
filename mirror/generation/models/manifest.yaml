@@ -1,0 +1,90 @@
+# Model manifest — generation lane
+#
+# Staged Wed Dec 30, 2026 from the deep-research report (§3). NO WEIGHTS
+# ARE DOWNLOADED OR STORED IN THIS REPO. This manifest pins what may be
+# downloaded, from where, under what licence — the worker/node pulls
+# weights from the source at deploy time and verifies sha256 against the
+# value recorded here (fill sha256 in at first verified download; a null
+# sha256 means "not yet downloaded, do not trust any copy on disk").
+#
+# LICENCE LAW (research §3): check the file, not the family. Fine-tune
+# licences differ per version and have reversed between versions before.
+# Re-check the licence of the exact pinned version before any use beyond
+# this private, non-published, non-sold pipeline — the traps below bite
+# at commercialisation, not at private use.
+
+manifest_version: 1
+updated: 2026-12-30
+
+models:
+  - name: WAI-NSFW-illustrious-SDXL
+    role: primary checkpoint — anime SDXL, Illustrious family, NSFW-capable; the PoC model (research §7)
+    family: Illustrious XL (SDXL)
+    version_to_pin: "PIN AT DOWNLOAD — record the exact version string here"
+    file: "waiNSFWIllustrious_v*.safetensors (exact filename at download)"
+    source: "Civitai, creator WAI0731 (mirror on Hugging Face acceptable if hash matches)"
+    licence: "SEE VERSION — Illustrious XL licence CHANGED between versions: v0.1 = Fair AI Public License 1.0-SD; v1.0 points to the SDXL licence (CreativeML Open RAIL++-M lineage). Record which one the pinned version carries."
+    licence_trap: "Version drift is the trap: a newer upload under the same name may carry different terms than the file you audited. Pin version + hash, never float."
+    sha256: null
+    size_class: "~6.9 GB (SDXL fp16 safetensors)"
+    status: candidate — not downloaded
+
+  - name: WAI-ANI-NSFW-PONYXL
+    role: alternate checkpoint — Pony-family NSFW anime; needs score_9/score_8_up quality-tag prefix and clip-skip 2 conventions
+    family: Pony Diffusion V6 XL (SDXL)
+    version_to_pin: "PIN AT DOWNLOAD"
+    file: "waiANI_NSF ponyXL_v*.safetensors (exact filename at download)"
+    source: "Civitai, creator WAI0731"
+    licence: "Derivative — inherits the Pony V6 XL trap below; verify the file's own card at download."
+    licence_trap: "BASE MODEL TRAP — Pony Diffusion V6 XL ships a MODIFIED Fair AI Public License 1.0-SD: monetised inference (paid site/app/API) is prohibited without PurpleSmartAI's permission. This private, non-monetised pipeline is within the reading in research §3; a paid product would not be."
+    sha256: null
+    size_class: "~6.9 GB (SDXL fp16 safetensors)"
+    status: candidate — not downloaded
+
+  - name: Prefect Pony
+    role: alternate checkpoint — Pony-family, emphasis on NSFW and LoRA support (Horde live snapshot, research §1)
+    family: Pony Diffusion V6 XL (SDXL)
+    version_to_pin: "PIN AT DOWNLOAD"
+    file: "(exact filename at download)"
+    source: "Civitai / Hugging Face — record exact repo at download"
+    licence: "Derivative — Pony V6 XL modified Fair AI Public License 1.0-SD terms apply unless the file's card says otherwise; verify at download."
+    licence_trap: "Same monetised-inference trap as the Pony base. Do not assume the derivative relaxed it."
+    sha256: null
+    size_class: "~6.9 GB (SDXL fp16 safetensors)"
+    status: candidate — not downloaded
+
+  - name: NTR MIX IL-Noob XL
+    role: alternate checkpoint — Illustrious/NoobAI-XL derivative (Horde live snapshot, research §1)
+    family: Illustrious XL / NoobAI-XL (SDXL)
+    version_to_pin: "PIN AT DOWNLOAD"
+    file: "(exact filename at download)"
+    source: "Civitai / Hugging Face — record exact repo at download"
+    licence: "Derivative — verify the file's own licence at download; NoobAI/Illustrious lineage terms vary per file."
+    licence_trap: "Per-file licence variance: do not import the Illustrious v1.0 reading onto a derivative without checking its card."
+    sha256: null
+    size_class: "~6.9 GB (SDXL fp16 safetensors)"
+    status: candidate — not downloaded
+
+  - name: SDXL base 1.0
+    role: fallback / img2img refiner duty — generalist, cleanest licence reading of the set
+    family: SDXL base
+    version_to_pin: "1.0"
+    file: "sd_xl_base_1.0.safetensors"
+    source: "Hugging Face, stabilityai/stable-diffusion-xl-base-1.0"
+    licence: "CreativeML Open RAIL++-M — commercial use allowed within its use-restrictions; Stability claims no rights in outputs. (The Stability Community License for SD 3.x does NOT apply to SDXL base — do not conflate.)"
+    licence_trap: "None known at this version. Keep the version pinned at 1.0."
+    sha256: null
+    size_class: "~6.9 GB"
+    status: candidate — not downloaded
+
+  - name: Juggernaut XL (version X only)
+    role: generalist fallback — photoreal-leaning SDXL
+    family: SDXL
+    version_to_pin: "X (ten) — ONLY X"
+    file: "Juggernaut_X_RunDiffusion.safetensors (exact filename at download)"
+    source: "Civitai / Hugging Face — record exact repo at download"
+    licence: "Version X = OpenRAIL-M lineage (per research §3)."
+    licence_trap: "DO NOT SUBSTITUTE VERSION XI: Juggernaut XI is CC BY-NC-ND 4.0 plus gate terms (no paid API, no rehosting) — same model name, opposite rights. The manifest pins X for this reason."
+    sha256: null
+    size_class: "~6.9 GB"
+    status: candidate — not downloaded

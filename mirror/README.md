@@ -26,6 +26,9 @@ the same services from our side** —
 | rclone remote template (no secrets) | `deploy/rclone.conf.template` | Template only — token is created on the node |
 | Node layout + bring-up | `deploy/node-layout.md` | Written |
 | Config example | `config/mirror.env.example` | Paths/ports only |
+| VM bootstrap (one-command bring-up) | `deploy/bootstrap-vm.sh` | Written Dec 30; idempotent, `bash -n` clean; renders + enables the stream unit, prints status |
+| systemd unit template | `deploy/mirror-stream.service.template` | Written Dec 30; rendered by the bootstrap (system or user unit) |
+| Pi bootstrap | `deploy/pi-bootstrap.sh` | Written Dec 30; same flow, `~/luhm` base + user unit deltas |
 
 The stream serves the sealed widget toys from this repo's `widgets/`
 (dice, task list, task list mini) behind a small hub page, and injects the
@@ -36,11 +39,18 @@ LuHm Shell APK uses — so **no sealed toy file is modified**.
 
 - **STAGED, NOT DEPLOYED.** This package has not been installed on the Pi
   or any VM. The stream server is verified only on this workstation.
-- **Pi path: ungated.** Nothing blocks a Pi deployment but the doing of it.
+- **Pi path: blocked on reachability, not on the package.** This VM has
+  no route to the home LAN (Tailscale dormant, not joined) and the Pi's
+  SSH user/hostname are deliberately unrecorded deploy-time facts — so
+  the Pi cannot be staged from here until one route exists (join a node
+  to the tailnet, run from a machine on the Canton LAN, or on-site
+  hands). `deploy/pi-bootstrap.sh` is ready for that day.
 - **Oracle leg: RED-gated.** No Oracle VMs exist until the Professor pastes
   the Oracle console API key (his hand only). Not attempted here.
 - **Drive lane:** no rclone remote exists in this workstation's config;
   the remote is created on the node, signed in by the Professor there.
 - **Generation lane:** see `../proofs/proof-2026-12-30-witching-hour-supreme-witch.md`
-  for the AI Horde reachability check and what a first private test
-  generation would take.
+  for the AI Horde reachability check, and [`generation/`](generation/)
+  for the staged own-lane generation package (own-worker Horde runbook,
+  self-host ComfyUI + SwarmUI skeleton, model manifest, dry-run-only PoC
+  client — nothing run, nothing generated).
