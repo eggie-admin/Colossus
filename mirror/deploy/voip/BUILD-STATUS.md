@@ -43,8 +43,11 @@ All five netplan YAMLs parse clean; `admin.py` byte-compiles clean.
 - **MariaDB store**: schema + admin CLI are built; no database has
   been created on any box yet. First live home is the Pi (design:
   "first home"), then the VMs.
-- **Asterisk PBX**: configs are skeletons. Asterisk is not
-  installed or running on any box; nothing answers a real call yet.
+- **Asterisk PBX**: **LIVE on the workspace VM** (Jan 1, 2027 —
+  see the LIVE section below): rung 1 internal only, verified
+  end-to-end on an internal test call. On every other box the
+  configs remain staged skeletons; nothing answers a real
+  (PSTN) call yet — no trunk exists anywhere.
 - **Rung 1 worker**: `transcribe-message.sh` is referenced by the
   dialplan and specified in its comments. **Audit note (Dec 31,
   2026):** an honest placeholder STUB does ship in this package at
@@ -61,6 +64,63 @@ All five netplan YAMLs parse clean; `admin.py` byte-compiles clean.
 - **5.1 masters, two-widget/two-call vision, Net Plan balancing
   across three live VMs**: design sections in `ANSWERING-LUM.md`,
   no build.
+
+## LIVE — workspace VM stand-up (Jan 1, 2027, the Professor's Cast)
+
+He overruled the Pi-first staging from his car: rung 1 stands up
+on the workspace VM now. Deploy variant: `deploy/vm/` —
+`deploy-vm.sh` (one command, idempotent; a replacement VM
+re-runs it and converges) + `deploy/vm/README.md`.
+
+- **Asterisk 20.6.0** (apt, headless, `--no-install-recommends`)
+  under systemd: **active + enabled**. Transports bound: UDP
+  5060, TLS 5061. `chan_sip` noload'ed — PJSIP only.
+- **Seats live**: endpoints 100 / 101 / 102 loaded with digest
+  auth; seat secrets were **generated on the box** into
+  `/etc/asterisk/pjsip.local.conf` (mode 600, asterisk-owned;
+  values never printed, never synced, never committed). No
+  phone has registered yet (endpoints show Unavailable — the
+  truth until a handset registers).
+- **Dialplan verified**: all six package contexts load via
+  pbx_config with zero errors (from-linphone, studios-frontdoor,
+  film-frontdoor, lum-takemessage, internal, lum-converse).
+  Greeting converted to `/usr/share/asterisk/sounds/custom/
+  lum-greeting.wav` (8 kHz mono).
+- **Internal test call — PASSED**: originated Local 101
+  (dialing Lum) → Studios door answered → greeting played →
+  message step ran → worker stub wrote its
+  TRANSCRIPTION-PENDING marker → goodbye → clean hangup; zero
+  warnings/errors logged for the call. Test artifacts removed
+  after verification; the message box starts empty. Honest
+  limits: the synthetic Echo leg produces no audio frames, so
+  the test recording was header-only and Record ended on its
+  120 s cap rather than silence detection — real audio capture
+  is unproven until a real phone registers; and no PSTN call
+  is possible (no trunk).
+- **Trunk: staged, honestly.** The Linphone registration object
+  exists and retries against a `CANON-FILL-USERNAME` identity
+  with no password — `pjsip show registrations` reads
+  **Unregistered**. It cannot register until Geoffrey's
+  trunk-account / Linphone-password step lands (remaining
+  touches, in order: (1) trunk account + Linphone password —
+  his; (2) seat-100 secret hand-off to his phone — his; then
+  number alignment: Google Voice forward / eSIM port).
+- **MariaDB login store: still staged, by design.** Rung 1's
+  dialplan never touches it (message pointers belong to the
+  real Rung 1 worker, which has not shipped). Not improvised
+  around; the VM variant simply doesn't install it.
+- **Findings for the main ladder** (proved by this run; rung 40
+  has not been patched — flagged here for its next audit):
+  (a) Debian/Ubuntu sound lookup root is `astdatadir/sounds`
+  (`/usr/share/asterisk/sounds`), not `/var/lib/asterisk/
+  sounds` — rung 40's greeting lands where Playback cannot
+  find it. (b) A `noload` appended to stock `modules.conf`
+  lands in its trailing `[global]` section and does nothing;
+  it must be inserted inside `[modules]`. (c) The rsync'd
+  `/opt/pds-voip` tree (root:root 2770) locks the asterisk
+  daemon out of its own `messages/` dir — Record() fails
+  until the home is group-traversable by the asterisk user.
+  The VM variant handles all three.
 
 ## GATED — waiting on Geoffrey, by design
 
