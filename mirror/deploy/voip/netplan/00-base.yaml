@@ -1,0 +1,25 @@
+# Net Plan · 00-base — every cloned Ubuntu 26 VM
+# Base shape: official netplan examples (ethernets + dhcp4-overrides),
+# filled to canon. Aligns with backbone/netplan-99-luhm.yaml: renderer
+# networkd, OCI assigns addressing by DHCP, Cloudflare DNS.
+# Ladder: this file is the base rung — 50- and 60- files override it.
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    # CANON-FILL: interface name — enp0s6 is the OCI workhorse's NIC
+    # (see backbone/). Confirm on each VM with `ip -br link`.
+    enp0s6:
+      dhcp4: true
+      dhcp6: false
+      # Data lane metric, deliberately HIGHER (less preferred) than
+      # the voice lane's routes in 50-voice-lane.yaml.
+      dhcp4-overrides:
+        use-dns: false
+        route-metric: 100
+      nameservers:
+        # Cloudflare DNS, matching the zone's operator (backbone law).
+        addresses: [1.1.1.1, 1.0.0.1]
+      # This interface carries the stack's ONLY default route
+      # (delivered by DHCP). No other file in this set may add one —
+      # a second default route is how RTP egress goes random.

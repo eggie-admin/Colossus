@@ -1,0 +1,65 @@
+# Provisioning map — who gets what, on which device (YAML, hand-written Dec 29, 2026)
+# Companion to config/asterisk-pjsip.yaml (the PBX side) and apk-lane/ (the APKs).
+# SECRETS LAW: passwords are vault placeholders only. Nothing real lives here.
+
+provisioning:
+  pbx:
+    host: pi-desktop               # Ubuntu (Cinnamon/MATE) — see host-install-ubuntu.sh
+    domain: "<PBX-FQDN>"           # the mesh name the seats register to
+    sip_tls_port: 5061
+    sip_udp_port: 5060
+    tunnel: wireguard              # config/wireguard-peers.yaml
+
+  # The seat map — canon per AGENT-SEATS.md (Dec 27, 2026)
+  seats:
+    "100":
+      who: Geoffrey (Professor)
+      client: baresip              # phone, from apk-lane/ (F-Droid com.tutpro.baresip)
+      device: car-phone            # rides the WireGuard tunnel from the car office
+      registrar: "sip:<PBX-FQDN>;transport=tls"
+      password: "${SEAT_100_PASSWORD}"
+    "101":
+      who: Lum
+      client: baresip-or-linphone  # Lum's seat; Linphone is the named GPL exception if used
+      device: mesh
+      registrar: "sip:<PBX-FQDN>;transport=tls"
+      password: "${SEAT_101_PASSWORD}"
+    "102":
+      who: Nicole (Girl Daddy)
+      client: baresip
+      device: nicole-phone
+      registrar: "sip:<PBX-FQDN>;transport=tls"
+      password: "${SEAT_102_PASSWORD}"
+    "900":
+      who: Film door (Pirate Daddy Film front door)
+      client: asterisk-ivr         # answered by the PBX itself, not a handset
+      device: pi-desktop
+      registrar: local
+      password: "${SEAT_900_PASSWORD}"
+
+  phone_apps:                      # all from apk-lane/, F-Droid official repo
+    - package: org.fdroid.fdroid   # the lane itself (step 0, see INSTALL-PHONE.md)
+      role: app store for this stack
+    - package: com.celzero.bravedns
+      app: Rethink
+      role: WireGuard tunnel client (car -> Pi)
+    - package: com.craxiom.networksurvey
+      app: Network Survey
+      role: cell/tower logger — streams MQTT over the tunnel to Mosquitto on the Pi
+      mqtt:
+        broker: "10.66.0.1"        # the Pi, inside the tunnel
+        port: 8883                 # TLS
+        topic_prefix: "networksurvey"
+    - package: com.tutpro.baresip
+      app: baresip
+      role: SIP seat client (seat 100 in the car)
+    - package: org.jitsi.meet
+      app: Jitsi Meet
+      role: Company Room (replaces Zoom in the aligned lane)
+
+  numbers:
+    - did: "+17343392421"         # (734) 339-2421
+      from: TextNow                # port-out is free; see telnyx-port.sh + CUT-AND-PASTE-PROVISIONING.md
+      to: Telnyx
+      then: Asterisk trunk "telnyx" -> rings seat 100
+      status: NOT PORTED — waits on Geoffrey's one Telnyx signup sitting

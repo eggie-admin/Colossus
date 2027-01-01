@@ -1,0 +1,36 @@
+# Net Plan · 50-voice-lane — every cloned Ubuntu 26 VM
+# The VoIP tuning layer. SIP/RTP gets its own VLAN lane, its own
+# routing table, and a pinned egress — the cure for SIP/RTP
+# instability (telecom practice on netplan, verified Dec 27, 2026).
+# Ladder: sits above 00-base, below the per-VM 60- identity files.
+# The 60- files set this lane's per-VM address; this file sets the
+# lane's shape, identical on every clone.
+network:
+  version: 2
+  renderer: networkd
+  vlans:
+    # Voice lane. CANON-FILL: VLAN id — 10 is the sketch value;
+    # set to the real voice VLAN id at deploy if the site runs one,
+    # or drop the VLAN and hang the same routes/metrics off a second
+    # ethernet instead (dual-NIC separation is the other canon shape).
+    vlan-voice:
+      id: 10                                # CANON-FILL
+      link: enp0s6                          # CANON-FILL: match 00-base
+      # NO addresses here and NO default route here, on purpose:
+      # - the address is per-VM identity (60- files)
+      # - the stack's only default route lives on the data lane
+      routes:
+        # Voice-lane routes live in table 100, metric 50 —
+        # deliberately LOWER (more preferred) than the data
+        # lane's 100 inside their respective tables.
+        - to: 0.0.0.0/0
+          via: 198.51.100.1                 # CANON-FILL: voice-lane gateway (example is RFC 5737 TEST-NET-2)
+          table: 100
+          metric: 50
+      routing-policy:
+        # Policy routing: anything sourced from the voice subnet
+        # is pinned to table 100 — SIP/RTP always leaves by the
+        # same door, on the same public face, every call.
+        - from: 198.51.100.0/24             # CANON-FILL: voice subnet (example is RFC 5737 TEST-NET-2)
+          table: 100
+          priority: 100

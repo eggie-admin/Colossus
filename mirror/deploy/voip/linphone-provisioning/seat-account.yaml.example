@@ -1,0 +1,36 @@
+# Per-seat Linphone client provisioning — TEMPLATE (one copy per seat)
+# =====================================================================
+# The trunk identity (the outside line) lives in linphone-account.yaml
+# and registers to sip.linphone.org. A SEAT is different: the seat's
+# Linphone app registers to the house PBX (Asterisk on the Pi) as
+# extension 100 / 101 / 102 — see asterisk/pjsip.conf, which carries
+# the matching endpoint + auth + AOR for each seat.
+#
+# Copy this file per seat, fill the two CANON-FILL values, and hand it
+# to that seat's phone. The seat password is NEVER in this file —
+# it is set in the app from the Secure Vault at deploy, the same law
+# as every other secret in this package (PDS_EXT100/101/102_PASSWORD
+# are the deploy-env names on the PBX side).
+#
+# Seats (AGENT-SEATS.md): 100 Geoffrey · 101 Lum · 102 Nicole.
+# The Film door (900) has NO seat template on purpose: it is a door
+# in the dialplan (extensions.conf [internal] 900 -> film-frontdoor),
+# not a device that registers.
+
+seat:
+  extension: "CANON-FILL-EXT"              # 100 | 101 | 102
+  identity: "sip:CANON-FILL-EXT@piratedaddystudios.games"
+  registrar: "sip:CANON-FILL-PBX-HOST;transport=tls"
+  # registrar host = the Pi's tailnet/LAN name or the Studios FQDN,
+  # filled at deploy once the Pi route lands (TWO-TOUCHES.md, Touch 1).
+  realm: "piratedaddystudios.games"
+  # password: NEVER here — Secure Vault only (secrets-never-in-config law)
+transport:
+  tls_port: 5061                           # matches pjsip.conf transport-tls
+  udp_port: 5060
+codecs:
+  audio: [opus, PCMU, PCMA]                # matches pjsip.conf allow = opus,ulaw,alaw
+  video: [VP8, H264]
+features:
+  encryption: zrtp                         # available on the Linphone client
+  presence: true

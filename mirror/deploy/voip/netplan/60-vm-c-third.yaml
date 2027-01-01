@@ -1,0 +1,23 @@
+# Net Plan · 60-vm-c-third — VM-C ONLY (third FQDN identity)
+# Identity rung: this box's per-VM addressing. Deploy ONLY on VM-C.
+# Identity: the third fully qualified domain name — Geoffrey named
+# "the other fully qualified domain name" as a second/third attach
+# on Dec 27, 2026; WHICH FQDN is his call, still pending in
+# ANSWERING-LUM.md. This file is the shaped placeholder for that
+# identity: three identities, three cloned three-tier VMs, one Net
+# Plan (his capstone).
+# Ladder: overrides 00-base and 50-voice-lane for this VM only.
+network:
+  version: 2
+  renderer: networkd
+  vlans:
+    vlan-voice:
+      addresses:
+        # CANON-FILL: VM-C's voice-lane address, AND the identity
+        # itself — FQDN, line, and mail for this box are CANON-FILL
+        # until Geoffrey names the third FQDN. Sketch value is in
+        # the RFC 5737 documentation range on purpose.
+        - 198.51.100.12/24                  # CANON-FILL
+  # Data lane stays DHCP from 00-base (OCI assigns). Static sketch,
+  # if ever needed, mirrors the other 60- files with this VM's own
+  # CANON-FILL values — never another VM's.

@@ -1,0 +1,21 @@
+# Lum VoIP — Linphone free SIP provisioning (Professor's mini cell service)
+# Service: Linphone free SIP service (sip.linphone.org) — strict free tier, open source
+# Fill in username/password after the one-time signup at linphone.org/free-sip-service
+account:
+  identity: "sip:REPLACE_USERNAME@sip.linphone.org"
+  proxy: "sip:sip.linphone.org;transport=tls"
+  realm: "sip.linphone.org"
+  userid: "REPLACE_USERNAME"
+  # password: NEVER here — Secure Vault only (secrets-never-in-config law)
+transport:
+  tls_port: 5061
+  udp_port: 5060
+codecs:
+  audio: [opus, PCMU, PCMA]
+  video: [VP8, H264]
+features:
+  push_notifications: true        # only works on sip.linphone.org accounts — that's why we use theirs
+  encryption: zrtp                 # ZRTP/SRTP available in Linphone
+  presence: true
+# The eSIM alignment: this SIP identity rides ANY data pipe — main carrier line,
+# the Lite tablet's connection, Wi-Fi — the "line" is the account, not the tower.

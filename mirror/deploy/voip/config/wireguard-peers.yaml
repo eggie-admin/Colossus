@@ -1,0 +1,43 @@
+# WireGuard peer map — car office <-> home base (YAML, hand-written Dec 29, 2026)
+#
+# Design (rounds 1–2): the phone in the car joins the home Pi over WireGuard.
+# The tunnel roams across tower handovers and carrier IP changes by design;
+# the SIP trunk stays home on the Pi, the car's seat rides the tunnel.
+# Phone-side client: Rethink (F-Droid, Apache-2.0) — staged in apk-lane/.
+#
+# SECRETS LAW: private keys NEVER appear in this file. Public keys are
+# placeholders until generated on each device at deploy; private keys are
+# generated on-device and never leave it.
+
+wireguard:
+  network: "10.66.0.0/24"          # private tunnel subnet, this system only
+  port: 51820
+
+  hub:
+    name: pi-desktop               # Geoffrey's Pi desktop, Ubuntu (Cinnamon/MATE)
+    role: home base — Asterisk, Mosquitto, OpenCelliD DB live here
+    address: "10.66.0.1/24"
+    listen_port: 51820
+    public_key: "<PI-WIREGUARD-PUBLIC-KEY>"        # generated on the Pi at deploy
+    endpoint: "<HOME-WAN-ENDPOINT>:51820"          # DDNS name or static IP, filled at deploy
+    # NAT note: home router forwards UDP 51820 to the Pi. The Pi is the
+    # always-reachable end; the car end never needs a public address.
+
+  peers:
+    - name: car-phone              # Geoffrey's phone, the car office
+      role: mobile seat — baresip seat 100 + Network Survey MQTT ride this tunnel
+      address: "10.66.0.2/32"
+      public_key: "<PHONE-WIREGUARD-PUBLIC-KEY>"   # generated in Rethink/on phone at deploy
+      allowed_ips: "10.66.0.2/32"
+      persistent_keepalive: 25     # seconds — holds the CGNAT mapping open (round 1)
+      # Phone-side config (entered in Rethink's WireGuard tunnel):
+      phone_tunnel:
+        address: "10.66.0.2/32"
+        dns: "10.66.0.1"
+        peer_public_key: "<PI-WIREGUARD-PUBLIC-KEY>"
+        peer_endpoint: "<HOME-WAN-ENDPOINT>:51820"
+        peer_allowed_ips: "10.66.0.0/24"           # tunnel carries the mesh only, not all traffic
+        persistent_keepalive: 25
+
+    # Future peers (tablet, Lite) get 10.66.0.3+ when Geoffrey says so.
+    # No peer is added by this file alone — keys are generated per device.

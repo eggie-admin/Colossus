@@ -1,0 +1,22 @@
+# Net Plan · 60-vm-b-film — VM-B ONLY (Pirate Daddy Film)
+# Identity rung: this box's per-VM addressing. Deploy ONLY on VM-B.
+# Identity: Film — the Film sub-system hanging off the Studios
+# backbone · Film line · Film mail · PBX seat B (see
+# ANSWERING-LUM.md, "Two free VMs"). Film shares the business line
+# and splits by extension/greeting; this VM is its failover pair
+# with VM-A.
+# Ladder: overrides 00-base and 50-voice-lane for this VM only.
+network:
+  version: 2
+  renderer: networkd
+  vlans:
+    vlan-voice:
+      addresses:
+        # CANON-FILL: VM-B's voice-lane address. Sketch value is in
+        # the RFC 5737 documentation range on purpose — replace with
+        # the real voice-subnet address at deploy. Distinct from
+        # VM-A's .10 by design: cloned shape, unique address.
+        - 198.51.100.11/24                  # CANON-FILL
+  # Data lane stays DHCP from 00-base (OCI assigns). Static sketch,
+  # if ever needed, mirrors 60-vm-a-studios.yaml with this VM's own
+  # CANON-FILL values — never VM-A's.

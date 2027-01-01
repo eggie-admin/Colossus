@@ -1,0 +1,107 @@
+# Pirate Daddy Studios phone system — Asterisk / PJSIP source of truth (YAML)
+# Hand-written Dec 29, 2026. This YAML is the human-edited master; the deploy
+# ladder renders asterisk/pjsip.conf + extensions.conf from it.
+#
+# SECRETS LAW: no password, API key, or PIN appears in this file, ever.
+# Every secret is an env/vault placeholder, filled at deploy from the
+# Secure Vault into a mode-600 local file that never enters this workspace.
+#
+# HOST: Geoffrey's Pi desktop — Ubuntu with Cinnamon or MATE desktop
+# (his correction, Dec 29: NOT Debian, NOT Pi OS).
+
+asterisk:
+  host: pi-desktop-ubuntu        # "local host" = the whole VM mesh; this is the PBX node
+  bind_ip: "0.0.0.0"
+  transports:
+    - name: transport-udp
+      protocol: udp
+      bind: "0.0.0.0:5060"
+    - name: transport-tls
+      protocol: tls
+      bind: "0.0.0.0:5061"
+      # TLS law: Let's Encrypt only. Paths filled at deploy.
+      cert_file: "/etc/letsencrypt/live/<PBX-FQDN>/fullchain.pem"
+      priv_key_file: "/etc/letsencrypt/live/<PBX-FQDN>/privkey.pem"
+  codecs:
+    audio: [opus, ulaw, alaw]    # matches baresip/Linphone seat codec order
+    video: [VP8, H264]
+
+# ------------------------------------------------------------------
+# Outside line #1 — Telnyx (THE provider, rounds 4–5 decision)
+# API-driven, terminal-only after Geoffrey's one signup sitting.
+# The DID below is the ported TextNow number, once the port lands.
+# ------------------------------------------------------------------
+trunks:
+  - name: telnyx
+    provider: Telnyx
+    type: registration            # registration trunk — survives CGNAT (round 1)
+    transport: transport-tls
+    server_uri: "sip:sip.telnyx.com"
+    client_uri: "sip:<TELNYX-SIP-USERNAME>@sip.telnyx.com"   # from Telnyx portal/API at signup
+    outbound_auth: telnyx-auth
+    auth:
+      username: "<TELNYX-SIP-USERNAME>"
+      password: "${TELNYX_SIP_PASSWORD}"   # env/vault placeholder — never a literal
+    retry_interval: 60
+    expiration: 300               # short expiry = CGNAT keepalive discipline (round 1)
+    dids:
+      - "+17343392421"            # (734) 339-2421 — ports in from TextNow via telnyx-port.sh
+    e911:
+      enabled: true
+      address: "1715 Whittier Drive, Canton, MI 48187"   # set via Telnyx API at port time
+    inbound_context: from-telnyx  # lands in the front doors (Studios / Film)
+
+# ------------------------------------------------------------------
+# Outside line #2 — Linphone free SIP service (legacy lane, kept)
+# Strict free tier; the original public line in asterisk/pjsip.conf.
+# ------------------------------------------------------------------
+  - name: linphone
+    provider: "Linphone free SIP service"
+    type: registration
+    transport: transport-tls
+    server_uri: "sip:sip.linphone.org"
+    client_uri: "sip:<LINPHONE-USERNAME>@sip.linphone.org"
+    outbound_auth: linphone-auth
+    auth:
+      username: "<LINPHONE-USERNAME>"
+      password: "${LINPHONE_PASSWORD}"     # Secure Vault only
+    retry_interval: 60
+    expiration: 3600
+    inbound_context: from-linphone
+
+# ------------------------------------------------------------------
+# Inside seats — the seat map (canon: AGENT-SEATS.md)
+# Auth secrets: vault-sourced at deploy, never in this file.
+# ------------------------------------------------------------------
+seats:
+  - extension: "100"
+    who: Geoffrey (Professor)
+    context: internal
+    max_contacts: 2
+    auth:
+      username: "100"
+      password: "${SEAT_100_PASSWORD}"
+  - extension: "101"
+    who: Lum
+    context: internal
+    max_contacts: 2
+    auth:
+      username: "101"
+      password: "${SEAT_101_PASSWORD}"
+  - extension: "102"
+    who: Nicole (Girl Daddy)
+    context: internal
+    max_contacts: 2
+    auth:
+      username: "102"
+      password: "${SEAT_102_PASSWORD}"
+  - extension: "900"
+    who: Film door (front door — Pirate Daddy Film)
+    context: internal
+    max_contacts: 2
+    auth:
+      username: "900"
+      password: "${SEAT_900_PASSWORD}"
+
+# Expansion seats (Urd, Skuld, Belldandy, Yume, Aka, Blue Oni, Aoi) are
+# PROPOSED in AGENT-SEATS.md and stay unassigned until Geoffrey's Crown.

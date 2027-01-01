@@ -1,0 +1,26 @@
+# Net Plan · 60-vm-a-studios — VM-A ONLY (Pirate Daddy Studios)
+# Identity rung: this box's per-VM addressing. Deploy ONLY on VM-A.
+# Identity: Studios — piratedaddystudios.games · Studios line ·
+# Studios mail · PBX seat A (see ANSWERING-LUM.md, "Two free VMs").
+# Ladder: overrides 00-base and 50-voice-lane for this VM only.
+network:
+  version: 2
+  renderer: networkd
+  vlans:
+    vlan-voice:
+      addresses:
+        # CANON-FILL: VM-A's voice-lane address. Sketch value is in
+        # the RFC 5737 documentation range on purpose — replace with
+        # the real voice-subnet address at deploy.
+        - 198.51.100.10/24                  # CANON-FILL
+  # Data lane stays DHCP from 00-base (OCI assigns). If a deploy ever
+  # needs static data addressing, it goes HERE, per identity:
+  #   ethernets:
+  #     enp0s6:
+  #       dhcp4: false
+  #       addresses: [DOC-RANGE-IP/24]      # CANON-FILL (an RFC 5737 documentation-range address)
+  #       routes:
+  #         - to: default
+  #           via: DOC-RANGE-GW             # CANON-FILL — still the ONLY default route
+  #       nameservers:
+  #         addresses: [1.1.1.1, 1.0.0.1]

@@ -1,0 +1,16 @@
+{
+  "name": "voip",
+  "version": "1.0.0",
+  "description": "Goal (Professor, 2026-12-27): strict-free-tier VoIP line aligned beside the paid carrier line. Route: Linphone (open source, F-Droid/Play) + free SIP service at sip.linphone.org. Pieces: - linphone-provisioning/linphone-account.yaml — account provisioning, points at sip.linphone.org (TLS). - asterisk/ — later: Oracle VM PBX seat (conversation only, never the singing path — Dec 24 research). Standing numbers: Google Voice (734) 331-0678 = Studios business line (already his). TextNow = free tower talk/text fallback (ad-supported, number recycles if idle). Signup (his one step): linphone.org free SIP service — email + username; password goes to Secure Vault, never in files.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "jssip": "^3.15.1",
+    "sip.js": "^0.21.2"
+  }
+}
