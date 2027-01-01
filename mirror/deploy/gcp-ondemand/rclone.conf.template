@@ -1,0 +1,27 @@
+# Eggie GCP on-demand twin — rclone remote template for the Drive store.
+#
+# STORAGE DOCTRINE (Professor): the twin's local disk is small, so the VM
+# MOUNTS Google Drive via rclone — Drive is the bulk store (supply, assets,
+# renders), the local disk holds the OS and the working set only. All
+# movement is rclone sync / rsync — never hand-upload (2026-12-15).
+#
+# Install path on the node: ~/.config/rclone/rclone.conf for eggie-admin
+# (the startup script seeds it there from this template). The token field
+# is filled ON THE NODE by the one-time Drive OAuth:
+#
+#   rclone config reconnect gdrive:
+#
+# run signed in as the Professor. That OAuth is an OWNER STEP — it cannot
+# be staged, scripted, or done from this repo. Until it happens the mount
+# unit stays parked and first boot logs the named wall. The token lives
+# only on the node — never in this repo, never in SQL, never in chat.
+# (Secrets law, canon.)
+#
+# The Drive side holds ONE supply folder — LuHm-Supply — the single access
+# point the workspace syncs through (2026-12-15 doctrine). Same remote name
+# and folder as the fleet-wide template in ../rclone.conf.template.
+
+[gdrive]
+type = drive
+scope = drive
+# token =   <- OWNER GATE: filled on the node by `rclone config reconnect gdrive:`

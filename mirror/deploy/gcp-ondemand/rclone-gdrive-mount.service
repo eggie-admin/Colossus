@@ -1,0 +1,38 @@
+[Unit]
+# Eggie GCP twin — Drive bulk store mount (Professor storage doctrine).
+#
+# Mounts the LuHm-Supply Drive folder at /srv/luhm/supply via rclone.
+# Drive is the bulk store over this twin's small local disk; the working
+# set stays local, everything else streams from Drive. Sync doctrine is
+# unchanged: movement happens by rclone sync / rsync (../sync-drive.sh),
+# never hand-upload — the mount is the access point, not a license to
+# drag files around by hand.
+#
+# PREREQUISITE (owner gate): the gdrive remote must be authorized on this
+# node first — `rclone config reconnect gdrive:` signed in as the
+# Professor (see rclone.conf.template / README gate 5). The startup script
+# installs this unit but only enables it once that check passes; enabling
+# it before OAuth just makes it fail noisily on every boot.
+Description=Eggie Drive bulk store (rclone mount of gdrive:LuHm-Supply)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=eggie-admin
+Group=eggie-admin
+# --vfs-cache-mode writes: renders and assets written through the mount
+# land in Drive without a separate upload step, with a bounded local
+# cache (2G) so the small disk is never the bottleneck or the graveyard.
+ExecStart=/usr/bin/rclone mount gdrive:LuHm-Supply /srv/luhm/supply \
+  --config /home/eggie-admin/.config/rclone/rclone.conf \
+  --vfs-cache-mode writes \
+  --vfs-cache-max-size 2G \
+  --dir-cache-time 1m \
+  --log-level INFO
+ExecStop=/bin/fusermount -u /srv/luhm/supply
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
