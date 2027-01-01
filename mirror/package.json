@@ -1,4 +1,5 @@
 {
+  "author": "Pirate Daddy Studios, Inc. (eggie-admin)",
   "description": "LuHm Mirror \u2014 JS tooling manifest for the fleet's widget/servlet layer, and the npm home of the lane's enterprise bootstrap (the deploy:* scripts drive deploy/bootstrap-lane.sh: NGINX primary + certbot, MariaDB strict + community hardening). The stream server is Python (stdlib, zero dependencies) and the sealed widget toys are plain HTML. This manifest exists so npm tooling has one canon home in the fleet; it pulls nothing.",
   "engines": {
     "node": ">=18"

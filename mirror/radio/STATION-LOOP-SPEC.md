@@ -1,5 +1,14 @@
 # Pirate Daddy Radio — The Generative Loop (Professor's madness, Dec 31, 2026 ~03:44 EST)
 
+**A Pirate Daddy Studios property — PIRATE DADDY STUDIOS, INC.** Pirate Daddy
+Radio is a Studios lane (not Pirate Daddy Film, not personal documentation).
+Station page: `radio.piratedaddystudios.games`. Visibility per the Dec 30,
+2026 SEO-reversal doctrine: the station must be discoverable — feed
+registered, station page live, YouTube master channel linked from the
+station page. Generated video cuts carry the Buttons start/end branding
+markers. On-air ident (canonical wording): "Pirate Daddy Radio — Pirate
+Daddy Studios."
+
 His design, in his order. The station is a loop, not a playlist:
 
 1. **Dice in the listening.** The Boss Dice system is integrated into the listening experience itself — while he listens, the dice are live in the room (rolls steer what happens next: drops, cuts, chaos). The Batsu Table Space is the table; the loop wires it to the station.

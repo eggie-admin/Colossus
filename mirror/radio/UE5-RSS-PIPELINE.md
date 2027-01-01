@@ -1,5 +1,13 @@
 # Pirate Daddy Radio — UE5 3D RSS Pipeline
 
+**A Pirate Daddy Studios property — PIRATE DADDY STUDIOS, INC.** (Studios
+lane; not Film, not personal). Feed branding fields (canon, sealed
+Jan 1, 2027): channel link `https://radio.piratedaddystudios.games`,
+copyright `Pirate Daddy Studios, Inc.`, generator/byline `Pirate Daddy
+Radio — a Pirate Daddy Studios station`. On-air ident (canonical wording):
+"Pirate Daddy Radio — Pirate Daddy Studios." Generated video cuts carry
+the Buttons start/end branding markers.
+
 **Spec — Skuld's seat (R&D), Dec 31, 2026.** Architecture and staging
 only. Nothing in this document is installed, running, or live unless a
 phase below explicitly says so. Every unverified item is marked

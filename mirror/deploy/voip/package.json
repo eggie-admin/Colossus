@@ -7,7 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
+  "author": "Pirate Daddy Studios, Inc. (eggie-admin)",
   "license": "ISC",
   "dependencies": {
     "jssip": "^3.15.1",
