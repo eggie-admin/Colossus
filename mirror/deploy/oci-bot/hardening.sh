@@ -48,5 +48,16 @@ net.ipv4.tcp_syncookies = 1
 SYS_EOF
 sysctl --system >/dev/null || true
 
+# Identity key set (DESIGN.md "The package"): a GPG signing key
+# is born on the iron — the private half never leaves this VM;
+# the public half gets published from the VM when the cockpit
+# pipeline step is ordered. Unattended (batch, no passphrase: it
+# signs manifests, not secrets — secrets stay in the vault by
+# canon). TLS / Let's Encrypt certs land post-launch with the
+# Cloudflare step, not here. Idempotent; non-fatal.
+if ! sudo -u eggie-admin HOME=/home/eggie-admin gpg --list-secret-keys eggie-admin@eggie-oracle >/dev/null 2>&1; then
+  sudo -u eggie-admin HOME=/home/eggie-admin gpg --batch --pinentry-mode loopback --passphrase '' --quick-generate-key "Eggie Oracle VM <eggie-admin@eggie-oracle>" ed25519 sign 0 || true
+fi
+
 touch /var/lib/eggie-hardening.done
 echo "eggie-hardening: done $(date -u +%FT%TZ)"

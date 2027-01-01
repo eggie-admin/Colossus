@@ -2,6 +2,8 @@
 # Eggie Oracle workhorse — Ubuntu 26 LTS SERVER (Geoffrey, Dec 24 2026;
 # supersedes the Dec 23 Debian 13 spec). Auth chain: HTTPS live login ->
 # token pull (OCI API key) -> eggie-admin with PASSWORDLESS sudo.
+# Polish pass Dec 31 2026: canon package shelf, fabric netplan, GPG key
+# set born on the iron, WARP apt suite follows the OS codename.
 hostname: eggie-oracle
 timezone: America/Detroit
 users:
@@ -15,6 +17,7 @@ users:
       - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFk4arKW10V5cozzuvu/JZPZxXWcsRPKv2eflHkzj/5X hatch
 ssh_pwauth: false
 disable_root: true
+package_update: true
 packages:
   - git
   - rsync
@@ -27,11 +30,46 @@ packages:
   - unattended-upgrades
   - python3
   - python3-venv
+  - gnupg
+  # Canon shelf (Professor package riff, Dec 31 2026 — DESIGN.md "The
+  # package"): name server, database heart, web face, media bench.
+  # Every name verified present in the Ubuntu 26.04 (resolute) ARM64
+  # ports index on Dec 31 2026. gimp is in that index too but is NOT
+  # in this shelf: full GTK GUI tree against the small-footprint
+  # rule — one apt install away when a seat wants it.
+  - nginx
+  - mariadb-server
+  - bind9
+  - pdns-server
+  - pdns-backend-sqlite3
+  - ffmpeg
+  - blender
 write_files:
   - path: /etc/sudoers.d/eggie-admin
     permissions: "0440"
     content: |
       eggie-admin ALL=(ALL) NOPASSWD:ALL
+  - path: /etc/netplan/99-eggie-fabric.yaml
+    permissions: "0600"
+    content: |
+      # Eggie fabric alignment (DESIGN.md "The package", Dec 31 2026).
+      # The VM's own NIC keeps OCI DHCP — v4 AND v6 (IPv6 mandatory per
+      # spec; the VCN/subnet side is enabled by oci-launch-loop.sh at
+      # creation). Merges over cloud-init's generated 50-cloud-init.yaml
+      # under the same interface id; inert if the NIC name differs.
+      # The 10.77.0.0/24 VPN fabric is NOT a NIC address and is never
+      # statically bound here: it is the WARP / Zero Trust overlay,
+      # assigned when the VM enrolls at first boot (eggie-clone). This
+      # file and the fabric say the same thing by keeping the underlay
+      # dual-stack and leaving 10.77.0.0/24 to the overlay.
+      network:
+        version: 2
+        ethernets:
+          enp0s3:
+            dhcp4: true
+            dhcp6: true
+            accept-ra: true
+            optional: true
   - path: /usr/local/sbin/eggie-hardening.sh
     permissions: "0755"
     content: |
@@ -85,6 +123,17 @@ write_files:
       SYS_EOF
       sysctl --system >/dev/null || true
 
+      # Identity key set (DESIGN.md "The package"): a GPG signing key
+      # is born on the iron — the private half never leaves this VM;
+      # the public half gets published from the VM when the cockpit
+      # pipeline step is ordered. Unattended (batch, no passphrase: it
+      # signs manifests, not secrets — secrets stay in the vault by
+      # canon). TLS / Let's Encrypt certs land post-launch with the
+      # Cloudflare step, not here. Idempotent; non-fatal.
+      if ! sudo -u eggie-admin HOME=/home/eggie-admin gpg --list-secret-keys eggie-admin@eggie-oracle >/dev/null 2>&1; then
+        sudo -u eggie-admin HOME=/home/eggie-admin gpg --batch --pinentry-mode loopback --passphrase '' --quick-generate-key "Eggie Oracle VM <eggie-admin@eggie-oracle>" ed25519 sign 0 || true
+      fi
+
       touch /var/lib/eggie-hardening.done
       echo "eggie-hardening: done $(date -u +%FT%TZ)"
   - path: /etc/systemd/system/eggie-hardening.service
@@ -119,8 +168,18 @@ write_files:
       # for post-launch verification over SSH.
       if ! command -v warp-cli >/dev/null 2>&1; then
         curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg || true
-        echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ noble main" > /etc/apt/sources.list.d/cloudflare-client.list || true
+        # Suite follows the OS codename (Ubuntu 26.04 = resolute; the
+        # Dec 24 hardcode said noble, which a 26.04 image is not). If
+        # the codename suite carries no cloudflare-warp package, fall
+        # back to noble — the client package is suite-agnostic in
+        # practice. Still non-fatal by design.
+        WARP_SUITE="$(. /etc/os-release; echo "${VERSION_CODENAME:-noble}")"
+        echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ ${WARP_SUITE} main" > /etc/apt/sources.list.d/cloudflare-client.list || true
         apt-get update || true
+        if ! apt-cache show cloudflare-warp >/dev/null 2>&1 && [ "$WARP_SUITE" != "noble" ]; then
+          echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ noble main" > /etc/apt/sources.list.d/cloudflare-client.list || true
+          apt-get update || true
+        fi
         apt-get install -y cloudflare-warp || true
       fi
       if command -v warp-cli >/dev/null 2>&1; then
@@ -184,3 +243,8 @@ runcmd:
   - systemctl enable --now eggie-hardening.service
   - systemctl enable --now eggie-clone.service
   - systemctl enable --now fail2ban || true
+  # Port 53 belongs to bind9 at first boot. PowerDNS is installed (it
+  # was on the Professor's shelf list) but parked: two authoritative
+  # servers cannot hold one port, and the nameserver pick is his
+  # eye-call, not the installer's.
+  - systemctl disable --now pdns || true
