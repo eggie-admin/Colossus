@@ -1,7 +1,7 @@
 {
   "schema": "luhm.clone-manifest/1",
   "generated_from": "eggie-admin/Colossus",
-  "git_head_at_generation": "4f52a60e169eaa785966192e3ab09d6395adb77a",
+  "git_head_at_generation": "1e3b97d6ac867bc76e229b0c5e0931b33f4cba2f",
   "doctrine_dirs": [
     "mirror",
     "widgets",
@@ -160,13 +160,23 @@
     },
     {
       "path": "mirror/MANIFEST-PASS.md",
-      "sha256": "477ae47820141ab769f9c090f1d91361827cdd085ebf0072ca5a7650ab9563d7",
-      "bytes": 3121
+      "sha256": "2ed497d7f4293818967f8ce610de5aecaee4af21f84f22ee6f9856d02cddbf3b",
+      "bytes": 3872
+    },
+    {
+      "path": "mirror/PLUGIN-SYSTEM.md",
+      "sha256": "cccc18fb2842c0565fbb810d054868d894b64d027789599807fad167fbf21cf8",
+      "bytes": 15099
     },
     {
       "path": "mirror/README.md",
-      "sha256": "778f410fbaea11fc687201c45df9a8899c6057f2b7464acaf521df47db533ee2",
-      "bytes": 4480
+      "sha256": "d80287f1984eafae233a598462b5809d7ad48ac4eb5e3613445d54971e30bc13",
+      "bytes": 5445
+    },
+    {
+      "path": "mirror/canon/BUGFIX-CATALOG.md",
+      "sha256": "67bd0de8c61293a2d0d82ac67c2e8b6952800fc76073481aa9b817c1386f3d05",
+      "bytes": 36125
     },
     {
       "path": "mirror/config/mirror.env.example",
@@ -174,24 +184,54 @@
       "bytes": 526
     },
     {
+      "path": "mirror/deploy/ARCHITECTURE-AUDIT-2027-01-01.md",
+      "sha256": "12d16575629805a405de88205967fae550401c56bd0c849d43eae21cbe2f2ca5",
+      "bytes": 22656
+    },
+    {
       "path": "mirror/deploy/Caddyfile.template",
-      "sha256": "dcbb4e062d2c9c7e0dd84b1edffc0bec9d1c9b535c96bd1bd2c18d29c94639e7",
-      "bytes": 4187
+      "sha256": "89a8aadd11c8a1cf8ab29ac4525fbeff4bf327545274cb2622f58c7283e666c2",
+      "bytes": 5711
+    },
+    {
+      "path": "mirror/deploy/FRONTEND-ONLY-READINESS.md",
+      "sha256": "5841afe0ae927437a0ac275a1f4fa09d2fe82dafad651fab18e8a7250e9e5bfa",
+      "bytes": 10741
+    },
+    {
+      "path": "mirror/deploy/HARD-BLOCKS.md",
+      "sha256": "02ba8a20c7e5bedd75d601758ef9418bf2fc59212458c42d549710e766b25246",
+      "bytes": 1402
+    },
+    {
+      "path": "mirror/deploy/HEADLESS-SPELLS.md",
+      "sha256": "b0cf079a6bffebdd8dd2b86f9168318418ded5617fea4f4b15982aea355cbea1",
+      "bytes": 10601
+    },
+    {
+      "path": "mirror/deploy/HOUSE-BLENDER-SPEC.md",
+      "sha256": "eb7fb4fdee4c3d614b7f3c79c7a7f4e70d287753c52197d7e38802ce111fa9fd",
+      "bytes": 4447
     },
     {
       "path": "mirror/deploy/ONE-LANE-INVENTORY.md",
-      "sha256": "83060e0e8b6a21861aea163e520c9b2d28ad2e501aa09283a75b0b1687039d9e",
-      "bytes": 9653
+      "sha256": "1f2290f2cd3e028d2665be038894f4325ab5fb7628949dfaa716e52128bc0879",
+      "bytes": 9967
     },
     {
       "path": "mirror/deploy/ONE-LANE-RUNBOOK.md",
-      "sha256": "cd83950d9a4b5c369769fbabd6c0b3fe0d1f2143ed39a302eede4e6e7625edfd",
-      "bytes": 9386
+      "sha256": "ffab43107c3ec3fb0139095bcef67f02f6660d13d8dd5a5f9dea874aa8f9224c",
+      "bytes": 21707
+    },
+    {
+      "path": "mirror/deploy/VPN-FABRIC.md",
+      "sha256": "ae4c0086847b96730738ad8d3679b19e3b6db8158bccda33ef1537ba01520042",
+      "bytes": 9168
     },
     {
       "path": "mirror/deploy/balancer/README.md",
-      "sha256": "7ca4a984df891d8675187e207808c710f1bda718c0b4062432f67e1bf9cb9bf3",
-      "bytes": 2497
+      "sha256": "e9b227ae20b85e6ecebf0ed1c0fb82123aa6d06c1f4f52cae9243fcf070dbd20",
+      "bytes": 2625
     },
     {
       "path": "mirror/deploy/balancer/haproxy.cfg.template",
@@ -204,6 +244,11 @@
       "bytes": 1444
     },
     {
+      "path": "mirror/deploy/bootstrap-lane.sh",
+      "sha256": "f3114955759dac80b5baf68e2374874a8e65c4556840171db3493502e65be77f",
+      "bytes": 4268
+    },
+    {
       "path": "mirror/deploy/bootstrap-vm.sh",
       "sha256": "1ab3175888b953396128d44736318a1f4e4b48e7404883140b9fc19a749c40be",
       "bytes": 5213
@@ -214,19 +259,94 @@
       "bytes": 902
     },
     {
+      "path": "mirror/deploy/cosyvoice.service.template",
+      "sha256": "845feaad7dba974f9aa55a4b1b99adfdfd8087c68c8720706a190957eb92bf4d",
+      "bytes": 2390
+    },
+    {
+      "path": "mirror/deploy/gcp-ondemand/LIFECYCLE.md",
+      "sha256": "e3ace30991985a874bf5a7348a42a3c37ef1c7c48b007773885ac3db1d0f1a85",
+      "bytes": 3596
+    },
+    {
+      "path": "mirror/deploy/gcp-ondemand/README.md",
+      "sha256": "f47e5e1603f43b24d7d4f759bf2df4820da74c3c8302af837655137b076d98cd",
+      "bytes": 6143
+    },
+    {
+      "path": "mirror/deploy/gcp-ondemand/rclone-gdrive-mount.service",
+      "sha256": "31831079b893bcd97fe3ddb2c0ed2c99d9f51f0cf450673aa33889f5a269d302",
+      "bytes": 1568
+    },
+    {
+      "path": "mirror/deploy/gcp-ondemand/rclone.conf.template",
+      "sha256": "44ae34f2b3ce2f0295ca6c80cb7c68ad456c14fe2ca8fc7694d1b04035182fc2",
+      "bytes": 1274
+    },
+    {
+      "path": "mirror/deploy/gcp-ondemand/startup-script.sh",
+      "sha256": "bb839aee0f87845698ec48a42c4e339ca3a74f3f7f3ff0948bfd13d827baa70b",
+      "bytes": 10984
+    },
+    {
+      "path": "mirror/deploy/install-mariadb.sh",
+      "sha256": "3f1bffdaa48a86b4facacc990d22a279d0dcf2e5a15f88ad8be3bd6156ceb307",
+      "bytes": 3729
+    },
+    {
+      "path": "mirror/deploy/mariadb-lane.cnf.template",
+      "sha256": "fada26a55b6e515a1d0a75f949207c0263fd3150680610d59bf0c5c8fd0310f7",
+      "bytes": 1750
+    },
+    {
       "path": "mirror/deploy/mirror-stream.service.template",
       "sha256": "e209118724ac5fc4ed09715ff3a566ea14496b01f915326ba6e37f51bec6986a",
       "bytes": 1257
     },
     {
+      "path": "mirror/deploy/mysql-hardening-playbook.yml",
+      "sha256": "63db5e141a6a5978df9ef0ccfbdbf9c4d3a74d1f190177f6e8eba6911ef3c185",
+      "bytes": 1974
+    },
+    {
       "path": "mirror/deploy/nginx-lane.conf.template",
-      "sha256": "5bec00b167c38174f44986d2c38da04a81bc9babf729b30cd246c426f0b01eba",
-      "bytes": 5193
+      "sha256": "654260359972c86e64c059838eb608cb5b2cd76c27c8d6e61289e723f7dbda94",
+      "bytes": 13295
     },
     {
       "path": "mirror/deploy/node-layout.md",
       "sha256": "ba26ca061cc32f7ba1afa728eb491b97c334c03460b2d5e690b72ff0b1ff7850",
       "bytes": 3677
+    },
+    {
+      "path": "mirror/deploy/oci-bot/README.md",
+      "sha256": "72136787be6501206360bea5127330440adaf6bc223ac59560d0bf2f3f8f9929",
+      "bytes": 514
+    },
+    {
+      "path": "mirror/deploy/oci-bot/STUDIO-CLONE-PACKAGE.md",
+      "sha256": "c758fa2d6f58c71c5f51a46b703f7b7d45b30b449fedd7d703825aa6cacf6354",
+      "bytes": 4839
+    },
+    {
+      "path": "mirror/deploy/oci-bot/cloud-init-ubuntu26.yaml",
+      "sha256": "f49c6cd229bf4e1e12e6c37da2709d7fd6e26f715e7e265689ceaeb5c8659e0f",
+      "bytes": 11824
+    },
+    {
+      "path": "mirror/deploy/oci-bot/config.template",
+      "sha256": "b7da8e05c59228839c5e4c734c6fdb5eba1668b927d08e8e22d9a44eae40fb44",
+      "bytes": 205
+    },
+    {
+      "path": "mirror/deploy/oci-bot/hardening.sh",
+      "sha256": "7be49f303320078e1f812c8331be95a78aabd4334341651257905212e48bd4df",
+      "bytes": 2843
+    },
+    {
+      "path": "mirror/deploy/oci-bot/oci-launch-loop.sh",
+      "sha256": "d2fa20a51003e3b251fdd47355ca65c9f558e18fe5c6293120703483bb945339",
+      "bytes": 10262
     },
     {
       "path": "mirror/deploy/pi-bootstrap.sh",
@@ -239,14 +359,634 @@
       "bytes": 612
     },
     {
+      "path": "mirror/deploy/showcase/README.md",
+      "sha256": "1261ed2abbcb247bb17d2cecae0522053c18550c095e46acae361fe843de1c3d",
+      "bytes": 2835
+    },
+    {
+      "path": "mirror/deploy/showcase/index.html",
+      "sha256": "2e8cad2314d4b7c852c71648eed06a6388ea223b1dc96fe2ab91546c6b29304d",
+      "bytes": 5770
+    },
+    {
+      "path": "mirror/deploy/social/STUDIOS-ACCOUNT-REGISTRY.md",
+      "sha256": "30479f6960f937331e4d96bed069b7aa3d9c1e3d2f58cb8d828714113941c702",
+      "bytes": 3662
+    },
+    {
+      "path": "mirror/deploy/studio/CLONE-READINESS-JUDGMENT.md",
+      "sha256": "1c13b93d55fd1cacc9e2fa4fcbdae99e07aae1ad6d881376dd8d601daa08fef5",
+      "bytes": 5805
+    },
+    {
+      "path": "mirror/deploy/studio/DEPLOY-BRIEF.md",
+      "sha256": "1600a32e38f8c04c0d09817a10e482c129700e38e5277d04a99e5b5c554573fe",
+      "bytes": 4471
+    },
+    {
+      "path": "mirror/deploy/studio/README.md",
+      "sha256": "9804b840274be0fa93e97a82d2b460102d165c2560235fa4e92cd60f6644f02c",
+      "bytes": 2957
+    },
+    {
+      "path": "mirror/deploy/studio/assets/crown-cathedral-set.glb",
+      "sha256": "efbc2aacef18771c49ad1423a4c4585d77235bd9abd2a69e3aa21e2b6416e6d8",
+      "bytes": 650604
+    },
+    {
+      "path": "mirror/deploy/studio/assets/lum-v2-slim.glb",
+      "sha256": "4877d8e6e3c6004be82e0000aea18f76f373b059a3fb05797f9bf5b421a7a07e",
+      "bytes": 41152820
+    },
+    {
+      "path": "mirror/deploy/studio/build/build_cathedral.py",
+      "sha256": "771c9af8a35e4334530c474e9b41b9b625fe67e331e18d41559a8a6cc79fcc40",
+      "bytes": 9021
+    },
+    {
+      "path": "mirror/deploy/studio/build/optimize_glb.py",
+      "sha256": "de85c73eebd8a0f7809a15f959f23807fcb479206f9ba3cf1acf349ea7a8fed4",
+      "bytes": 6219
+    },
+    {
+      "path": "mirror/deploy/studio/build/proof_cathedral.py",
+      "sha256": "fa50d3000abd1a13230e1817ac525cca0e9a65a81cd727dbf7e403c9a74e1b8f",
+      "bytes": 2426
+    },
+    {
+      "path": "mirror/deploy/studio/build/render.py",
+      "sha256": "5ed5bc64b70e0786339ac5a26e05dd96affad994df32322cc9d2f3c7fb32952d",
+      "bytes": 3756
+    },
+    {
+      "path": "mirror/deploy/studio/proof/cathedral_proof.png",
+      "sha256": "ca0a19c8bd93e4d14cd8a835936b50f6cc1300b2fea031e839ae794047387aca",
+      "bytes": 601006
+    },
+    {
+      "path": "mirror/deploy/studio/proof/out-cur/cur_dance_mid.png",
+      "sha256": "e890fd7bdc058edb1eecbddb90340ed72c4336c90622c75cf97a8f20106a69ff",
+      "bytes": 565008
+    },
+    {
+      "path": "mirror/deploy/studio/proof/out-cur/cur_rest.png",
+      "sha256": "265866db994e0d04f3c93a20f3bf09a42b22820351406821145fdaff3a07869a",
+      "bytes": 584778
+    },
+    {
+      "path": "mirror/deploy/studio/proof/out-opt/opt_dance_mid.png",
+      "sha256": "085e7ea8d603b30990634f453be7f894ed5c25338dcafd1e7a07b75bad830ba8",
+      "bytes": 565449
+    },
+    {
+      "path": "mirror/deploy/studio/proof/out-opt/opt_rest.png",
+      "sha256": "b287d4592688ddd3b389f8153763eedbeaaafca5424d51612567636a7eb8c895",
+      "bytes": 586241
+    },
+    {
       "path": "mirror/deploy/sync-drive.sh",
       "sha256": "a32c51c42db01c962c818a8da6c3d2e2089cc38d3d931997e3ab583661425115",
       "bytes": 1368
     },
     {
+      "path": "mirror/deploy/ttyd-watch-ttl.service.template",
+      "sha256": "dcd156f196b8dfc0b6b86432902bffb2f6d7bfb8f7fabae6ffe96949aa51668f",
+      "bytes": 997
+    },
+    {
+      "path": "mirror/deploy/ttyd-watch-ttl.timer.template",
+      "sha256": "341b6a85ab537e2c1f9c9e92830f7965d55339b1c1fb6c795b1cc271a5613263",
+      "bytes": 627
+    },
+    {
+      "path": "mirror/deploy/ttyd-watch.service.template",
+      "sha256": "0f9e9657ad10871f446752591c5711f786ae5996e4cae81483cdc5ea3d082c4e",
+      "bytes": 2429
+    },
+    {
+      "path": "mirror/deploy/voip/AGENT-SEATS.md",
+      "sha256": "3f3c4ef4a503610a7473a9308221d0db74561ac14802a4c470d16346fcdc9ff4",
+      "bytes": 942
+    },
+    {
+      "path": "mirror/deploy/voip/ANSWERING-LUM.md",
+      "sha256": "af795304d30dca88e095fe0c66176c316c7aa392d12005594e65f34e07cdf719",
+      "bytes": 27567
+    },
+    {
+      "path": "mirror/deploy/voip/BUILD-STATUS.md",
+      "sha256": "a93c9b544649f7ff6a2ef1ad73e2135f71a08db46a95708ff191eef9ff390952",
+      "bytes": 22584
+    },
+    {
+      "path": "mirror/deploy/voip/CUT-AND-PASTE-PROVISIONING.md",
+      "sha256": "639fc7e22a17d44096407d6bd50799b4fb4f7dadda356802c2a02e4cefd41c8d",
+      "bytes": 5263
+    },
+    {
+      "path": "mirror/deploy/voip/EDGE-AI-AUTOMATION.md",
+      "sha256": "76a4111cc5cfd82ee05f2a447eb7283856c23e287bb208b4ff3f336629f97f6b",
+      "bytes": 32166
+    },
+    {
+      "path": "mirror/deploy/voip/ESIM-ALIGNMENT-2027-01-02.md",
+      "sha256": "242b409aeb1c834ad6abcbc0d553f9690d87eefca5b0b26364835af25937a269",
+      "bytes": 5489
+    },
+    {
+      "path": "mirror/deploy/voip/ESIM-CARRIER-DECISION-2027-01-01.md",
+      "sha256": "1e96cee1109f291e6d18ee83f58f39a1b592c4acc731e6c8406aa1125f17730c",
+      "bytes": 2558
+    },
+    {
+      "path": "mirror/deploy/voip/ESIM-SIGNUP-STATUS-2027-01-01.md",
+      "sha256": "4257d73f7c6af4bf9d98ddb8c515f9c90e2a0a5ee52ca4fecce179e10ad2ba7d",
+      "bytes": 3433
+    },
+    {
+      "path": "mirror/deploy/voip/FILM-MAIL-CHAIN.md",
+      "sha256": "2393b3ab85fbb49408e869db1318a5c88a87083121750ec4543da66c097521fc",
+      "bytes": 13813
+    },
+    {
+      "path": "mirror/deploy/voip/FRONTEND-ONLY-READINESS.md",
+      "sha256": "5841afe0ae927437a0ac275a1f4fa09d2fe82dafad651fab18e8a7250e9e5bfa",
+      "bytes": 10741
+    },
+    {
+      "path": "mirror/deploy/voip/HE-VOIP-CHECK-2026-12-27.md",
+      "sha256": "47e3e0f443673ec4bd65c1527143f43b543177bb594cc43e104450898a2012cc",
+      "bytes": 10946
+    },
+    {
+      "path": "mirror/deploy/voip/HOTSPOT-ESIM-PLAN-2026-12-30.md",
+      "sha256": "31a1dd305b872d0bb902abee5023d7731c767d57733a3cfcb551568934a22279",
+      "bytes": 7596
+    },
+    {
+      "path": "mirror/deploy/voip/IMAGE-BUILD.md",
+      "sha256": "33524c6bb485e1c3c87305628407ebf802d10845cec064b01647c8f404e56c29",
+      "bytes": 10729
+    },
+    {
+      "path": "mirror/deploy/voip/NICOLE-SEAT-SHEET.md",
+      "sha256": "b276d461503c5c58e73a8751fd892ce194a4f7f2b7d4e381767c296b980cef4e",
+      "bytes": 3989
+    },
+    {
+      "path": "mirror/deploy/voip/README.md",
+      "sha256": "63c11e33122f216f3451270128d7e7977844ea9650dd0c092241e08f75ccc6b7",
+      "bytes": 950
+    },
+    {
+      "path": "mirror/deploy/voip/TWO-TOUCHES.md",
+      "sha256": "234fc015f7c4ca58b359cff9f880383c4c4a28d87eb40322e5240e14aa7260b6",
+      "bytes": 8184
+    },
+    {
+      "path": "mirror/deploy/voip/UBUNTU-VOIP-CELLULAR-ROUTES-2026-12-29.md",
+      "sha256": "971d71f324ecf3b25ac5747bccc7609d5e93a59f32804b44c2126dc06b6b4a2a",
+      "bytes": 56720
+    },
+    {
+      "path": "mirror/deploy/voip/apk-lane/INSTALL-PHONE.md",
+      "sha256": "e34fdb5e8fc1cdbff8d5357752d8bf5c352078d7e271584a1907ba1185104c1a",
+      "bytes": 2263
+    },
+    {
+      "path": "mirror/deploy/voip/apk-lane/MANIFEST.md",
+      "sha256": "5f2af6eb3a55042e6fd32ad7cbd53c1c254946b709f13f1d0d26825e5db17094",
+      "bytes": 2718
+    },
+    {
+      "path": "mirror/deploy/voip/asterisk/extensions.conf",
+      "sha256": "e83c4252950469c3f558de6b10c8e44a593980a43e6473c99fa77c520ceeddac",
+      "bytes": 5387
+    },
+    {
+      "path": "mirror/deploy/voip/asterisk/pjsip.conf",
+      "sha256": "763e93aa0f9d858b0128128df892f8e1a81ac887233557ad0b12a5b28e8f4acd",
+      "bytes": 3389
+    },
+    {
+      "path": "mirror/deploy/voip/backbone/INVENTORY.md",
+      "sha256": "8cb6676de202e232b4b96be35a6340380a003a56ae968138b8b8d5a5e1d18101",
+      "bytes": 406
+    },
+    {
+      "path": "mirror/deploy/voip/backbone/README.md",
+      "sha256": "fababfe10d7bc7c851aa907f2fea316701e30a3c52e9679e84cef28dc403c20d",
+      "bytes": 4392
+    },
+    {
+      "path": "mirror/deploy/voip/backbone/bootstrap-ubuntu26.sh",
+      "sha256": "eaa5d8c39654285aee9058b01e10e848f993c383dba8ae3a0da8cb9205ec1ace",
+      "bytes": 920
+    },
+    {
+      "path": "mirror/deploy/voip/backbone/clone-pkg/INVENTORY.md",
+      "sha256": "8cb6676de202e232b4b96be35a6340380a003a56ae968138b8b8d5a5e1d18101",
+      "bytes": 406
+    },
+    {
+      "path": "mirror/deploy/voip/backbone/clone-pkg/bootstrap-debian13.sh",
+      "sha256": "02587d429e2dda245cbf5d41f0bc962a9ee7702dccf4c74327ac8a771c2125aa",
+      "bytes": 896
+    },
+    {
+      "path": "mirror/deploy/voip/backbone/clone-pkg/bootstrap-ubuntu26.sh",
+      "sha256": "eaa5d8c39654285aee9058b01e10e848f993c383dba8ae3a0da8cb9205ec1ace",
+      "bytes": 920
+    },
+    {
+      "path": "mirror/deploy/voip/backbone/cloud-init.yaml",
+      "sha256": "7866a5f0bc884658f901c22f3ed1523c817767d874b527904edd1a1940be606b",
+      "bytes": 8734
+    },
+    {
+      "path": "mirror/deploy/voip/backbone/luhm-tls-ops.sh",
+      "sha256": "d9d3b08bfd80d14f3c25b73b52dd8c22083e75299d5ca31c6a377c9acfefae79",
+      "bytes": 2365
+    },
+    {
+      "path": "mirror/deploy/voip/backbone/netplan-99-luhm.yaml",
+      "sha256": "d34cf693f6b56c86099abb8419a089374af2d504f5047cab4a90a5dd6115f950",
+      "bytes": 694
+    },
+    {
+      "path": "mirror/deploy/voip/belldandy-numb-line-v1.mp3",
+      "sha256": "8d842e2a0ce0f5ced17d9ecc8398a71b0f7f5fd48cee3442d980e859ed8a2213",
+      "bytes": 251108
+    },
+    {
+      "path": "mirror/deploy/voip/config/asterisk-pjsip.yaml",
+      "sha256": "fb1d23ec587718bd75d67cf371d46f3e8e469f54472ca26ad5ec4dddbc0f369d",
+      "bytes": 4148
+    },
+    {
+      "path": "mirror/deploy/voip/config/provisioning.yaml",
+      "sha256": "5c8855a70f73bd39c2a56271f4bfcf7c630be4d9c67de17a54d7f4861645ebee",
+      "bytes": 2694
+    },
+    {
+      "path": "mirror/deploy/voip/config/wireguard-peers.yaml",
+      "sha256": "54592b3ebb5cdc04e592cab128c27c0b94b693d571fa3d40cfffd5dc13ff1197",
+      "bytes": 2150
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/00-preflight.sh",
+      "sha256": "037601b10db8f68544a4ffca5c51d7231e708a82aace5481a29c5bc9bb489286",
+      "bytes": 2027
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/05-sync.sh",
+      "sha256": "12933955304e6af4aab4206291cba174fa44519b4c72c70cc3107414730a9798",
+      "bytes": 911
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/10-packages.sh",
+      "sha256": "f7338a3473eb6f97b0e0210b9531e66225cdd8165376841bd086a10c0bbcaa3c",
+      "bytes": 1508
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/20-netplan.sh",
+      "sha256": "7cf03c1fb00eacc5f3ad297ab12c0db50e09516e6d8cd8ad06785fb030861dd3",
+      "bytes": 2425
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/30-database.sh",
+      "sha256": "6463a44e41cb1827162a926c90b0a901066a3a1a95b8f4452cb1e4989d777da1",
+      "bytes": 3338
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/40-asterisk.sh",
+      "sha256": "82af9df24029e0752bed593f4a1790c59ebdc8283968071721a1ff82b9b8b98a",
+      "bytes": 4751
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/50-services.sh",
+      "sha256": "63a86022806c23b722cc3031b3a8b2b2b6457fa39241dae1b80fb6e2678e2638",
+      "bytes": 882
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/90-readback.sh",
+      "sha256": "2ffb6d989a90b2a866403d5d5256bb66da104c602228faa5453499e396381f8e",
+      "bytes": 3361
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/PI-RECON-2026-12-27.md",
+      "sha256": "f086468340024e5934bc2aaf847e8fefb00e161a6d33dc14bff0d2b0a2d1846f",
+      "bytes": 9699
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/README.md",
+      "sha256": "fb6ec26a2c36e3e111d67a9eb6d320e5a3e6c5a99583b1d08b7ff3d869bb3fda",
+      "bytes": 2883
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/assets/transcribe-message.sh",
+      "sha256": "fbba2fcc5975b1cd773fe443926cb8d8e0f9435d930e37687760656229b445a6",
+      "bytes": 933
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/deploy.sh",
+      "sha256": "b701db13e364acef202641880393c660fd60fa0e48e7c485aa59f83b7bbdbe67",
+      "bytes": 3048
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/lanes/film/README.md",
+      "sha256": "192e77cf7e39a54d54230bfd6a04e5f7a3e0e07c2a371f941bb60af280e76637",
+      "bytes": 1155
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/lanes/film/lane.conf",
+      "sha256": "5c3226da2783a2345082df97abe2a10b1201d6f21670712b24ef69d98570a916",
+      "bytes": 423
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/lanes/film/lane.env.example",
+      "sha256": "72c92baaeaefe8ddb806381ec1cf3ab797ed140c4b8dbece2004b6f1cc408091",
+      "bytes": 644
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/lanes/studios/README.md",
+      "sha256": "54b48b643a5928ccae89a67219eeb58150d7ab3d72384ae391eb7baabce062ad",
+      "bytes": 835
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/lanes/studios/lane.conf",
+      "sha256": "2249f805eff2d266336d0b89cf355222f21a1cdda0cd77fba92ea0ca5d20cf4a",
+      "bytes": 411
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/lanes/studios/lane.env.example",
+      "sha256": "f2200b4ea866753ff4656f307ae4be332b7185a67454ff0f3a2d3e828628fc4c",
+      "bytes": 673
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/lanes/third/README.md",
+      "sha256": "9c2a7aa8bffd6bc772ba9f778ec0e1fd1e314a65cacfcb0b86495cf2faea1006",
+      "bytes": 995
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/lanes/third/lane.conf",
+      "sha256": "f4e05648f581ace51af8eb1e09693878d416f7bfb7152aededd8fab5318ce778",
+      "bytes": 462
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/lanes/third/lane.env.example",
+      "sha256": "c59b08a164f39b5b503280c70106ea2379794be891d4019b708b69612d5e77d9",
+      "bytes": 525
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/lib/common.sh",
+      "sha256": "72e3afa0d1c03f06e86578d3761c9a0f59dbbd84fed7402032792054eff5290c",
+      "bytes": 3887
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/pi/README.md",
+      "sha256": "77ab7fe742d1d89ecda52a2027e4f6c37ffb0642532a4da618136c0f4f0db083",
+      "bytes": 2549
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/pi/deploy-pi.sh",
+      "sha256": "036ae0e75023bbabd1061c752b6cf06c074d2c0c2237428605e41d0895a4edf6",
+      "bytes": 980
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/vm/README.md",
+      "sha256": "71924b9ccff8294d20e85a84546cca6c425a9003047b8ce30b131a11613515ba",
+      "bytes": 2365
+    },
+    {
+      "path": "mirror/deploy/voip/deploy/vm/deploy-vm.sh",
+      "sha256": "09e50b9a530dc29e86ace5e34d528d3ac5b2a77103eba2098f1bf63339264fe2",
+      "bytes": 7131
+    },
+    {
+      "path": "mirror/deploy/voip/girldaddy-numb-line-v1.mp3",
+      "sha256": "40835f51d65d1f812006d48682c97520ccfe45fcb4105236c0a3694df261e409",
+      "bytes": 239972
+    },
+    {
+      "path": "mirror/deploy/voip/girldaddy-numb-line-v2.mp3",
+      "sha256": "3b848cac75ab1d51b80d3d0bf20dd91e0438a3da6d6e9c938134e9b74371f79e",
+      "bytes": 320612
+    },
+    {
+      "path": "mirror/deploy/voip/goddesses-numb-table-v1.mp3",
+      "sha256": "6a347f0e5ab0dc805335af2028da65f411e8f30df03e333d8ed674351f551761",
+      "bytes": 473060
+    },
+    {
+      "path": "mirror/deploy/voip/goddesses-script.txt",
+      "sha256": "9b777b624ff6e19d6ccd898b1f2538b0458b8fbd369c9d8c148b82e7c6b44ad0",
+      "bytes": 444
+    },
+    {
+      "path": "mirror/deploy/voip/host-install-ubuntu.sh",
+      "sha256": "ab018f200e75c9a061049ddd6c9ff976e2f6323f0a3dbdc5e46f8102fc191308",
+      "bytes": 5786
+    },
+    {
+      "path": "mirror/deploy/voip/linphone-provisioning/linphone-account.yaml",
+      "sha256": "7620734a8e3e4d96d1be350c2ac56d03bbfbdba26fc41de77217847fa0ccea5f",
+      "bytes": 966
+    },
+    {
+      "path": "mirror/deploy/voip/linphone-provisioning/seat-account.yaml.example",
+      "sha256": "9417c5edd5d88a0cf5197d064843b830319119bb77b6e90b713b228fc574dfba",
+      "bytes": 1793
+    },
+    {
+      "path": "mirror/deploy/voip/login-system/admin.py",
+      "sha256": "82537406318d0841563e4de6744a6846c82fed2fd30fbaf197b9c1d2d306a558",
+      "bytes": 8432
+    },
+    {
+      "path": "mirror/deploy/voip/login-system/schema.sql",
+      "sha256": "462cab371d52acfe691e958769945a7d2d832c3a51ee4b8778d6ac83162fad0e",
+      "bytes": 9690
+    },
+    {
+      "path": "mirror/deploy/voip/lum-answering-greeting-v1.mp3",
+      "sha256": "5d5b67a39b4769c18d418682ea39984d026076887190d6ac6775582942702016",
+      "bytes": 203108
+    },
+    {
+      "path": "mirror/deploy/voip/lum-numb-bar-answer-v1.mp3",
+      "sha256": "d3d85aaf1ec63cac7fa0fd7f6802d21d2c3e4dc3ed21f316c5ec16c86854c45c",
+      "bytes": 192740
+    },
+    {
+      "path": "mirror/deploy/voip/lum-numb-bar-order-v1.mp3",
+      "sha256": "9bf4d7647e3402fcbf93273d1662dcff08b19f4f68b83aca96fc6fd18b0165e8",
+      "bytes": 441188
+    },
+    {
+      "path": "mirror/deploy/voip/lum-numb-bar-shoo-v1.mp3",
+      "sha256": "ab03669a97632f233087eed06d21ea25074fa4e07bcb0b0846503e8a45b4702b",
+      "bytes": 332900
+    },
+    {
+      "path": "mirror/deploy/voip/netplan/00-base.yaml",
+      "sha256": "6862c8f846110a2c730f49cf06debd8d4272b578e1229214f150fd8b9b66d30b",
+      "bytes": 1082
+    },
+    {
+      "path": "mirror/deploy/voip/netplan/50-voice-lane.yaml",
+      "sha256": "7958b97b4722b6f561f265c6859f03bb4f3ecc85378bc9b0e376c360e8f1da43",
+      "bytes": 1806
+    },
+    {
+      "path": "mirror/deploy/voip/netplan/60-vm-a-studios.yaml",
+      "sha256": "f5acf9bb3cdd893c2511d831ee6087348355fb253279d1a0f8d6a8432e279ab6",
+      "bytes": 1154
+    },
+    {
+      "path": "mirror/deploy/voip/netplan/60-vm-b-film.yaml",
+      "sha256": "48f750e5d6380437ea3995540938b9e602112a2c79fe5d99f18d652324d27602",
+      "bytes": 1043
+    },
+    {
+      "path": "mirror/deploy/voip/netplan/60-vm-c-third.yaml",
+      "sha256": "f4ca96b01e4d6e6f49e1b361e4b20ad805ae8e831b637e0941641c72021a07a6",
+      "bytes": 1127
+    },
+    {
+      "path": "mirror/deploy/voip/netplan/PACKAGES.md",
+      "sha256": "fa015efb4e29a221ab84eb1b6d5c44c403e35cfb52c07f75cf559f46e4d76e9a",
+      "bytes": 10969
+    },
+    {
+      "path": "mirror/deploy/voip/netplan/README.md",
+      "sha256": "4d51c03efcbad554009da82200632e2cda3bd727475a775bdc43ed56ebe89356",
+      "bytes": 2640
+    },
+    {
+      "path": "mirror/deploy/voip/oni-twins-numb-line-v1.mp3",
+      "sha256": "39c75c3a43caa11f6af5ef214f74b29dd18bd4a59f669577aea145abbc1df060",
+      "bytes": 187748
+    },
+    {
+      "path": "mirror/deploy/voip/package-lock.json",
+      "sha256": "3f76956199f2a0a5a25dc6c394d1b40a3a2d5af8e45e0a1f818388ea0813a95e",
+      "bytes": 3914
+    },
+    {
+      "path": "mirror/deploy/voip/package.json",
+      "sha256": "29f38285fa0dba298e643ad90b2bc6a38063e1c03d1f79ed46a8f4ebeb15f1a5",
+      "bytes": 1018
+    },
+    {
+      "path": "mirror/deploy/voip/pool/bar-bed-busy-v1.mp3",
+      "sha256": "04e8c24494ca29809cbd2d77b0455212309f2387bf63c33dc604eb0246f7b958",
+      "bytes": 770223
+    },
+    {
+      "path": "mirror/deploy/voip/pool/belldandy-1.mp3",
+      "sha256": "3349287d68289379b2f8eac070d1abcf9972c3dbdded0dfd9f8434b8c4b69f7d",
+      "bytes": 172772
+    },
+    {
+      "path": "mirror/deploy/voip/pool/belldandy-2.mp3",
+      "sha256": "864da430fd93057b66ab3f2e79152d9d89856548198e0994b373a95660ff4570",
+      "bytes": 177380
+    },
+    {
+      "path": "mirror/deploy/voip/pool/girldaddy-1.mp3",
+      "sha256": "4ec6f12bbe0ce870b7327a7f96cf585305d271bc11854d19162fd683803b6e9a",
+      "bytes": 212708
+    },
+    {
+      "path": "mirror/deploy/voip/pool/girldaddy-2.mp3",
+      "sha256": "409112012055fc9824e4594b67fd480c9584fb8cb79c395db1768e8107af8a50",
+      "bytes": 236132
+    },
+    {
+      "path": "mirror/deploy/voip/pool/lum-1.mp3",
+      "sha256": "748f655b6dc527d5243859412abe1f1fade764421ca9e61eafe05ec68bbffb62",
+      "bytes": 153572
+    },
+    {
+      "path": "mirror/deploy/voip/pool/lum-2.mp3",
+      "sha256": "b8953424c243d5669b9b3b42e7ca7025b9f56543dcf54e967df3bbd77720354f",
+      "bytes": 140132
+    },
+    {
+      "path": "mirror/deploy/voip/pool/skuld-1.mp3",
+      "sha256": "5624672f04ddaa73dee6ad6b4f028d894130d360a0a568672e09451fb00d6dd9",
+      "bytes": 160100
+    },
+    {
+      "path": "mirror/deploy/voip/pool/skuld-2.mp3",
+      "sha256": "d3f534bf9ea47b048140b8cd63f27212b2856ca1d1cc3c1229e5f78435cf5a3e",
+      "bytes": 170468
+    },
+    {
+      "path": "mirror/deploy/voip/pool/twins-1.mp3",
+      "sha256": "8505d63a0712853aaa2964b99bd0b4b9a6232371f2e77c7ea4d9b489b5022e57",
+      "bytes": 138980
+    },
+    {
+      "path": "mirror/deploy/voip/pool/twins-2.mp3",
+      "sha256": "ab16854a4fd01dd2ec2fd7ace05e78761b90792b272fc384e01b02799caaa462",
+      "bytes": 221540
+    },
+    {
+      "path": "mirror/deploy/voip/pool/urd-1.mp3",
+      "sha256": "6080f82c62c28e5a0244d3d14f3cfa4e30321d7a17d077f5041754657e49d1ba",
+      "bytes": 157412
+    },
+    {
+      "path": "mirror/deploy/voip/pool/urd-2.mp3",
+      "sha256": "3002f916643ac76c96105da0abdf7a372c5753fc817914855e5c24953a0346e3",
+      "bytes": 162020
+    },
+    {
+      "path": "mirror/deploy/voip/pool/yume-1.mp3",
+      "sha256": "18608d3d5fa56d67f0491a7b7d1a82e4900e69cd84f74cbf6943ecbde9fbed53",
+      "bytes": 156260
+    },
+    {
+      "path": "mirror/deploy/voip/pool/yume-2.mp3",
+      "sha256": "e44b6de7dd0147d14c68825d023e924a07bbe2082698eb1aa86d8a33414e6943",
+      "bytes": 170468
+    },
+    {
+      "path": "mirror/deploy/voip/skuld-numb-line-v1.mp3",
+      "sha256": "d036bc1011edbfd162ed570624b69773ce728e9e271e1c412ab925a4e3e9f8fb",
+      "bytes": 245348
+    },
+    {
+      "path": "mirror/deploy/voip/telnyx-port.sh",
+      "sha256": "5b55d62acea59cf34023cdc4911cf772b2cdd38ccde2134f5ae6e0061db360ca",
+      "bytes": 5118
+    },
+    {
+      "path": "mirror/deploy/voip/twins-script.txt",
+      "sha256": "8c5462d2cdcc218ff46064cdf3e566d62bf7f3bc08bdf2731df714f9806f6082",
+      "bytes": 162
+    },
+    {
+      "path": "mirror/deploy/voip/urd-numb-line-v1.mp3",
+      "sha256": "4bb98cf4a9fde510e18410b1ee1836ee2aa227f813b9371fd42fe95f45f91549",
+      "bytes": 287972
+    },
+    {
+      "path": "mirror/deploy/voip/yume-numb-line-v1.mp3",
+      "sha256": "3a45d7e9a5f613b354afbe7bcee18b72691980020f8e433eccd33a8d3f9178fc",
+      "bytes": 240740
+    },
+    {
       "path": "mirror/generation/README.md",
-      "sha256": "c2b183fd414cac24ca16a8f7f5e5354a4062e5b3d6c633233a7c666e0cca5f06",
-      "bytes": 2950
+      "sha256": "0864b14720d4a8478b223e1fec21e672d37f9a800aa547a5c560349d1a749011",
+      "bytes": 3267
+    },
+    {
+      "path": "mirror/generation/comfyui/VIDEO-RUNBOOK.md",
+      "sha256": "370725253c70e5b9abc17fa2f6e4158fe0c0295e3634b8b63cb2445e2e4a6932",
+      "bytes": 4952
     },
     {
       "path": "mirror/generation/comfyui/dispatcher/dispatch.py",
@@ -274,6 +1014,16 @@
       "bytes": 1278
     },
     {
+      "path": "mirror/generation/comfyui/workflows/video-ltxv-img2vid.api.json",
+      "sha256": "5da52569c98f744b23e11911bf797c41ff41de9dcaacd4f4daeeb9196d53c88b",
+      "bytes": 1920
+    },
+    {
+      "path": "mirror/generation/comfyui/workflows/video-wan21-img2vid.api.json",
+      "sha256": "704ebca31eb20271efbadb008a4fef860252ae5fa2412c4ade789a274fdcf26e",
+      "bytes": 1962
+    },
+    {
       "path": "mirror/generation/horde-worker/RUNBOOK.md",
       "sha256": "23e184a2d48dbe1ff47011c18fcc37e5cb649f26f4e39c70511510b95d2905ec",
       "bytes": 4768
@@ -289,9 +1039,329 @@
       "bytes": 5381
     },
     {
+      "path": "mirror/generation/models/video-manifest.yaml",
+      "sha256": "ea21536024a0a29d078e79b5ecb303862a747c49a93d82829ae688768610fa03",
+      "bytes": 3551
+    },
+    {
       "path": "mirror/generation/poc/horde_poc.py",
       "sha256": "5ebc8d07bd678f55e188eda1c8d524b76a3ad2c8cf5c9aaefe08c65511e15174",
       "bytes": 6564
+    },
+    {
+      "path": "mirror/goddess-sidecar/README.md",
+      "sha256": "010832f8f5f7181729136836b5cadbb4156f97dc9215a9804485d6ec078781a9",
+      "bytes": 7293
+    },
+    {
+      "path": "mirror/goddess-sidecar/STATUS.md",
+      "sha256": "cd3b766308c4f2cf7d4fda70f22530c9e0cd4db80b6882753b46f610fbefdbbc",
+      "bytes": 8627
+    },
+    {
+      "path": "mirror/goddess-sidecar/config.json",
+      "sha256": "edb61a49dc0e733244864793f5e1f684ac47e535fc9b99062c41d6445b07b260",
+      "bytes": 2321
+    },
+    {
+      "path": "mirror/goddess-sidecar/goddess.py",
+      "sha256": "8f0812387fcade29db56c880cc2d0c71c1680bbbb9e83bbba267f0afb9d13769",
+      "bytes": 10948
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifest_pass.py",
+      "sha256": "64579b6b48b7f05f4ef8349da470df13a9ac55e28a1366f2c652732fbc652967",
+      "bytes": 20007
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-skuld-20270102-011650-34aed6e8-output.txt",
+      "sha256": "8e7b4a88ae6707725da16949e7eac8a62f39ba591d36159f09cb81c52700ac47",
+      "bytes": 480
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-skuld-20270102-011650-34aed6e8-prompt.txt",
+      "sha256": "698165ba4a56d7811598cacd28ac1d4183cbdf92e282492f4efbec1667a59533",
+      "bytes": 387
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-skuld-20270102-011650-34aed6e8-receipt.b64.txt",
+      "sha256": "bc96a887e21a70ed3f3bc0b3fd77f035090e5a60562a7123b80164b2463cf94b",
+      "bytes": 1101
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-skuld-20270102-011650-34aed6e8-receipt.json",
+      "sha256": "fbe9df8abfb77519d01f10c45893693b31a898a3eb72291aba9818546526007a",
+      "bytes": 1140
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-skuld-20270102-011650-34aed6e8.b64.txt",
+      "sha256": "07d9a9c9341f8e3491cf2ad93bf5098acd7238b22a6708f8464fbf73ac8a2dab",
+      "bytes": 821
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-skuld-20270102-011650-34aed6e8.json",
+      "sha256": "7bb231e6c145ebf8b6144c8c501cb7bf358b2164bdd68d9737f60126255d3802",
+      "bytes": 805
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-011639-abc962b4-output.txt",
+      "sha256": "63ed59ae23bd71ad333111ae17621ce468d2edddcbcb13b88bb9fa6f7795b6c7",
+      "bytes": 352
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-011639-abc962b4-prompt.txt",
+      "sha256": "da5b8bba30eae7899f701b81cdca85758ceb4fa0fdb783aadf37f635b1e5c4af",
+      "bytes": 502
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-011639-abc962b4-receipt.b64.txt",
+      "sha256": "153598eb6f936497ad65e49cfa9e39f6d7a2010c0c16ed3f573972dc40d36e6f",
+      "bytes": 1097
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-011639-abc962b4-receipt.json",
+      "sha256": "00f7cf5414caaa4857abc070f7ccd1404ea54d6b5f34f1e048f0b0a9f94da469",
+      "bytes": 1139
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-011639-abc962b4.b64.txt",
+      "sha256": "b48d3e4fbcd12fe39a66b85169d1e63e8f6fa8dc0507094eeb2fca39a545fb41",
+      "bytes": 825
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-011639-abc962b4.json",
+      "sha256": "901c54777d2207d567fdf5c41b19e3954baffcba83016936ed90f542bb071052",
+      "bytes": 804
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-035446-1f7f0efb-output.txt",
+      "sha256": "09bddbd5836aaf8971560a60f98889f3b9b328dcec576f3d0692c9640a281948",
+      "bytes": 324
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-035446-1f7f0efb-prompt.txt",
+      "sha256": "651c08df11767d221371cd2ccdbaf12b31b71d73bf37ac8405516e98038df732",
+      "bytes": 2012
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-035446-1f7f0efb-receipt.b64.txt",
+      "sha256": "c258aa498cb1fad12a190c0452c4e261b57b513adc4a2536f907629a342a45ee",
+      "bytes": 1105
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-035446-1f7f0efb-receipt.json",
+      "sha256": "b7c96368333f525f349c3349dd89aca07e6fb93b1b286fa31cf8bcdcdd14a3b4",
+      "bytes": 1139
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-035446-1f7f0efb.b64.txt",
+      "sha256": "21dabc9c50a49d7b806c952386accd90ebb5c67eabda35a89ffdc2bb3dd46f92",
+      "bytes": 825
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-035446-1f7f0efb.json",
+      "sha256": "ce634a3d0e3c3467b6ad838f0160e25e87ac68d880a3537fb578f559ae94f9f1",
+      "bytes": 804
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-040137-da984056-output.txt",
+      "sha256": "f45aa7ba4981aa89a3a7d518b6fe4d6bcb199bcad5c1ffefd73f194c50bd6c37",
+      "bytes": 1841
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-040137-da984056-prompt.txt",
+      "sha256": "27ec763f83eb9265d9c59413a7f89ad0cbf0477bf3290c7dea4af6cde89fe7ae",
+      "bytes": 2783
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-040137-da984056-receipt.b64.txt",
+      "sha256": "69adfa7411f7f00b321ed5a18c36330fdf3642979cdcb59b6944f25e742bbecd",
+      "bytes": 1105
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-040137-da984056-receipt.json",
+      "sha256": "5f1b0f79728359327cf919f37a9f66ec1a3620f9bf1157149710a8a4d96c1b38",
+      "bytes": 1140
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-040137-da984056.b64.txt",
+      "sha256": "5ee24cc29ead2a22d320ee2c98b14c98c029d329e56748f194cd56e236e6eca8",
+      "bytes": 825
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-040137-da984056.json",
+      "sha256": "2fc2c2c531870a7dd170d4566e8fdab54c87a71ac71d122d65d239827c0612ee",
+      "bytes": 804
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-040320-4f6b2570-output.txt",
+      "sha256": "d10f774ee4400c82cdebe24061029f62ca166d75a862c5b37c23ea4214a739c0",
+      "bytes": 11
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-040320-4f6b2570-prompt.txt",
+      "sha256": "69128a25e387d2a7005f73b7ee8a626a16c674f36efe5da3c84815ec18e6371a",
+      "bytes": 1086
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-040320-4f6b2570-receipt.b64.txt",
+      "sha256": "b1ef6b39fc68258906d669217004a1de25a949ac151d9290ec1935c8307f988a",
+      "bytes": 1097
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-040320-4f6b2570-receipt.json",
+      "sha256": "c78d63fb6e8fb9a8cec27d18db77555dadb4c5be5ddac7a4ffe7093251343df8",
+      "bytes": 1138
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-040320-4f6b2570.b64.txt",
+      "sha256": "dec2cbcd1e304bcd04b86f6955cc9c2303e81fedba4499a67b2406cfa22eee7c",
+      "bytes": 821
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-040320-4f6b2570.json",
+      "sha256": "7d77c51c972dbd4fd02f1a807b5dd454adea72c4fed5e7b627606050743ae74d",
+      "bytes": 804
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-044447-d733dc83-output.txt",
+      "sha256": "1a6ba8c4c2388e393f692d3109fe5ed5ae51bca582f2877dd1b59b4a10132c0b",
+      "bytes": 57
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-044447-d733dc83-prompt.txt",
+      "sha256": "c34916784cec9f9e544a25802a7969c61d4292645bc9b4c362a3be358f32bc4b",
+      "bytes": 228
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-044447-d733dc83-receipt.b64.txt",
+      "sha256": "5a737f9670142fd3b5ad677cb9224c733d88f9834aefe2abf0f5ead53cf4cc14",
+      "bytes": 1101
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-044447-d733dc83-receipt.json",
+      "sha256": "3de8b8a2bd6da6f0e4c5ed637e058885100bbaea783ba372019658270c923769",
+      "bytes": 1138
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-044447-d733dc83.b64.txt",
+      "sha256": "768e35f86e621371d0f52dc7a9f750fad97557a9f34b60dcbf17bac2244087f2",
+      "bytes": 825
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-044447-d733dc83.json",
+      "sha256": "4d2d41cc0aec9888247500dcfaea98d8a47d7b799bfca64686da8b4f640eba30",
+      "bytes": 804
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-044518-d3951d38-output.txt",
+      "sha256": "c82ad88c2749a3ed6ac12f24ed50f6e5e53b04df82b06ab63129dbf10bbb5b10",
+      "bytes": 38
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-044518-d3951d38-prompt.txt",
+      "sha256": "62eefc121a62e879de26b3330a422172ace5157bddff8cd279393ec0680ad670",
+      "bytes": 118
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-044518-d3951d38-receipt.b64.txt",
+      "sha256": "177557e4b8ff65f855f260c6b68f65f62cf90ea2aadde0f6d9611779fb575ecf",
+      "bytes": 1101
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-044518-d3951d38-receipt.json",
+      "sha256": "222f5b9b882c9c9c6dd6e3646164e5bdc30ca2798daf7eedaa4eb0fc93647e67",
+      "bytes": 1138
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-044518-d3951d38.b64.txt",
+      "sha256": "50d968c4ed82f2abc26ecc02173879915d16a3e2165d460656a7625bf800cfdf",
+      "bytes": 825
+    },
+    {
+      "path": "mirror/goddess-sidecar/manifests/sidecar-urd-20270102-044518-d3951d38.json",
+      "sha256": "3f36c69b31e94eb83abe284e2b9c94da785416e8b2eb31a66c2c59fc10f4c444",
+      "bytes": 804
+    },
+    {
+      "path": "mirror/goddess-sidecar/prompts/belldandy.md",
+      "sha256": "2ae5eb74d3118df79e7fbcf038f43b07d914bc87d597aae682ae72bb29774d62",
+      "bytes": 6631
+    },
+    {
+      "path": "mirror/goddess-sidecar/prompts/skuld.md",
+      "sha256": "4131236cb2ad3b956a8607b0cd20bd53bedaa2bde11a3cd4b65a266794743d80",
+      "bytes": 6041
+    },
+    {
+      "path": "mirror/goddess-sidecar/prompts/urd.md",
+      "sha256": "e562a999d19441808c13db98546d9344d62c33e3a64a8904f70084f1315e0d84",
+      "bytes": 6935
+    },
+    {
+      "path": "mirror/goddess-sidecar/tests/belldandy-quarantine-dec24-reroll.txt",
+      "sha256": "eb8f90b5c330e4f89ce79ac7ec966e97d3b28412c193b84d9eeac2c74287be8b",
+      "bytes": 644
+    },
+    {
+      "path": "mirror/goddess-sidecar/tests/belldandy-quarantine.txt",
+      "sha256": "4c438a0fcd6b212593067dd01c5210819e6bf2bfcb3ee346ac394e882c3171e8",
+      "bytes": 612
+    },
+    {
+      "path": "mirror/goddess-sidecar/tests/list-dec24-reroll.txt",
+      "sha256": "b2bb2757414eef3ff062c306e7401448e3a379ac00eeecdb420579bbe087c481",
+      "bytes": 980
+    },
+    {
+      "path": "mirror/goddess-sidecar/tests/list.txt",
+      "sha256": "b2bb2757414eef3ff062c306e7401448e3a379ac00eeecdb420579bbe087c481",
+      "bytes": 980
+    },
+    {
+      "path": "mirror/goddess-sidecar/tests/manifest-pass-2027-01-01.txt",
+      "sha256": "5c1ff361578f206914fe384de3406900da1d512ab034c405bbea857d3817006d",
+      "bytes": 2754
+    },
+    {
+      "path": "mirror/goddess-sidecar/tests/models-dec24-reroll.txt",
+      "sha256": "2314764e44674dff8868bf5d7ddac43c5976309aaf6173496a964594963145b3",
+      "bytes": 131
+    },
+    {
+      "path": "mirror/goddess-sidecar/tests/models.txt",
+      "sha256": "2314764e44674dff8868bf5d7ddac43c5976309aaf6173496a964594963145b3",
+      "bytes": 131
+    },
+    {
+      "path": "mirror/goddess-sidecar/tests/route-test.txt",
+      "sha256": "c6799b1a52f9ebad32763a4062b57cc44aeafafca45b75663ff82d0ed3892f4e",
+      "bytes": 2558
+    },
+    {
+      "path": "mirror/goddess-sidecar/tests/skuld-dec24-reroll.txt",
+      "sha256": "6cf40c676be1575b63b105fee0a39c7abfefa0f8f3f0a9bf1706844909bf5abe",
+      "bytes": 247
+    },
+    {
+      "path": "mirror/goddess-sidecar/tests/skuld-test.txt",
+      "sha256": "61d03885ca99e7e12e7af67d82895e50ac9cd6d8427a7f350ca8267dca40e3d6",
+      "bytes": 205
+    },
+    {
+      "path": "mirror/goddess-sidecar/tests/urd-dec24-reroll.txt",
+      "sha256": "2f2746a5265b8022f2435d953232e922c0134d45cfc54fc289ec9feab03d50dc",
+      "bytes": 214
+    },
+    {
+      "path": "mirror/goddess-sidecar/tests/urd-test.txt",
+      "sha256": "ca3674d51cfe7c704f1f07613986addcfda534537eedc262353bb13cdeed7634",
+      "bytes": 244
+    },
+    {
+      "path": "mirror/manifest_pass.js",
+      "sha256": "b1151bd43e2b7779867255736c79fdb31a372b112700c3509e6b129416f74fd6",
+      "bytes": 7657
     },
     {
       "path": "mirror/manifest_pass.py",
@@ -305,8 +1375,73 @@
     },
     {
       "path": "mirror/package.json",
-      "sha256": "2a98d3bdc3a35328368fee2624af53bfcc9c109164ad6ddfaff7dff36259ce5b",
-      "bytes": 829
+      "sha256": "6304b05fc3c6848140962f252177eac8060a3fd4bb16d9f1ccb570080770a319",
+      "bytes": 1760
+    },
+    {
+      "path": "mirror/plugin_system.js",
+      "sha256": "341cfada917d8471712dd128f0eea266df89c156feb0175c2987c925c1f0cd6d",
+      "bytes": 13158
+    },
+    {
+      "path": "mirror/plugin_system.py",
+      "sha256": "8f9b59716499b67ed7752e1da3ab7f63a6180edb08d23f2194e5484d3b9cb693",
+      "bytes": 13059
+    },
+    {
+      "path": "mirror/plugins/build_registry.py",
+      "sha256": "7a7ba579797d58224cb4c05f5543d1584ddb039747e24cb8f330cfa1776cc31a",
+      "bytes": 7598
+    },
+    {
+      "path": "mirror/plugins/dice-3d.plugin.json",
+      "sha256": "50d8e9cb0a8b5e7581e1ffd25a03d327460a9ae5816c54653181bdf9976cfb1c",
+      "bytes": 777
+    },
+    {
+      "path": "mirror/plugins/generation-dispatcher.plugin.json",
+      "sha256": "3b10f70b709ee708f0a2d801afae4359bfcb716d006cc59bed1a1c8faedf0124",
+      "bytes": 847
+    },
+    {
+      "path": "mirror/plugins/mirror-stream.plugin.json",
+      "sha256": "c818b3af466312ed19f0081b508cdc7249579a7d682aa64cb2e635594b12263f",
+      "bytes": 817
+    },
+    {
+      "path": "mirror/plugins/readback-sidecar.plugin.json",
+      "sha256": "9dcb528f8184b142e3052af25e967a38494d5fde3bf87b643727a4339bb01439",
+      "bytes": 838
+    },
+    {
+      "path": "mirror/plugins/readback_sidecar.py",
+      "sha256": "98064a037a8c8a6b654e0a86612065789ad10933052dd44a16deee64603de8ef",
+      "bytes": 7507
+    },
+    {
+      "path": "mirror/plugins/registry.json",
+      "sha256": "740046846ea45eb8d73b2469f549de838c060cd7c72d64ec607ff24d20183907",
+      "bytes": 3861
+    },
+    {
+      "path": "mirror/plugins/task-list-mini.plugin.json",
+      "sha256": "d9b69977cf94713b0b1f7ad12d997e2a08d2f2fec2f156875bf6ebb3f1597099",
+      "bytes": 799
+    },
+    {
+      "path": "mirror/plugins/task-list.plugin.json",
+      "sha256": "8e6d927f2311b9e4b9d4963bc7d1d9586cb2018a0c3aa9f3a1865a90648bacff",
+      "bytes": 798
+    },
+    {
+      "path": "mirror/radio/STATION-LOOP-SPEC.md",
+      "sha256": "177bded0c616b31f5bc2fa675c4799bbc7e793c47c29b123cb2786377d446324",
+      "bytes": 3968
+    },
+    {
+      "path": "mirror/radio/UE5-RSS-PIPELINE.md",
+      "sha256": "23e50e48d95d267ad2a5f7a0d55e62d852d98919c27670533d3ee8ab17289e32",
+      "bytes": 15087
     },
     {
       "path": "mirror/service/stream_server.py",
@@ -314,14 +1449,274 @@
       "bytes": 4620
     },
     {
+      "path": "mirror/test_cross_impl.py",
+      "sha256": "06ecd7224169ed388f12d7549dc3f961bf009d692cf05be1184fac5e42342dfe",
+      "bytes": 5707
+    },
+    {
       "path": "mirror/test_manifest_pass.py",
       "sha256": "55ffdd80a87e48e74556f321a5015520c0ed34dbb1d454cb3b76d46420b1d106",
       "bytes": 3896
     },
     {
+      "path": "mirror/test_plugin_classes.js",
+      "sha256": "076942930a2be7de7faaf4f0bf6a9b54c6428da8d63b6859b4de388016fe6a43",
+      "bytes": 3933
+    },
+    {
+      "path": "mirror/test_plugin_system.py",
+      "sha256": "916d0e9c1dc5e55a55fea1c1ebea7909c1a834806f2a81317949ea96f2290c14",
+      "bytes": 8159
+    },
+    {
+      "path": "mirror/voice/HEY-LUM-MESH.md",
+      "sha256": "e5eb56872e6ed4923cc666a04c5be58ade0e9778d044f29a7ed045609e2ebc53",
+      "bytes": 5315
+    },
+    {
+      "path": "mirror/voice/MIC-MESH-DESIGN.md",
+      "sha256": "f802b77a7cc9688cba74e755ea9fa6eb7aeabdd86675b1b1a2759a8d54dda499",
+      "bytes": 9787
+    },
+    {
+      "path": "mirror/voice/README.md",
+      "sha256": "1e2f430f8104f97ea5eccc8a633887af646d6c61799aa6e2e7aa5b10a1a49e04",
+      "bytes": 1205
+    },
+    {
+      "path": "mirror/voice/SMOKE-RESULTS-2026-12-30.md",
+      "sha256": "ef028cc5db3f28d96c7aacb3d6f463f4a5680e349ec3cb9bd000f4f1bc303369",
+      "bytes": 3323
+    },
+    {
+      "path": "mirror/voice/VOICE-SPELLS-RUNBOOK.md",
+      "sha256": "95b9af0335ecf568b1c426b5e4f00fa1a0226aba918bd1566d9c45fbe054333e",
+      "bytes": 5057
+    },
+    {
+      "path": "mirror/voice/lum-voice-profile.json",
+      "sha256": "dbd17f92f87839222d9cf8e50cf493a59b5880f141b47726486542d898cfa3c7",
+      "bytes": 3349
+    },
+    {
+      "path": "mirror/voice/stage-cosyvoice.sh",
+      "sha256": "780e13159967706e5569e968630f981aebd7451a86f861cd7e22ea9de2a9df68",
+      "bytes": 2614
+    },
+    {
       "path": "widgets/README.md",
       "sha256": "4e2f6bda4c13e59afe80a5796384885d5c7d2808f21748a04e2df2c506db142c",
       "bytes": 2578
+    },
+    {
+      "path": "widgets/batsu-widget-system/README.md",
+      "sha256": "935e61769bc49ff3205b99b9ffb84d706ae6b53ac241e728eb569d92f0fef66b",
+      "bytes": 9292
+    },
+    {
+      "path": "widgets/batsu-widget-system/batsu.py",
+      "sha256": "96c489bf8d19a4e74c191c22bedc7b797e4dffd9785a31584f7fd5cc4d36eb3f",
+      "bytes": 5651
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/_finalize.sh",
+      "sha256": "9c3498441350ec1ccd2e0b31ef9b730b98b17930d0d45eb8c0d0b1ff4522a5ff",
+      "bytes": 2570
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/_map.txt",
+      "sha256": "37c775fc7c463f02b870afa947686092236a9c1c3e33b49d72957ec937dfa450",
+      "bytes": 2982
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/_tracking.md",
+      "sha256": "a6b3848f7d1e45ba48f2196b23d8e8c4284177aaac379797c52df7568e05c16e",
+      "bytes": 6053
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/manifest.json",
+      "sha256": "c9a243ed93c9ee481bd1b746baf11393c5bacae17e060e909d564715b8a32356",
+      "bytes": 1921
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/roll-bar-02.mp4",
+      "sha256": "b42125a50e0919ef542fb4e2fd74bbb99875893ecad10ecbb797af13c2835440",
+      "bytes": 672812
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/roll-generic-01.mp4",
+      "sha256": "fe8d9fa4c5c547732e253701769dfad14f4a86bff1da54350b2e0d64358b0f07",
+      "bytes": 617116
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/roll-generic-02.mp4",
+      "sha256": "ad2e1d1c4013cd02a5b9850ed33e77ad0a1d6c25f0256293a790c40816739ba3",
+      "bytes": 398377
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/roll-generic-08.mp4",
+      "sha256": "0fb716d49c996a80b979652fd8c086b36be6c979669bba5d041383a822979132",
+      "bytes": 674380
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/roll-generic-09.mp4",
+      "sha256": "0fb716d49c996a80b979652fd8c086b36be6c979669bba5d041383a822979132",
+      "bytes": 674380
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/roll-generic-17.mp4",
+      "sha256": "b42125a50e0919ef542fb4e2fd74bbb99875893ecad10ecbb797af13c2835440",
+      "bytes": 672812
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/roll-generic-18.mp4",
+      "sha256": "ee5ad719933dd4b6cb0e2efd9bcca336086328533766643032014e1534b34e07",
+      "bytes": 670933
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/roll-generic-24.mp4",
+      "sha256": "ad2e1d1c4013cd02a5b9850ed33e77ad0a1d6c25f0256293a790c40816739ba3",
+      "bytes": 398377
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/roll-generic-31.mp4",
+      "sha256": "ad2e1d1c4013cd02a5b9850ed33e77ad0a1d6c25f0256293a790c40816739ba3",
+      "bytes": 398377
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/voice/line-embarrass-01.mp3",
+      "sha256": "155e64e854b6e419aaeeefb47e9124751b8812178fb50d24caa51f9c908f9242",
+      "bytes": 98660
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/voice/line-embarrass-02.mp3",
+      "sha256": "47290f5417da665fe6e29c302a89595aa7343aef16334e2645ddda7471d1f7e4",
+      "bytes": 99812
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/voice/line-embarrass-03.mp3",
+      "sha256": "4dd1efd23fce101c72bb526e01302f12ceeb6b68401f76cfdd0730198b299038",
+      "bytes": 76772
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/voice/line-reward-01.mp3",
+      "sha256": "27b88655582cf6e5b83f20bcc599482944140d2c23f5f050d1049e0e033b27e5",
+      "bytes": 89828
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/voice/line-reward-02.mp3",
+      "sha256": "0212e2eb0dd2cc79592dd8053a74db2e38ee80acf8742d7ebc2b86b0469fdcb9",
+      "bytes": 92900
+    },
+    {
+      "path": "widgets/batsu-widget-system/clips/voice/line-reward-03.mp3",
+      "sha256": "1db7951facf6b94ea99a938868ba8ac3def45f8a3eb55f094e61378ab3ff43a4",
+      "bytes": 105572
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/assets/DICE-LICENSE.txt",
+      "sha256": "dfb7bbf8261785512cecc5756f8ce5b3222e5a487302b4322f34f9c5d2f399c8",
+      "bytes": 1082
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/assets/d20.glb",
+      "sha256": "f8483729254871c92ccb838c46cd848c0d1b58ac567da14251d262f0c9f3113e",
+      "bytes": 22936
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/assets/face-rotations.json",
+      "sha256": "fa0bd295d9dc309b364fff5988298722da00503543ced03abba8d28f363a7404",
+      "bytes": 8246
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/assets/victory-fanfare.mp3",
+      "sha256": "6c12a120db580e0f97efe5cbacbd49e9bebe317a675a4ea3b2269f6434c91097",
+      "bytes": 285928
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/assets/victory-fanfare.wav",
+      "sha256": "cf7aca1193530c804f41a22cfd9a2813c25d3c244fa96ad88c88c6206daa033d",
+      "bytes": 2092996
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/batsu-chip.html",
+      "sha256": "3cc43bb52c01c7c4f737c06e9b1d2561fd2416c6465ad40d210a389df4a6afe2",
+      "bytes": 8578
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/batsu-core.js",
+      "sha256": "1e84889b1ce5ecceab990b9b0960ea7c0379f23d3624dd1c3c49f981e40f8ec0",
+      "bytes": 2369
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/batsu-glass-embed.html",
+      "sha256": "e6ec0321245cc7aae4a4f8e19de3973ab9b405bfef8c581c4b408d5adbeaeb1a",
+      "bytes": 30224
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/batsu-omen.html",
+      "sha256": "861c1b4f7b3abbba43a3c11692603e372717ed107fc335c836c69ee6be058c3a",
+      "bytes": 10095
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/batsu-roller-chat.html",
+      "sha256": "03be06dc8b325765c7fc3380d09f28384d3d91843c4024be9a6114e59b6828e0",
+      "bytes": 17533
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/batsu-roller.html",
+      "sha256": "52ff966172803c178f6c28240000e170431a4acc451dbe2a78212a85ca7b8479",
+      "bytes": 17551
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/build_widgets.py",
+      "sha256": "2061f3132dbe0524885ffd59fb85f8a5b0f082d748fdd202e8d3f4b2edffb8e1",
+      "bytes": 2074
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/src/chip.tmpl.html",
+      "sha256": "add1b2810a9c2b7b91e9c63b26447ba196b11f8d403dc52adaf84d4b80051ba6",
+      "bytes": 3649
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/src/glass.tmpl.html",
+      "sha256": "97120bc4fea7958d68d933b4e412d5e6f25f069b4f62cb8a345f11dfe45c9416",
+      "bytes": 22584
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/src/omen.tmpl.html",
+      "sha256": "fe451f695964386b37d6f55a06fc7a01e4f98ac48869c4ef589357f70f67a07b",
+      "bytes": 5166
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/src/roller.tmpl.html",
+      "sha256": "00eb589bf29b622375d8ec86970fdbf3f53993572c948f0d4b599ce7d66efaab",
+      "bytes": 12622
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/storage-adapter.js",
+      "sha256": "945489d6b0f4a016b2f8f7888528019e15912328af56fc2f0533d476adc06261",
+      "bytes": 2587
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/vendor/addons/loaders/GLTFLoader.js",
+      "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3",
+      "bytes": 108522
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/vendor/addons/utils/BufferGeometryUtils.js",
+      "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb",
+      "bytes": 31906
+    },
+    {
+      "path": "widgets/batsu-widget-system/widget/vendor/three.module.js",
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+      "bytes": 1272972
+    },
+    {
+      "path": "widgets/boss-dice-stage.html",
+      "sha256": "7ca5e6d0fa5bf2770d2c344cfa59e19b4cb93110a9a92ffb25ab84135f702a67",
+      "bytes": 9219
     },
     {
       "path": "widgets/dice-3d.html",
