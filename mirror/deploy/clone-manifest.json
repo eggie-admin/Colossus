@@ -1,7 +1,7 @@
 {
   "schema": "luhm.clone-manifest/1",
   "generated_from": "eggie-admin/Colossus",
-  "git_head_at_generation": "1e3b97d6ac867bc76e229b0c5e0931b33f4cba2f",
+  "git_head_at_generation": "dc62e77a405b495c2fd19599a9b1ae59935d412d",
   "doctrine_dirs": [
     "mirror",
     "widgets",
@@ -375,8 +375,8 @@
     },
     {
       "path": "mirror/deploy/studio/CLONE-READINESS-JUDGMENT.md",
-      "sha256": "1c13b93d55fd1cacc9e2fa4fcbdae99e07aae1ad6d881376dd8d601daa08fef5",
-      "bytes": 5805
+      "sha256": "b8de93173e5898f2b61572a801ee65956d2beddf96953b795f95797db7b5fe61",
+      "bytes": 9134
     },
     {
       "path": "mirror/deploy/studio/DEPLOY-BRIEF.md",
