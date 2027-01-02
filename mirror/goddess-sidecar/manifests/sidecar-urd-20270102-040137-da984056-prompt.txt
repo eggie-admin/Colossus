@@ -1,0 +1,14 @@
+CONSULT — ruling requested from Skuld (R&D seat) on the Pirate Daddy Radio RSS publish wall. Geoffrey ordered this fixed tonight and explicitly ordered your consult through the manifest pipeline.
+
+DIAGNOSIS (all probes read-only, run tonight Jan 1 2027 ~23:02 EST):
+- The publish has two drivers. redeploy_radio.py drives the SYSTEM Cloudflare MCP connector (/opt/hatch/bin/cloudflare execute). Its OAuth grant is thin-scoped: a read-only probe tonight reproduced the exact P1 failure — HTTP 403 insufficient_scope, 'This operation needs the zone.read scope', on GET /zones. That connector route is the wall.
+- redeploy_radio_token.py is the purpose-built token twin (built Dec 21-22 2026 for this exact freeze). It uses the custom.cloudflare-api 'Lum Terminal' API token via credential surrogate (value never printed). Probes via cf.py tonight: token verify = active; GET /zones?name=piratedaddystudios.games SUCCEEDED (zone id 212884fd54791d805c9fdf492079d903, status active) — the token HAS zone.read; GET account KV namespaces SUCCEEDED (pirate-daddy-radio-snapshot = 31623fb8182a4f7a9b3c54cddb8b1da9) — the token HAS KV read. Unproven until the run itself: KV write and Workers script edit (PUT) scopes.
+- Every publish write is account-scoped with pinned ACCOUNT_ID 4f12944e0eb0486b7f6f3a4f1126d9f7 and the KV namespace resolved by title inside that account. Neither script touches zone or DNS config. Ordering: KV chunks (versioned keys) -> manifest flip -> Worker PUT verified by size+sha256, never blindly retried. A failed chunk leaves the old snapshot live; a failed Worker PUT leaves the old Worker serving the new snapshot (format-compatible by design); a live-verify step runs after.
+- The staged snapshot is P1's verified local build: channels.json now includes the alice channel (15 channels, 2271 tracks), feeds/alice.xml well-formed with all 8 tracks, worker built under ceiling, manifest pass built and receive-verified locally. Running with --skip-regen publishes exactly that staged snapshot.
+
+CANDIDATE ROUTES:
+A. Run redeploy_radio_token.py --skip-regen. Its own zone-active pre-flight passes on the token's real scopes; no verification weakened, no config touched.
+B. Hand-drive the same account-scoped calls via cf.py with pinned IDs, skipping the zone pre-flight. Drops a safety check — not preferred.
+C. Stop and send Geoffrey to the Cloudflare dashboard to add zone.read. (My read: unnecessary — the 403 belongs to the MCP OAuth grant, not the token; and token-scope changes are his security setting, not ours to make.)
+
+Rule on the sanest route. Name any risk in Route A I have missed, especially around the unproven KV-write / Workers-edit scopes and mid-deploy failure states. Short, decisive, evidence-style — you are the doctor on this.

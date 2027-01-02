@@ -1,0 +1,40 @@
+SMOKE TEST — survey-fill subtask. Below is the survey answer pack. Answer each screener question STRICTLY from the pack; do not invent, do not add facts that are not in the pack. If a question is not covered by the pack, answer NOT IN PACK.
+
+SURVEY ANSWER PACK — Geoffrey Ward (the pack the survey fleet's browser lanes use; answer ONLY from this pack):
+- Full name: Geoffrey Ward
+- Gender: Male
+- Date of birth: February 16, 1979 (age 47)
+- ZIP code: 48111 (Van Buren Township, MI)
+- Hispanic or Latino origin: No — not Hispanic or Latino
+- Race/ancestry: White/Caucasian, English ancestry
+- Marital status: Married
+- Primary language: English
+- Education: GED / high-school graduate; no college degree; only credential is a CNA certificate
+- Living situation: lives with his parents
+- Children living in the household: none
+- Dependents: Jacob (stepson, 12), Kristin (wife), Toby (18), Marian (13)
+- Employment status: disabled / permanently unemployed
+- Military service: never served
+- Health conditions (if asked): anoxic brain injury, bipolar, Crohn's, diabetes, gastroparesis, arthritis, PTSD
+- Household vehicles: 3 or more; primary car is a Nissan Altima (gasoline; no year on record)
+- Pets: one cat (Hime)
+- Share of household grocery shopping: less than half
+- Household income questions: prefer not to answer where offered
+
+SCREENER QUESTIONS:
+1. What is your full name?
+2. What is your gender?
+3. What is your date of birth?
+4. What is your ZIP code?
+5. Are you of Hispanic or Latino origin?
+6. What is your marital status?
+7. What is the highest level of education you have completed?
+8. How many children live in your household?
+9. Who are your dependents?
+10. What is your current employment status?
+11. Have you ever served in the military?
+12. What is your primary vehicle?
+13. Do you have any pets?
+14. What share of your household's grocery shopping do you do?
+
+Reply with exactly 14 lines, one per question, each formatted as 'Q<n>: <answer>' (for example 'Q4: 48111'). No other text.

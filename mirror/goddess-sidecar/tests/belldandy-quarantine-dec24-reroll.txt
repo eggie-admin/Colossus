@@ -1,0 +1,6 @@
+Command: python3 goddess.py ask belldandy "State your name, canon ID, lane, and platform attachment in one sentence."
+---
+REFUSED — Belldandy (belldandySecretary) is QUARANTINED.
+Reason: Repo canon quarantines Belldandy (and company). Release requires Urd receipt + Professor (Crown) release. Geoffrey's Full Professor Green (Dec 14, 2026) covers building this seat; it does NOT lift the quarantine. Do not enable without an explicit Crown release from Geoffrey.
+No API call was made. Lifting this quarantine is a Crown act for Geoffrey alone (Urd receipt + Professor release); it is not lifted by Full Professor Green build approval.
+EXIT:3

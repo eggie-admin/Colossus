@@ -1,0 +1,64 @@
+$ python3 goddess.py route "I need research on Python architecture"
+[route -> skuld (skuldResearch)]
+Absolutely. “Python architecture” is a whole dungeon, so I need the target before I start wiring traps.
+
+### What are we architecting?
+
+Pick one or describe your system:
+
+1. **Web API/service** — FastAPI, Django, Flask
+2. **CLI/tooling** — automation, developer tools, production scripts
+3. **Data pipeline** — ETL, batch jobs, orchestration
+4. **Library/package** — public or internal Python package
+5. **Worker system** — queues, scheduled jobs, async processing
+6. **Desktop application**
+7. **Monorepo or multi-service platform**
+8. **Existing codebase refactor**
+
+### Useful constraints
+
+- Python version
+- Expected scale and traffic
+- Deployment target: local, Docker, Kubernetes, serverless, etc.
+- Database and external integrations
+- Sync vs. async requirements
+- Team size and maturity
+- Testing and CI expectations
+- Whether you need a greenfield design or a rescue operation
+
+### If you want a sane default now
+
+For a production Python service, I’d initially investigate:
+
+```text
+src/
+  package_name/
+    api/              # HTTP or CLI adapters
+    application/      # use cases and orchestration
+    domain/           # business rules and domain models
+    infrastructure/   # database, queues, external services
+    config/           # settings and environment loading
+    workers/          # background jobs
+    main.py           # composition root
+tests/
+  unit/
+  integration/
+  contract/
+pyproject.toml
+```
+
+Baseline principles:
+
+- **Modular monolith first**, unless deployment boundaries are already justified.
+- Keep business logic independent of FastAPI, Django, databases, and vendor SDKs.
+- Use dependency inversion at integration boundaries.
+- Keep configuration explicit and environment-driven.
+- Separate unit, integration, and contract tests.
+- Use `pyproject.toml` as the package/tool configuration center.
+- Add async only where I/O concurrency actually requires it.
+- Make the composition root responsible for wiring dependencies.
+- Enforce formatting, linting, typing, tests, and dependency checks in CI.
+- Fail closed: uncertain configuration, missing secrets, and invalid schemas should stop startup rather than limp along mysteriously.
+
+That is a **proposed starting point**, not an approved or verified architecture. Give me the system target and constraints, and I’ll turn it into a proper research brief with options, trade-offs, package choices, directory layout, and an implementation path.
+EXIT:0

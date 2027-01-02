@@ -5,6 +5,8 @@ Audit run: Jan 1, 2027, ~23:41 EST (Lum, on Geoffrey's order). Pointers only —
 ## Studios registration identity (of record)
 
 - Anchor: Geoffrey's main private email / main profile (he is the artist; he is Big Daddy)
+- Registration email (of record Jan 1, 2027, 23:54 EST, Professor's word): the email entered on Studios signup/registration forms is bigdaddy@piratedaddystudios.games (the FQDN public email); account identity still anchors to Geoffrey / his main profile.
+- Verification codes: Gmail is the automatic watch point — Lum pulls codes from Gmail herself on every signup; codes are never relayed by hand.
 - Public contact email: bigdaddy@piratedaddystudios.games
 - Business phone (listings): 734-339-2421
 - Brick-and-mortar address: 1715 Whittier Drive, Canton, MI 48187
@@ -16,12 +18,13 @@ Audit run: Jan 1, 2027, ~23:41 EST (Lum, on Geoffrey's order). Pointers only —
 |---|---|---|---|---|---|
 | Facebook | Pirate Daddy Studios | @piratedaddystudios | https://www.facebook.com/piratedaddystudios | Main profile (Page managed) | EXISTED — verified Jan 1, 2027 |
 | YouTube | — (Studios brand channel) | — | — | Main Google account | MISSING — creation is a browser step under his Google sign-in |
-| Instagram | — (Studios account) | @piratedaddystudios (target, unclaimed per Meta API search Jan 1, 2027) | — | Main private email | MISSING — creation is a browser/app step |
-| Threads | — (Studios profile) | follows Studios Instagram | — | Main private email | MISSING — requires the Studios Instagram first |
+| Instagram | Pirate Daddy Studios | @piratedaddystudios | https://www.instagram.com/piratedaddystudios | Main profile (registration email: bigdaddy@piratedaddystudios.games) | EXISTED — created Jan 1, 2027; verified live from the terminal (profile resolves, name "Pirate Daddy Studios", personal account type). Supersedes this registry's earlier "MISSING" line of the same night |
+| Threads | — (Studios profile) | follows Studios Instagram | — | Main private email | UNBLOCKED — the Studios Instagram now exists (Jan 1, 2027); Threads activation follows from it and is not yet verified as created |
 | TikTok | Pirate Daddy Studios (intended) | piratedaddystudios (intended, never set) | — | studios@eggiebagelface.art (Dec 2026 signup attempts) | UNCONFIRMED — signup stalled at TikTok's "Continue on the TikTok app" security step (Dec 17, 2026); completion is Geoffrey's hand in the TikTok app |
 
 ## Notes
 
+- Update (Final Cast Run, Jan 1, 2027, ~23:54 EST): Instagram row and registration-email doctrine corrected on the Professor's word — Studios Instagram @piratedaddystudios was created tonight and verified live from the terminal; registration email of record for Studios signups is bigdaddy@piratedaddystudios.games, with Gmail as the automatic verification-code watch point.
 - Facebook Page details verified Jan 1, 2027: category Software Company; public email bigdaddy@piratedaddystudios.games (matches doctrine); website listed as eggiebagelface.art. FLAG: the Page's public phone reads +1 734-331-0678, not the 734-339-2421 business-listing number — Geoffrey's eye-call before any change; left untouched by this audit.
 - YouTube: the only channel visible on the account is a personal legal-name channel (@geoffreyward3606, 0 subscribers, 0 videos) — never to be used publicly. API uploads are separately gated by HARD-BLOCK #9 (missing OAuth client JSON, `~/workspace/youtube-pipeline/auth/`).
 - Instagram @eggiebagelface and Threads @eggiebagelface are Geoffrey's PERSONAL lanes, not Studios — do not rebrand them.

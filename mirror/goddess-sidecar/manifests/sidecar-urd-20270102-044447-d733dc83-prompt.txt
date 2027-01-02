@@ -1,0 +1,1 @@
+Canon audit smoke check, Jan 1 2027 late pass. Reply with exactly two lines: line 1: CANON-OK; line 2: the fleet total and Eureka balance restated from this prompt: fleet total $4.92, Eureka $3.24 of a $5.50 line. No other text.

@@ -1,0 +1,46 @@
+Manifest pass proof — Jan 1, 2027 (run Jan 2, 2027 01:16 UTC, workspace VM)
+Order: Geoffrey — harden the Base64 pipeline end to end (Skuld transport seat).
+Code: manifest_pass.py (new) + goddess.py cmd_ask wiring. Backups:
+goddess.py.bak-2027-01-01-manifest-pass, luhm-sot.db.bak-2027-01-01-manifest-pass.
+
+SQL row counts BEFORE (taskEnvelope/streamEvent/aiManifestStream/taskTransition/providerReceipt):
+  1 / 8 / 0 / 0 / 0
+
+Gate check — Belldandy (quarantine fires before manifest/SQL/API):
+$ python3 goddess.py ask belldandy "State your name and lane in one sentence."
+REFUSED — Belldandy (belldandySecretary) is QUARANTINED. ... No API call was made.
+EXIT:3   (zero belldandy rows in taskEnvelope/providerReceipt afterwards)
+
+Round-trip 1 — Urd (evidence adjudication of the pipeline itself):
+$ python3 goddess.py ask urd "Adjudicate this as evidence triage, briefly. ..."
+[manifest-pass] taskId=sidecar-urd-20270102-011639-abc962b4
+  manifestSha256=12140136c6e35599d78e9524a6fc1e5d80bc274786c102e58867c2755ff45b92
+  wireChars=824 receiptId=resp-91eb318613fd494a
+  ledgered=taskEnvelope+streamEvent+aiManifestStream+taskTransition+providerReceipt
+Reply: CONFORMS-WITH-NOTES (full text: manifests/sidecar-urd-20270102-011639-abc962b4-output.txt)
+EXIT:0
+
+Round-trip 2 — Skuld (R&D: extending the pass to a second provider lane):
+$ python3 goddess.py ask skuld "As the R&D seat, answer briefly: ..."
+[manifest-pass] taskId=sidecar-skuld-20270102-011650-34aed6e8
+  manifestSha256=abf29a0c6307f1e977a50b4e4952e56410ffdbad80a8b5fc48e36551133dd4dd
+  wireChars=820 receiptId=resp-abe7f0ebc8e247a0
+Reply: clone the proven adapter into a feature-flagged lane, shadow/canary first;
+  guard chiefly against cross-provider drift; any re-encoding/field mutation/
+  signature mismatch/replay must fail closed. (full text in the -output.txt ref)
+EXIT:0
+
+SQL row counts AFTER: 3 / 10 / 2 / 4 / 2
+Envelopes: both sidecar tasks state=REPORT, verdict=UNKNOWN, crownStop=0, sourceRef 264 hex.
+aiManifestStream rows: schema luhmOs.aiTaskManifest.v2, providerId openAi,
+  authority columns 0/0/0.
+Transitions: INTAKE->ROUTE (actor lum), ROUTE->REPORT (actor seat canon id), per task.
+PRAGMA integrity_check: ok. luhm_admin.py audit: PASS.
+foreign_key_check: only pre-existing legacy violations (artifactPointer x10,
+  textStream x4, identical in the pre-pass backup) — none in the five
+  manifest-pass tables.
+Negative controls (manifest_pass self-test): authority self-approval rejected,
+  body tamper rejected (sigHex), wire tail-flip rejected (canonical re-encode
+  check), wire mid-flip rejected (ZIP integrity), garbage Base64 rejected.
+CLI validate on both on-disk manifests: VALID, sigHex verified.
+Secret scan of manifests/: no secret-shaped strings.

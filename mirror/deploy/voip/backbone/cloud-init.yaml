@@ -1,0 +1,207 @@
+#cloud-config
+# LuHm-OS workhorse — Oracle Cloud Ubuntu headless, AUTO-INSTALL snapshot
+# Instance: pirate-daddy-studios-workhorse (Pirate Daddy Studios)
+# Scope (Professor, 2026-11-30): WEB + FILE SERVER ONLY on this box.
+# The full creative toolchain (Blender/GIMP/Go) stays off this install.
+# Access pattern: Cloudflare Tunnel outbound-only; SSH is bootstrap-only
+# and gets closed once the tunnel verifies (SERVER-BUILD-SPEC.md §5-6).
+hostname: pirate-daddy-studios-workhorse
+manage_etc_hosts: true
+timezone: America/Detroit
+package_update: true
+package_upgrade: true
+packages:
+  - nginx
+  - python3
+  - python3-venv
+  - python3-pip
+  - git
+  - rsync
+  - rclone
+  - ufw
+  - unattended-upgrades
+  - curl
+  - jq
+  - certbot
+  - python3-certbot-dns-cloudflare
+  - nodejs
+  - npm
+users:
+  - name: luhm
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys: []  # filled at creation: console-generated keypair (Professor's step)
+write_files:
+  - path: /etc/nginx/sites-available/luhm
+    content: |
+      server {
+          listen 127.0.0.1:8080;
+          server_name _;
+          root /srv/luhm/www;
+          index index.html;
+          autoindex off;
+          # Canonical names resolve to DIRECTORIES, never bare files:
+          # nginx 301s /name -> /name/ and the directory's index serves.
+          location / { try_files $uri $uri/ =404; }
+          # Directories are HIDDEN: no listing anywhere, dotfiles and
+          # VCS internals denied outright, probes get a plain 404.
+          location ~ /\.(?!well-known) { deny all; return 404; }
+          location ~* (\.git|\.env|~|\.bak)$ { deny all; return 404; }
+          # Only MINIFIED builds are web-reachable. Sources live in
+          # /srv/luhm/www-src, OUTSIDE the web root — unreachable by URL.
+          location /files/ { alias /srv/luhm/files/; autoindex off; }
+      }
+  - path: /usr/local/bin/luhm-minify.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # JS minification gate: sensitive code is NEVER served readable.
+      # Sources: /srv/luhm/www-src (outside web root, hidden).
+      # Output:  /srv/luhm/www (minified, NO source maps) via terser.
+      set -euo pipefail
+      mkdir -p /srv/luhm/www/js
+      if [ -d /srv/luhm/www-src/js ]; then
+        for f in /srv/luhm/www-src/js/*.js; do
+          [ -e "$f" ] || continue
+          npx --yes terser "$f" --compress --mangle \
+            -o "/srv/luhm/www/js/$(basename "$f" .js).min.js"
+        done
+      fi
+      logger "luhm-minify complete"
+  - path: /usr/local/bin/luhm-sync.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # LuHm sync: canon via git, files/APIs via rsync, durable copy to Drive.
+      set -euo pipefail
+      # 1) Canon (git is the sync for source of truth — rsync never pushes to GitHub)
+      [ -d /srv/luhm/LuHm-OS/.git ] && git -C /srv/luhm/LuHm-OS pull --ff-only || \
+        git clone https://github.com/eggie-admin/LuHm-OS.git /srv/luhm/LuHm-OS
+      # 2) Local rsync mirror: API cache + file-server payload
+      rsync -a --delete /srv/luhm/LuHm-OS/host/ /srv/luhm/api-cache/ || true
+      # 3) Google Drive (rclone remote "gdrive", configured once by the Professor
+      #    via `rclone config` — OAuth tokens never live in this repo or chat)
+      rclone sync /srv/luhm/files gdrive:LuHm-VM-Sync/files --transfers 4 || true
+      rclone sync /srv/luhm/api-cache gdrive:LuHm-VM-Sync/api-cache --transfers 4 || true
+      logger "luhm-sync complete"
+  - path: /etc/systemd/system/luhm-sync.service
+    content: |
+      [Unit]
+      Description=LuHm rsync + Drive sync
+      After=network-online.target
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/bin/luhm-sync.sh
+  - path: /etc/systemd/system/luhm-sync.timer
+    content: |
+      [Unit]
+      Description=Hourly LuHm sync (also keeps the Always Free box above idle-reclaim)
+      [Timer]
+      OnBootSec=10min
+      OnUnitActiveSec=1h
+      [Install]
+      WantedBy=timers.target
+  # --- Netplan declares the network; systemd timers run the schedules ---
+  # (Netplan cannot run cron jobs — that is systemd's job on Ubuntu. The
+  # Professor's intent, one ops layer for network + cert/DDNS upkeep, is
+  # met by shipping them together here under /etc/luhm doctrine.)
+  - path: /etc/netplan/99-luhm.yaml
+    permissions: "0600"
+    content: |
+      network:
+        version: 2
+        renderer: networkd
+        ethernets:
+          enp0s6:
+            dhcp4: true
+            dhcp6: false
+            nameservers:
+              addresses: [1.1.1.1, 1.0.0.1]
+            dhcp4-overrides:
+              use-dns: false
+  - path: /usr/local/bin/luhm-tls-ops.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # Full version maintained at oracle-vm/luhm-tls-ops.sh in the workspace.
+      set -uo pipefail
+      ZONE="eggiebagelface.art"; DDNS_HOST="vm.eggiebagelface.art"
+      RECEIPTS="/srv/luhm/files/receipts"; mkdir -p "$RECEIPTS"
+      case "${1:-}" in
+        ddns)
+          [ -f /etc/luhm/cf-token ] || { logger "luhm-ddns: no token, skipping"; exit 0; }
+          TOKEN=$(cat /etc/luhm/cf-token); IP=$(curl -fs4 https://api.ipify.org) || exit 0
+          ZID=$(curl -fs -H "Authorization: Bearer $TOKEN" "https://api.cloudflare.com/client/v4/zones?name=$ZONE" | jq -r '.result[0].id')
+          RID=$(curl -fs -H "Authorization: Bearer $TOKEN" "https://api.cloudflare.com/client/v4/zones/$ZID/dns_records?name=$DDNS_HOST&type=A" | jq -r '.result[0].id // empty')
+          if [ -n "$RID" ]; then
+            curl -fs -X PUT -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' "https://api.cloudflare.com/client/v4/zones/$ZID/dns_records/$RID" --data "{\"type\":\"A\",\"name\":\"$DDNS_HOST\",\"content\":\"$IP\",\"proxied\":false}" >/dev/null
+          else
+            curl -fs -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' "https://api.cloudflare.com/client/v4/zones/$ZID/dns_records" --data "{\"type\":\"A\",\"name\":\"$DDNS_HOST\",\"content\":\"$IP\",\"proxied\":false}" >/dev/null
+          fi
+          logger "luhm-ddns: $DDNS_HOST -> $IP" ;;
+        renew) certbot renew --quiet --deploy-hook "systemctl reload nginx" ;;
+        check)
+          for H in eggiebagelface.art www.eggiebagelface.art mcp.eggiebagelface.art; do
+            echo "== $H $(date -Is)" >> "$RECEIPTS/tls-watch.log"
+            echo | openssl s_client -connect "$H:443" -servername "$H" 2>/dev/null | openssl x509 -noout -issuer -enddate >> "$RECEIPTS/tls-watch.log" 2>&1 || true
+          done ;;
+        *) echo "usage: $0 {ddns|renew|check}"; exit 2 ;;
+      esac
+  - path: /etc/systemd/system/luhm-ddns.service
+    content: |
+      [Unit]
+      Description=LuHm dynamic DNS update (Cloudflare)
+      After=network-online.target
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/bin/luhm-tls-ops.sh ddns
+  - path: /etc/systemd/system/luhm-ddns.timer
+    content: |
+      [Unit]
+      Description=Every 15 min: dynamic DNS
+      [Timer]
+      OnBootSec=3min
+      OnUnitActiveSec=15min
+      [Install]
+      WantedBy=timers.target
+  - path: /etc/systemd/system/luhm-certcheck.service
+    content: |
+      [Unit]
+      Description=LuHm TLS watch (issuer/expiry receipts)
+      After=network-online.target
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/bin/luhm-tls-ops.sh check
+  - path: /etc/systemd/system/luhm-certcheck.timer
+    content: |
+      [Unit]
+      Description=Daily TLS watch
+      [Timer]
+      OnCalendar=daily
+      Persistent=true
+      [Install]
+      WantedBy=timers.target
+  # certbot ships its own systemd timer (twice-daily renew attempts);
+  # a drop-in points it at the DNS-01 renew path via luhm-tls-ops.sh renew.
+  - path: /etc/systemd/system/certbot.timer.d/luhm.conf
+    content: |
+      [Timer]
+      OnCalendar=
+      OnCalendar=*-*-* 00,12:00:00
+      Persistent=true
+runcmd:
+  - mkdir -p /srv/luhm/www /srv/luhm/www-src/js /srv/luhm/files /srv/luhm/api-cache
+  - /usr/local/bin/luhm-minify.sh || true
+  - echo '<h1>LuHm-OS — Pirate Daddy Studios workhorse</h1>' > /srv/luhm/www/index.html
+  - ln -sf /etc/nginx/sites-available/luhm /etc/nginx/sites-enabled/luhm
+  - rm -f /etc/nginx/sites-enabled/default
+  - netplan apply
+  - systemctl daemon-reload
+  - systemctl enable --now nginx luhm-sync.timer luhm-ddns.timer luhm-certcheck.timer certbot.timer
+  - mkdir -p /etc/luhm && chmod 700 /etc/luhm
+  - ufw allow 22/tcp
+  - ufw --force enable
+  # cloudflared installs at first SSH session (arm64 .deb from Cloudflare) —
+  # tunnel token is a secret: it is entered on the box, never stored here.
+final_message: "LuHm workhorse auto-install complete: nginx on 127.0.0.1:8080, sync timer hourly."

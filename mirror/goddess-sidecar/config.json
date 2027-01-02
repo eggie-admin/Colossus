@@ -1,0 +1,69 @@
+{
+  "default_model": "gpt-5.6-luna",
+  "helper": "~/workspace/custom-connectors/custom.openai/bin/openai_api.py",
+  "reroll": {
+    "cast_by": "Geoffrey",
+    "date": "2026-12-24",
+    "note": "Dec 24, 2026 reroll addendum added to all three seat prompts. Belldandy remains QUARANTINED and disabled; prompt file updated only, no API call to her seat, no enable."
+  },
+  "seats": {
+    "belldandy": {
+      "canon_id": "belldandySecretary",
+      "enabled": false,
+      "lane": "admin / scheduling / paperwork / ledger",
+      "mini_agent_stack": [
+        "terminal bot",
+        "agent workflow",
+        "agent reasoning",
+        "agent work",
+        "agent skills"
+      ],
+      "name": "Belldandy",
+      "platform_attachment": "Google",
+      "prompt_file": "prompts/belldandy.md",
+      "quarantine_reason": "Repo canon quarantines Belldandy (and company). Release requires Urd receipt + Professor (Crown) release. Geoffrey's Full Professor Green (Dec 14, 2026) covers building this seat; it does NOT lift the quarantine. Do not enable without an explicit Crown release from Geoffrey.",
+      "quarantined": true,
+      "seat": "Secretary \u2014 legal, branding, audits, money (middle)"
+    },
+    "skuld": {
+      "canon_id": "skuldResearch",
+      "enabled": true,
+      "lane": "research / architecture / code / build config",
+      "mini_agent_stack": [
+        "terminal bot",
+        "agent workflow",
+        "agent reasoning",
+        "agent work",
+        "agent skills"
+      ],
+      "name": "Skuld",
+      "platform_attachment": "GitHub Copilot",
+      "platform_stack": [
+        "F-Droid",
+        "GitHub",
+        "Google AI"
+      ],
+      "prompt_file": "prompts/skuld.md",
+      "quarantined": false,
+      "seat": "R&D \u2014 architecture, programming, Python, tech (youngest)"
+    },
+    "urd": {
+      "canon_id": "urdDoctorGoddess",
+      "enabled": true,
+      "lane": "medical / health / evidence adjudication",
+      "mini_agent_stack": [
+        "terminal bot",
+        "agent workflow",
+        "agent reasoning",
+        "agent work",
+        "agent skills"
+      ],
+      "name": "Urd",
+      "platform_attachment": "dev stuff",
+      "prompt_file": "prompts/urd.md",
+      "quarantined": false,
+      "seat": "Doctor \u2014 VP, resident core (eldest)"
+    }
+  },
+  "version": 2
+}

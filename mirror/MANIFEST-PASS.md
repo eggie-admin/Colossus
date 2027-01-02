@@ -6,6 +6,18 @@ SQL." Module: [`manifest_pass.py`](manifest_pass.py). Proof of
 fidelity: [`test_manifest_pass.py`](test_manifest_pass.py) — 6/6 checks
 pass, including round-trips for a remote API seat and the local AI.*
 
+> **Dialect of record (reconciled Jan 1, 2027 — Final Cast Run; audit
+> gap 6 closed):** the task-manifest dialect of record for live traffic
+> is **`luhmOs.aiTaskManifest.v2`** (law: `doctrine/aiManifestFormatV1.json`,
+> PROPOSED_CANON_LAW; brief: CANON_BRIEF §4), carried by the goddess-sidecar
+> pipeline (`mirror/goddess-sidecar/`) with receipts as
+> `luhmOs.providerExecutionReceipt.v1`. The `luhm.manifest/1` schema in
+> this document is this module's **mirror-transport envelope** — the
+> Base64 canonical-JSON carriage format (pointers + sigHex only) — a
+> different layer from the task dialect. `luhm.manifest/1` is never
+> emitted as a task manifest, and `luhmOs.aiTaskManifest.v2` is the only
+> schema a live lane emits as current.
+
 ## The contract
 
 When any seat hands work to any other seat, it sends a **manifest**:

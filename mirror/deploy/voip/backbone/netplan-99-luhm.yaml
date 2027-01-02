@@ -1,0 +1,17 @@
+# LuHm Netplan — /etc/netplan/99-luhm.yaml on the Oracle workhorse
+# Netplan's job (and only job): the NETWORK layer, declared in one file —
+# interface, addressing, DNS. Scheduling (certbot, DDNS, TLS checks) is
+# NOT Netplan's job on Ubuntu; it belongs to systemd timers. The two are
+# aligned in one ops doctrine: Netplan declares the network the TLS/DDNS
+# timers then maintain. Renderer networkd; OCI assigns addressing by DHCP.
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s6:
+      dhcp4: true
+      dhcp6: false
+      nameservers:
+        addresses: [1.1.1.1, 1.0.0.1]  # Cloudflare DNS, matching the zone's operator
+      dhcp4-overrides:
+        use-dns: false

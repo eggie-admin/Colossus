@@ -1,0 +1,23 @@
+# ASSETS — Madness: Femme Fatale (collected Dec 31, 2026)
+
+Shopping-list pass, retrieval order honored: **local workspace vault first** — everything below was already in the house; nothing was downloaded, nothing cost anything. Donor material marked.
+
+| Asset | Source (in-house path) | License / donor status | UE5-ready? | Used for |
+|---|---|---|---|---|
+| **Lum v2 (canon actor)** — `assets/lum-v2.glb` (83.7 MB, md5 `acc825f08ef0ff9ca10ddd485912d7a4`) | `~/workspace/ts-spaces/3d-model-stub/assets/lum-v2.glb` | House canon build (FO4 assembly, Geoffrey-directed) | **Yes** — GLB, 94-bone FO4-family rig, embedded textures; converts to FBX cleanly for Sequencer/MetaHuman-style retarget | Lum in all beats; dance on the bar |
+| **Belldandy dance clips** — `assets/belldandy-dance-clips.glb` (6.75 MB) | `~/workspace/ts-spaces/3d-model-stub/assets/belldandy-dance-clips.glb` | **DONOR** motion (FO4-line dance clips: Sway / Hits / Club / Walk / Tease / Spin, 360 f each, 103-bone donor rig) | **Yes** — GLB animation on the shared FO4 bone-name family; binds to Lum's 94-bone rig by name (94/103; the 9 extra donor joints are cloth/hair) | Bar-top dance (Club + Tease), walk-away (Walk) |
+| **Detroit River Bar** — `project/detroit-river-bar.blend` (5.47 MB) + GLB twin in `~/workspace/3d-bar/` | `~/workspace/3d-bar/detroit-river-bar.blend` | **Own work, fully procedural** — no donor licence attached | **Partial** — GLB twin exists (`detroit-river-bar.glb`, static meshes, no rigs needed); the .blend is the richer master (collections SHELL/BAR/PIPES/LIGHTS/RIVER/PROPS, animated pendants/flames/smoke) | The bar interior + riverfront exterior |
+| **Eggie / Big Daddy** | — none in the library — | Built in-project as a simple primitive stand-in figure (dark clothes, seated + standing versions) | n/a — stand-in, not an actor | Beats 1–3. **No canon Eggie actor exists in the house; this is a placeholder, stated plainly.** |
+| **Car (establishing shot)** | — none in the library — | Built in-project as a simple primitive silhouette (body, cabin, wheels, emissive headlights) | n/a — stand-in prop | Beat 1 arrival. **No vehicle asset exists in the house; silhouette only, stated plainly.** |
+
+## Route note (stacked note, Dec 31 ~17:00)
+- Quality bar raised by Geoffrey: 4K, near-human, MetaHuman-style, high-poly, proper rigging; a deep-research pass on the UE5 Sequencer scripted pipeline + MetaHuman actor workflow runs in parallel.
+- This Blender assembly is the **proof-of-scene MP4** he ordered. The final render route stays **open**: Lum + dance clips + the bar (via its GLB twin) are all UE5-importable, so a Sequencer assembly can take over for the final piece without re-collecting anything.
+- Blender-only items: the bar .blend's procedural animation dressing (pendant sway, candle flames, smoke wisps) and the two stand-ins (Eggie, car) — neither stand-in should survive into a UE5 final; Eggie needs a real actor and the car a real vehicle asset.
+
+## Build & render record (Dec 31, 2026)
+- Project: `project/femme-fatale-proof.blend` (Detroit River Bar base + canon Lum + NLA dance strips Sway/Walk/Tease/Club/Spin, 5 marker-bound cameras, 887 frames @ 24 fps staged). Build scripts in `project/` (build_scene.py, fix_scene.py, fix2–fix8.py).
+- Key staging finds, for the UE5/final pass: (1) Lum's armature ships in QUATERNION rotation mode — object-level euler keys silently do nothing until set to XYZ; (2) the donor clips hold her low (pelvis ~0.65 m) — behind a 1.15 m bar she vanishes unless lit and leaned with a raised pivot; (3) greeting staging that reads: Lum leans over the bar from the stool's +X side with a hip-height pivot, camera on a diagonal along the bar.
+- Render reality on this VM: no GPU; Blender itself was wiped by an environment restart mid-task and restored from the house Trash copy (Blender 4.2.23 at `~/workspace/tools/blender-bin/`, needs the `~/workspace/tools/eglfix/` EGL vendor libs — wrapper at `project/blend42.sh`). Two further restarts + repeated cgroup OOM kills (6 GB shared cap) cut the full render repeatedly. Delivered proof is 854×480.
+- **femme-fatale-proof.mp4** (14.8 s): beats 1–2 in full motion (frames 1–205 rendered, minterpolated 12→24 fps), greeting/kiss as the verified f380 frame held with a slow push-in, walk-away in full motion (f445–464), dance tableau as the verified f560 frame held with a slow push-in. A background render of the full dance range (f505–887) was still crawling/OOM-blocked at delivery; if it lands in `renders/dance/`, segments 2/4 can be swapped for full motion without re-staging.
+- Silent: the GHOST DATA track exists only on Spotify; no audio file in the house to cut against.

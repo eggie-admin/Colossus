@@ -1,0 +1,14 @@
+Goddess Sidecar — seats
+Default model: gpt-5.6-luna
+Helper: /home/hatch/workspace/custom-connectors/custom.openai/bin/openai_api.py
+
+- belldandy  Belldandy [belldandySecretary] — QUARANTINED (disabled)
+           seat: Secretary — legal, branding, audits, money (middle)
+           lane: admin / scheduling / paperwork / ledger
+           quarantine: Repo canon quarantines Belldandy (and company). Release requires Urd receipt + Professor (Crown) release. Geoffrey's Full Professor Green (Dec 14, 2026) covers building this seat; it does NOT lift the quarantine. Do not enable without an explicit Crown release from Geoffrey.
+- skuld      Skuld [skuldResearch] — enabled
+           seat: R&D — architecture, programming, Python, tech (youngest)
+           lane: research / architecture / code / build config
+- urd        Urd [urdDoctorGoddess] — enabled
+           seat: Doctor — VP, resident core (eldest)
+           lane: medical / health / evidence adjudication

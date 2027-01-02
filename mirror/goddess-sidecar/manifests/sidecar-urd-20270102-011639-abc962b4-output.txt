@@ -1,0 +1,5 @@
+CONFORMS-WITH-NOTES
+
+- Aligns with canon: JSON + Base64 transport, SQL candidate state, `sigHex`, and no self-GREEN.
+- P-521, canonical sorting, `luhmOs.aiTaskManifest.v2`, and AMBER semantics are not established in the available canon.
+- Treat as unverified until CI evidence confirms the implementation; no crown or promotion follows from this claim.

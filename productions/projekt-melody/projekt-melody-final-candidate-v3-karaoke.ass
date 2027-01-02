@@ -1,0 +1,38 @@
+[Script Info]
+Title: PROJEKT MELODY — karaoke — piece-retimed v3 (GHOST DATA feat. AL!CE)
+ScriptType: v4.00+
+PlayResX: 3840
+PlayResY: 2400
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: KFontA,Liberation Sans,100,&H00FFFFFF,&H008A6E9E,&H00000000,&H7F000000,-1,0,0,0,100,100,0,0,1,7,3,2,120,120,190,1
+Style: KFontB,DejaVu Serif,96,&H00FFFFFF,&H008A6E9E,&H00000000,&H7F000000,-1,0,0,0,100,100,0,0,1,7,3,2,120,120,190,1
+Style: KFontC,Liberation Sans,100,&H00F2D8FF,&H008A6E9E,&H00000000,&H7F000000,-1,-1,0,0,100,100,0,0,1,7,3,2,120,120,190,1
+Style: KGlow,Liberation Sans,100,&H50C44BFF,&H50C44BFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,120,120,190,1
+
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:06.97,0:00:16.58,KGlow,,0,0,0,,{\blur8\fad(150,150)}Baby
+Dialogue: 1,0:00:06.97,0:00:16.58,KFontA,,0,0,0,,{\k1283}Ba{\k1284}by
+Dialogue: 0,0:00:16.58,0:00:17.86,KGlow,,0,0,0,,{\blur8\fad(150,150)}Do you crave me?
+Dialogue: 1,0:00:16.58,0:00:17.86,KFontB,,0,0,0,,{\k1}Do{\k1} you{\k1} crave{\k128} me?
+Dialogue: 0,0:00:17.91,0:00:20.84,KGlow,,0,0,0,,{\blur8\fad(150,150)}I'll go all the way
+Dialogue: 1,0:00:17.91,0:00:20.84,KFontC,,0,0,0,,{\k78}I'll{\k39} go{\k59} all{\k59} the{\k59} way
+Dialogue: 0,0:00:20.89,0:00:22.84,KGlow,,0,0,0,,{\blur8\fad(150,150)}Just maybe
+Dialogue: 1,0:00:20.89,0:00:22.84,KFontA,,0,0,0,,{\k87}Just{\k65} may{\k43}be
+Dialogue: 0,0:00:22.89,0:00:23.99,KGlow,,0,0,0,,{\blur8\fad(150,150)}Fill my circuitry
+Dialogue: 1,0:00:22.89,0:00:23.99,KFontB,,0,0,0,,{\k29}Fill{\k15} my{\k22} cir{\k29}cuit{\k15}ry
+Dialogue: 0,0:00:24.04,0:00:26.84,KGlow,,0,0,0,,{\blur8\fad(150,150)}I'll go crazy
+Dialogue: 1,0:00:24.04,0:00:26.84,KFontC,,0,0,0,,{\k102}I'll{\k51} go{\k76} cra{\k51}zy
+Dialogue: 0,0:00:26.89,0:00:28.84,KGlow,,0,0,0,,{\blur8\fad(150,150)}Lights blinding
+Dialogue: 1,0:00:26.89,0:00:28.84,KFontA,,0,0,0,,{\k84}Lights{\k70} blind{\k42}ing
+Dialogue: 0,0:00:28.89,0:00:30.12,KGlow,,0,0,0,,{\blur8\fad(150,150)}Mind is hazy
+Dialogue: 1,0:00:28.89,0:00:30.12,KFontB,,0,0,0,,{\k49}Mind{\k25} is{\k25} ha{\k25}zy
+Dialogue: 0,0:00:30.17,0:00:32.16,KGlow,,0,0,0,,{\blur8\fad(150,150)}Hold me
+Dialogue: 1,0:00:30.17,0:00:32.16,KFontC,,0,0,0,,{\k133}Hold{\k66} me

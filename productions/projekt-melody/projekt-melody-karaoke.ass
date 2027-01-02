@@ -1,0 +1,62 @@
+[Script Info]
+Title: PROJEKT MELODY — karaoke (GHOST DATA feat. AL!CE)
+ScriptType: v4.00+
+PlayResX: 3840
+PlayResY: 2400
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: KFontA,Liberation Sans,100,&H00FFFFFF,&H008A6E9E,&H00000000,&H7F000000,-1,0,0,0,100,100,0,0,1,7,3,2,120,120,190,1
+Style: KFontB,DejaVu Serif,96,&H00FFFFFF,&H008A6E9E,&H00000000,&H7F000000,-1,0,0,0,100,100,0,0,1,7,3,2,120,120,190,1
+Style: KFontC,Liberation Sans,100,&H00F2D8FF,&H008A6E9E,&H00000000,&H7F000000,-1,-1,0,0,100,100,0,0,1,7,3,2,120,120,190,1
+Style: KGlow,Liberation Sans,100,&H50C44BFF,&H50C44BFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,120,120,190,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:04.23,0:00:29.90,KGlow,,0,0,0,,{\blur8\fad(150,150)}Baby
+Dialogue: 1,0:00:04.23,0:00:29.90,KFontA,,0,0,0,,{\k1283}Ba{\k1284}by
+Dialogue: 0,0:00:29.95,0:00:36.92,KGlow,,0,0,0,,{\blur8\fad(150,150)}Do you crave me?
+Dialogue: 1,0:00:29.95,0:00:36.92,KFontB,,0,0,0,,{\k107}Do{\k161} you{\k268} crave{\k161} me?
+Dialogue: 0,0:00:36.97,0:00:39.90,KGlow,,0,0,0,,{\blur8\fad(150,150)}I'll go all the way
+Dialogue: 1,0:00:36.97,0:00:39.90,KFontC,,0,0,0,,{\k78}I'll{\k39} go{\k59} all{\k59} the{\k59} way
+Dialogue: 0,0:00:39.95,0:00:41.90,KGlow,,0,0,0,,{\blur8\fad(150,150)}Just maybe
+Dialogue: 1,0:00:39.95,0:00:41.90,KFontA,,0,0,0,,{\k87}Just{\k65} may{\k43}be
+Dialogue: 0,0:00:41.95,0:00:43.05,KGlow,,0,0,0,,{\blur8\fad(150,150)}Fill my circuitry
+Dialogue: 1,0:00:41.95,0:00:43.05,KFontB,,0,0,0,,{\k29}Fill{\k15} my{\k22} cir{\k29}cuit{\k15}ry
+Dialogue: 0,0:00:43.10,0:00:45.90,KGlow,,0,0,0,,{\blur8\fad(150,150)}I'll go crazy
+Dialogue: 1,0:00:43.10,0:00:45.90,KFontC,,0,0,0,,{\k102}I'll{\k51} go{\k76} cra{\k51}zy
+Dialogue: 0,0:00:45.95,0:00:47.90,KGlow,,0,0,0,,{\blur8\fad(150,150)}Lights blinding
+Dialogue: 1,0:00:45.95,0:00:47.90,KFontA,,0,0,0,,{\k84}Lights{\k70} blind{\k42}ing
+Dialogue: 0,0:00:47.95,0:00:49.18,KGlow,,0,0,0,,{\blur8\fad(150,150)}Mind is hazy
+Dialogue: 1,0:00:47.95,0:00:49.18,KFontB,,0,0,0,,{\k49}Mind{\k25} is{\k25} ha{\k25}zy
+Dialogue: 0,0:00:49.23,0:00:51.22,KGlow,,0,0,0,,{\blur8\fad(150,150)}Hold me
+Dialogue: 1,0:00:49.23,0:00:51.22,KFontC,,0,0,0,,{\k133}Hold{\k66} me
+Dialogue: 0,0:00:51.27,0:00:51.90,KGlow,,0,0,0,,{\blur8\fad(150,150)}I'll be your Kouhai
+Dialogue: 1,0:00:51.27,0:00:51.90,KFontA,,0,0,0,,{\k21}I'll{\k23} be{\k19} your{\k10} Kou{\k10}hai
+Dialogue: 0,0:00:51.95,0:00:55.31,KGlow,,0,0,0,,{\blur8\fad(150,150)}Won't you notice me?
+Dialogue: 1,0:00:51.95,0:00:55.31,KFontB,,0,0,0,,{\k99}Won't{\k59} you{\k39} no{\k79}tice{\k59} me?
+Dialogue: 0,0:00:55.36,0:00:55.76,KGlow,,0,0,0,,{\blur8\fad(150,150)}You're my Senpai
+Dialogue: 1,0:00:55.36,0:00:55.76,KFontC,,0,0,0,,{\k17}You're{\k10} my{\k10} Sen{\k10}pai
+Dialogue: 0,0:00:55.80,0:00:57.35,KGlow,,0,0,0,,{\blur8\fad(150,150)}Overloading
+Dialogue: 1,0:00:55.80,0:00:57.35,KFontA,,0,0,0,,{\k14}O{\k42}ver{\k56}load{\k42}ing
+Dialogue: 0,0:00:57.40,0:00:57.80,KGlow,,0,0,0,,{\blur8\fad(150,150)}CPU's high
+Dialogue: 1,0:00:57.40,0:00:57.80,KFontB,,0,0,0,,{\k10}C{\k10}P{\k13}U's{\k18} high
+Dialogue: 0,0:00:57.85,0:00:59.39,KGlow,,0,0,0,,{\blur8\fad(150,150)}Multithread me
+Dialogue: 1,0:00:57.85,0:00:59.39,KFontC,,0,0,0,,{\k36}Mul{\k24}ti{\k71}thread{\k24} me
+Dialogue: 0,0:00:59.44,0:01:01.43,KGlow,,0,0,0,,{\blur8\fad(150,150)}Till You're all mine
+Dialogue: 1,0:00:59.44,0:01:01.43,KFontA,,0,0,0,,{\k47}Till{\k70} You're{\k35} all{\k47} mine
+Dialogue: 0,0:01:16.90,0:01:20.90,KGlow,,0,0,0,,{\blur8\fad(150,150)}All the things from your dreams
+Dialogue: 1,0:01:16.90,0:01:20.90,KFontB,,0,0,0,,{\k88}All{\k88} the{\k86} things{\k13} from{\k26} your{\k99} dreams
+Dialogue: 0,0:01:20.95,0:01:25.95,KGlow,,0,0,0,,{\blur8\fad(150,150)}I'll make come alive
+Dialogue: 1,0:01:20.95,0:01:25.95,KFontC,,0,0,0,,{\k118}I'll{\k118} make{\k118} come{\k29} a{\k118}live
+Dialogue: 0,0:01:32.08,0:01:36.90,KGlow,,0,0,0,,{\blur8\fad(150,150)}Love sick, make me glitch
+Dialogue: 1,0:01:32.08,0:01:36.90,KFontA,,0,0,0,,{\k92}Love{\k115} sick,{\k92} make{\k46} me{\k138} glitch
+Dialogue: 0,0:01:36.95,0:01:40.25,KGlow,,0,0,0,,{\blur8\fad(150,150)}Nimbus set to high
+Dialogue: 1,0:01:36.95,0:01:40.25,KFontB,,0,0,0,,{\k66}Nim{\k66}bus{\k66} set{\k44} to{\k88} high
+Dialogue: 0,0:01:50.47,0:01:53.90,KGlow,,0,0,0,,{\blur8\fad(150,150)}Open wide
+Dialogue: 1,0:01:50.47,0:01:53.90,KFontC,,0,0,0,,{\k43}O{\k129}pen{\k172} wide
+Dialogue: 0,0:01:53.95,0:01:57.50,KGlow,,0,0,0,,{\blur8\fad(150,150)}Breach my security
+Dialogue: 1,0:01:53.95,0:01:57.50,KFontA,,0,0,0,,{\k133}Breach{\k44} my{\k44} se{\k44}cu{\k44}ri{\k44}ty

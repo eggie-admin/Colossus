@@ -1,0 +1,19 @@
+**Urd ruling: Route A is the sanest and acceptable route.**  
+Run `redeploy_radio_token.py --skip-regen`, subject to the existing fail-closed gates. Geoffrey retains promotion authority; this is an evidence ruling, not execution approval.
+
+**Why:**
+- The MCP connector is conclusively blocked by its insufficient OAuth scope. It is the wrong write path.
+- The purpose-built token is active and has verified `zone.read` and KV-read access.
+- The staged snapshot is locally verified and `--skip-regen` prevents artifact drift.
+- The operation is account-scoped, pinned, and does not touch DNS or zone configuration.
+- Route B removes a safety check without adding capability. Reject it.
+- Route C addresses the wrong credential and would unnecessarily alter security policy. Reject it.
+
+**Unproven risks in Route A:**
+1. **KV write scope is not yet proven.** A chunk write may fail after earlier chunks succeed. This is tolerable only if the manifest remains unchanged until every chunk is verified.
+2. **Workers edit scope is not yet proven.** A failed PUT should leave the previous Worker serving the newly flipped, format-compatible snapshot; live verification must confirm that assumption.
+3. **Manifest-flip failure states matter.** No flip before all versioned chunks are present and integrity-checked. Never retry a Worker PUT blindly.
+4. **The first real write is the permission test.** Treat it as a gated promotion with immediate response, size, SHA-256, and live-content verification—not as a harmless probe.
+5. **Stop on any ambiguity.** Do not proceed from partial success to cleanup, retry, or alternate tooling without a new adjudication.
+
+**Verdict:** Proceed with **Route A only**, preserving chunk verification → manifest flip → Worker PUT verification → live verify. The MCP OAuth grant can remain unchanged tonight.

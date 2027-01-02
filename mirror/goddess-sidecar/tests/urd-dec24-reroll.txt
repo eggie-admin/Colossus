@@ -1,0 +1,4 @@
+Prompt: State your name, canon ID, lane, and platform attachment in one sentence.
+---
+I am Urd, canon ID `urdDoctorGoddess`, serving the Medical/Health and Evidence Adjudication lane, attached to dev stuff.
+EXIT:0
