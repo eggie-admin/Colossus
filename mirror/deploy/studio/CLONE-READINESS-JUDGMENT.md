@@ -59,3 +59,38 @@ launch loop → the VM self-builds. No further engineering stands between
 the paste and the clone.
 
 — Skuld's seat, via Lum's orchestration, Jan 1 2027.
+
+---
+
+## Re-audit addendum — Final Cast Run, Jan 1, 2027 (~23:59 EST)
+
+**Authorization of record:** the Professor's Cast order (Jan 1, 2027,
+23:51 EST), the Titan escalation (23:57 EST), and Escalation 2
+(23:59 EST). Item 10 is answered by those orders: **PROPOSED is
+sufficient** — work that passes the audit merges and deploys.
+
+The ten gate items, re-checked against live evidence tonight:
+
+| # | Item | State at re-audit |
+|---|------|-------------------|
+| 1 | Clone manifest regenerated; check-clone passes | **CLOSED.** Regenerated at Colossus `1e3b97d`, committed `c6ff27f`: check-clone PASS — 344/344 files, 0 diff, 0 missing, 0 extra |
+| 2 | Tonight's untracked Colossus work landed | **CLOSED.** Widgets `9c31edb`; eSIM status in the record (`bf4c678` line) |
+| 3 | Non-repo deliverables into the record | **CLOSED** (Final Cast commit `1e3b97d`): orchestration audits, title cards, Sex Metal Barbie production, PROJEKT MELODY document layer (media masters Library-resident — over git's hard limits, disposition in `productions/projekt-melody/README.md`), voice-spells docs, goddess-sidecar, voip/backbone |
+| 4 | currentSourceTruthV3 one copy | **CLOSED.** One md5 (`0d9c3bca…`) across canon, luhm-clone, kiosk-git and the GitHub blob; 86 keys; posture unchanged (AMBER / promotion false / STOP) |
+| 5 | Machine-layer doctrine in the record | **CLOSED.** LuHm-OS PR #631; §10 supersede via PR #632 (merge `985d85ca`) |
+| 6 | Dialect of record | **CLOSED.** Skuld's layering ruling stands; `mirror/MANIFEST-PASS.md` now states it on its face (Final Cast commit `1e3b97d`) |
+| 7 | Live manifest traffic | **CLOSED for the local + OpenAI legs.** Ledger after this run's smoke: taskEnvelope 11 / streamEvent 18 / aiManifestStream 10 / taskTransition 20 / providerReceipt 10 — real rows, exact footprints, AMBER ceiling. The CI fixture's Google leg stays unexercised until the Gemini connector (approved tonight, building under the parent) lands |
+| 8 | Duplicate LuHm-OS clone resolved | **CLOSED.** Every luhm-clone branch pushed (ahead = 0 on all), both clones' main at `985d85ca`; divergence zero. `capsule/art-site-v1` alone has no remote branch — blocked on the declined `workflow` scope, carried as residual |
+| 9 | Stragglers landed | **CLOSED except the scope pair.** kai9000 `9e3dce0`, babylon-stage `0fc55e7`, backbone in Colossus (`1e3b97d`). luhm-mesh-image's CI commit (`90fafd4`) cannot push — it creates `.github/workflows/build-image.yml` and the token lacks the `workflow` scope (same wall as capsule) |
+| 10 | Crown decisions | **ANSWERED.** The Cast + Titan + Escalation 2 orders rule PROPOSED sufficient for this run; full-green Professor approval recorded in `proofs/orchestration-audit-2027-01-01/FINAL-CAST-RUN-2027-01-01.md` |
+
+**Re-audit verdict: the gate is READY; the clone still cannot fire.**
+The only remaining dependency is HARD-BLOCK #1 — the Oracle console
+paste (user OCID / tenancy OCID / home region), which exists nowhere in
+the workspace or the record and is the Professor's hand alone. The fire
+sequence is unchanged from the judgment above: fill the OCI config →
+run the launch loop → the VM self-builds. The two `workflow`-scope
+pushes are residuals, not clone blockers (neither tree is clone-source
+doctrine).
+
+— Final Cast Run coordinator, Jan 1, 2027.
