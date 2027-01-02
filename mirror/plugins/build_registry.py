@@ -46,10 +46,10 @@ import plugin_system as ps  # noqa: E402
 # id, name, seat, kind, version, entry_points, capabilities, artifact path
 PLUGINS = [
     (
-        "dice-3d", "Boss Dice — the white d20", "lum", "widget", "1.0.0",
-        {"javascript": "git:Colossus/widgets/dice-3d.html"},
+        "dice-3d", "Boss Dice — the white d20", "lum", "widget", "1.1.0",
+        {"javascript": "git:Colossus/widgets/boss-dice-stage.html"},
         ["dice:roll-d20", "widget:overlay"],
-        REPO / "widgets/dice-3d.html",
+        REPO / "widgets/boss-dice-stage.html",
     ),
     (
         "task-list", "Task List — the handwritten sheet", "lum", "widget", "1.0.0",

@@ -4,43 +4,43 @@
   "authority": "SQL source of truth (luhm-sot.db hexRegistry, via luhm_admin.py register-hex)",
   "plugins": {
     "dice-3d": {
-      "version": "1.0.0",
-      "sigHex": "00dd1711a2e7b81c5ab6321d0df774f6610dcc78dd94f46347aef38f3e6f15e1ab9852ff4c43fe9986e641d6c73ca26eabab0bde76594dd0e8847674feff75e8567e01d40f479457881745fa6176d4f2966d9418d63e78904159dce9b88002b92cc21c2d5e2e01cd5ddabac3c541d095d55dbb08e02817d16db8e30be62edd49aca6bf4d",
-      "sot_ref": "sot:hexRegistry/32696fbff4679ffb8bda3904b7f48876557797384340b6afb3a519093882aa29",
+      "version": "1.1.0",
+      "sigHex": "018dd5962d17b2bd57c6f59c772409233900682e236da5d938d463003722b924b518750897eb1d1d33fe415c984826dfc9f346e0f858561e0808f276ebf9db9e300801bd14e5d13c4c433cf9703f79f50d630c4ac1ebfc02be23dfd6bfa7fecd63ffea03425937be2b1cddce66a9f587a2884176daa4297506df1fc88127fee571a3296e",
+      "sot_ref": "sot:hexRegistry/952efeb7acd760c2507a6a132de29a98a7b81a56909af7c5f1430ce6a11c4c95",
       "manifest_ref": "git:Colossus/mirror/plugins/dice-3d.plugin.json",
-      "artifact_sha256": "cdf413bb9306ee07930378652cb8dfd449c0c25ee098251741d153f7f4d74511"
+      "artifact_sha256": "7ca5e6d0fa5bf2770d2c344cfa59e19b4cb93110a9a92ffb25ab84135f702a67"
     },
     "task-list": {
       "version": "1.0.0",
-      "sigHex": "006b92c0e7908436914792c755c5c70131978cc3afce7ca966f0ecd868a5ace49358030381ace8ed9b7f1b92a4adddba59fef709a00150cc0d3bae3d32c2c6d34468017e32805e6705914f82d2fe534aaa5d8d848c2e4b063576fb39b347b9c41fb0d2ca1568ac70ee9c224872bd45ba85f37f5eaa906ff23d48890e5237669c97665c4a",
+      "sigHex": "01a704c006e9448ce6c2a83c1cd92e9954404ea195ffcd91af390ed2eafc9d439e4461cbae0b0fc1760b773e0d9d2c17af2c98a3d12ea136442a2f8c14f64f53621701ca6ad01cef7e4ec5fbf7d28a7dc2c4467d6f638a01a5a985bcd8b5a442d5e06b19bd5378f981e54a13bcaa4def643152911325acba19fd55737bb8b84aed6b5196",
       "sot_ref": "sot:hexRegistry/1d9ff5f0c553199b132c04501b5e8bc0f02333aa1be9c84a1886c9382b2eaf02",
       "manifest_ref": "git:Colossus/mirror/plugins/task-list.plugin.json",
       "artifact_sha256": "fac9dc15bd2e70fdf22744291ebeb0246d8c68280a341edd791ae6f598ab28cb"
     },
     "task-list-mini": {
       "version": "1.0.0",
-      "sigHex": "01ab32547fddd09a18c09dbc3d4292696af5cf8f4336dd9e4a5e76967245b103b0f9d45705b9656bc7e8c953baae7a3e0223827b4351eef5f0f1029f93f7bce5f4f90151e8a7f10a9b5d2cc0ca883cd170596fda4c680d32149a9b426e410e69d16ec1a0ff259ba9c5b24fb40886cf7ca1c78891dc3d561a7e13fcc731da95bb35e25895",
+      "sigHex": "00165f587d64a10ba8d7c25d5f3e9a98206c959961b9ebf6e135697e396845cef3234bc685bed7129752d90d11ad2bba9d176c1532452fd685b67b791b3a617cdee700858169795359681e59e77d9eb7dd3b4bb27cc05f8126915bf151e19e88cdb8f924413f394b596db242b72b1bac59648f70f55b2d043c9ba910501154e1fa5f2f4e",
       "sot_ref": "sot:hexRegistry/4a52ef77ebe5fce98fd1a52dbdc6655587bcdec4f3ae3be913d24f5fbbb92f5d",
       "manifest_ref": "git:Colossus/mirror/plugins/task-list-mini.plugin.json",
       "artifact_sha256": "4654d8bc26cc20cebfe21d31cdf651cb710dae1de600035d70381ea3d20ced18"
     },
     "mirror-stream": {
       "version": "0.2.0",
-      "sigHex": "01652d52a0108a3c8fb4e7bd34dcae24afcbea6c7af86b346e3e121ac6a2b15f6eb8e5c0f0a203f2869ef8daca9d4814e842b538274e29755874ce1f88fa6ec679c201fef9eeddebe308501d9dac24adb8019a362e0304622dd3180ddab209666f13390e9d5a09111b83f146d6ef61dbe9ee480da8b74b21979509fab91c6ddb58c7b522",
+      "sigHex": "0192aae407e31f29986335b57cca9e8fa215958c8cead0d46d9b3031cff63662b60f175963553296eca5e0e4717b035d84cd7cb8cdfb025795117f25bc8094f0a9e400c5d348ecc2d434daf026efe0f0a4e928d368b49da8130663e953bb780c58ba828a23cbf1cf0cafb1e3efbc9c4e7a795d00ac8a6aa5dacad184b5a37f70347452d7",
       "sot_ref": "sot:hexRegistry/aeaebe6b6b2fcca4927224beec0b5712feb777c5238cbf13dfb8523e751f81c1",
       "manifest_ref": "git:Colossus/mirror/plugins/mirror-stream.plugin.json",
       "artifact_sha256": "3e1f047416400282817a77c1cb1fe738c83abe4b510bafb922d2f97d985927f0"
     },
     "generation-dispatcher": {
       "version": "0.2.0",
-      "sigHex": "0185cada8d5f633ac6675bc3348d296ff1eb4d3aae4466f27bdc747108ef54f2864e6c94ce55ba135f0f4f6467a07a402a08bf1bed279cd694be8e419eb8503bb2f201b291a356d241cd1e968c3482bbe2aa2271cf1d8e87ee5bfe13e4c870df4afe3010dbbf3c3b56e001c1afb93bd731d6517779c33be9030779de2179a434dbe54b33",
+      "sigHex": "00d261edb2814a54c5a95c6a8541b4e1220dd7759bb84b2413057a4db630ef24fa763ff6b481a84321476ca70879a92c53e9630be147581dc2ae5552b9cc74b524f600a833a58470fe5505c6e7cf41613216c9c9a6cf2277ac353b13e9d8ef1539814a1e859ea0ca35b65f60d6451daf6b6c8cc496fa44f715901c8898ba477b28733810",
       "sot_ref": "sot:hexRegistry/ce70642db749434fae74ac92f59d01255b6743d34c918e13b4e2f2ccc909191d",
       "manifest_ref": "git:Colossus/mirror/plugins/generation-dispatcher.plugin.json",
       "artifact_sha256": "742b12c1cea73948e3991e62e876ae997bcae65cdf09edc4d667458258a6f0db"
     },
     "readback-sidecar": {
       "version": "1.0.0",
-      "sigHex": "00305c33d87c3f192ff3033ad7db4ba445713c065a8a9319f307904bb3601fce6c1a4e54c2ca1f2940caecacd953f5f5de5a4a3dae596cacb4ad702a22715020a20b001e477c7fc1090412921ff54bf3d94df6d2b2a61df92f00c668998ac8d5c3341340e9a361be26ac2a6d76718075a659a36edfebfd3d07f6b061d262f5e2dae9557a",
+      "sigHex": "004707b9636cdc7b5b30db35b56782603550a20dbb54dc9575ac8d4670ec0241d8f35b9e4cdfefa1c63aed9a08582ae3fad5f3af5fd8d0abbed08ef1e4cd0306582b010e8f16c60232e9451293500f2a8c57c088417ef2a791e00844ef768f54de7477946cf1cf387d991bcb645016fe212b4c4c388f0a5b5d6474b0aee9aa5a26346a8d",
       "sot_ref": "sot:hexRegistry/1e7b95658c3cf8af9784d0d4717c0e98de484d2983de633d0e814aba1ebc2393",
       "manifest_ref": "git:Colossus/mirror/plugins/readback-sidecar.plugin.json",
       "artifact_sha256": "98064a037a8c8a6b654e0a86612065789ad10933052dd44a16deee64603de8ef"

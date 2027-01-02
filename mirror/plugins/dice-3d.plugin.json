@@ -4,17 +4,17 @@
   "name": "Boss Dice — the white d20",
   "seat": "lum",
   "kind": "widget",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entry_points": {
-    "javascript": "git:Colossus/widgets/dice-3d.html"
+    "javascript": "git:Colossus/widgets/boss-dice-stage.html"
   },
   "capabilities": [
     "dice:roll-d20",
     "widget:overlay"
   ],
   "sot": {
-    "ref": "sot:hexRegistry/32696fbff4679ffb8bda3904b7f48876557797384340b6afb3a519093882aa29",
-    "sigHex": "00dd1711a2e7b81c5ab6321d0df774f6610dcc78dd94f46347aef38f3e6f15e1ab9852ff4c43fe9986e641d6c73ca26eabab0bde76594dd0e8847674feff75e8567e01d40f479457881745fa6176d4f2966d9418d63e78904159dce9b88002b92cc21c2d5e2e01cd5ddabac3c541d095d55dbb08e02817d16db8e30be62edd49aca6bf4d"
+    "ref": "sot:hexRegistry/952efeb7acd760c2507a6a132de29a98a7b81a56909af7c5f1430ce6a11c4c95",
+    "sigHex": "018dd5962d17b2bd57c6f59c772409233900682e236da5d938d463003722b924b518750897eb1d1d33fe415c984826dfc9f346e0f858561e0808f276ebf9db9e300801bd14e5d13c4c433cf9703f79f50d630c4ac1ebfc02be23dfd6bfa7fecd63ffea03425937be2b1cddce66a9f587a2884176daa4297506df1fc88127fee571a3296e"
   },
-  "sha256": "e3b3890c3f3f295f274600bcacc14978954fb115bfdd59e18f9e5e8929a3d2b5"
+  "sha256": "2b2a4154aad3c22d2322b0e92190f4f1ca5e9cb42f8a720ff0d0298c6f4ab01e"
 }
