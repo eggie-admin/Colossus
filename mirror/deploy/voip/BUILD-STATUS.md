@@ -122,6 +122,25 @@ re-runs it and converges) + `deploy/vm/README.md`.
   until the home is group-traversable by the asterisk user.
   The VM variant handles all three.
 
+## UPDATE — Jan 2, 2027 (eSIM alignment pass, Geoffrey's order)
+
+- **PBX found down, reconverged.** This VM incarnation had
+  stock Asterisk config and the service inactive. Re-ran
+  `deploy/vm/deploy-vm.sh` (the documented convergence path):
+  **Asterisk 20.6.0 active + enabled**, seats 100/101/102
+  loaded with digest auth (fresh on-box secrets), all six
+  contexts loaded, UDP 5060 / TLS 5061 bound. Trunk object
+  present, Rejected against the CANON-FILL placeholder —
+  staged as designed. VM service law honored: the service
+  stays on.
+- **eSIM alignment written**: `ESIM-ALIGNMENT-2027-01-02.md`
+  is the alignment of record — call-in route of record is
+  the Visible eSIM line (trial number now, ported
+  734-339-2421 when the port lands) → the stack's DID path →
+  Studios front door / Lum 101. Activation and port remain
+  Geoffrey's in-app steps (tabled by him Jan 1); nothing was
+  activated, submitted, or spent from this side.
+
 ## GATED — waiting on Geoffrey, by design
 
 1. **Linphone password** — his secure-card step (Femme Fatale
