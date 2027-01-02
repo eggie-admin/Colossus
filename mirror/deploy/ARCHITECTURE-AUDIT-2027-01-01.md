@@ -346,3 +346,8 @@ Ready to fire the moment it falls (all verified on disk):
 **Nothing in this audit is crowned. The architecture stands
 reconciled, merged, deployed where deployment was ours to do, and
 sealed in git — awaiting the Professor's Crown.**
+
+## Jan 2, 2027 alignment addendum (chat-canon → remote)
+
+- **AI dev platforms closed (Dec 29, 2026, chat canon):** the only AI dev platforms are OpenAI/ChatGPT dev, Google AI, Muse AI, Edge Gallery, the Copilot lane, and Meta AI compatibility. Apple dev is last; Amazon and all others are eliminated. No counterpart statement was found in this audit or the LuHm-OS doctrine corpus before this addendum.
+- **WARP scope — open contradiction, not resolved here:** chat canon (Jan 2, 2027) rejects the Cloudflare WARP client and any VPN app for the phone VPN (IKEv2/strongSwan, native Samsung settings; see `mirror/deploy/vpn/README.md`). This audit (§3/§7) installed the WARP client on the validation VM and the Oracle cloud-init attempts a WARP install. Whether the Jan 2 rejection covers only the phone VPN or also the VM fabric lane is the Professor's call; no fabric doc was edited in this pass.
