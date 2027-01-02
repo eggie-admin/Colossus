@@ -201,6 +201,17 @@ write_files:
       else
         sudo -u eggie-admin git clone "$REPO_URL" "$DEST"
       fi
+      # Colossus rides too (Skuld, Jan 1 2027): it carries the mirror
+      # deploy package and the Crown Cathedral studio build
+      # (mirror/deploy/studio/) — the VM is the whole workshop cloned,
+      # not the OS tree alone. Public repo, same HTTPS route.
+      COLOSSUS_URL="https://github.com/eggie-admin/Colossus.git"
+      COLOSSUS_DEST="/home/eggie-admin/Colossus"
+      if [ -d "$COLOSSUS_DEST/.git" ]; then
+        sudo -u eggie-admin git -C "$COLOSSUS_DEST" pull --ff-only || true
+      else
+        sudo -u eggie-admin git clone "$COLOSSUS_URL" "$COLOSSUS_DEST"
+      fi
       # MCP service: the repo's own host/mcp server, venv from its
       # requirements, run as eggie-admin (loopback profile by default;
       # Cloudflare is the public face when that step is ordered).
