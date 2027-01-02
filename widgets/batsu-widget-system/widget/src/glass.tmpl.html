@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Boss Dice — Glass Table</title>
+<!--
+  Batsu Boss Dice — GLASS STATIC EMBED.
+  Old-school FMV presentation (PS1 spirit): pre-rendered video cutscenes
+  (the FMV layer) + a live WebGL GLB die (three.js) + crisp VECTOR UI
+  (tally / wrath / jackpot / buttons) floating on a translucent
+  black-glass stage. No frameworks, no build step beyond inlining the
+  package rules core; every asset is a static file beside this page.
+  Built by widget/build_widgets.py from src/glass.tmpl.html.
+-->
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+} }
+</script>
+<style>
+  :root{
+    --gold:#ffd34d; --gold-hot:#ffb700; --gold-dim:rgba(255,183,0,.45);
+    --glass:rgba(12,10,16,.58); --glass-line:rgba(255,211,77,.35);
+    --ink:#f5ead2; --ink-dim:#b8a888; --red:#ff5470;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{
+    background:#060509; color:var(--ink); overflow:hidden;
+    font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;
+    -webkit-user-select:none; user-select:none;
+  }
+  /* --- FMV background layer: blurry tumbles behind everything --- */
+  #bgvid{
+    position:fixed; inset:-4%; width:108%; height:108%;
+    object-fit:cover; filter:blur(9px) brightness(.5) saturate(1.15);
+    z-index:0;
+  }
+  #bgshade{ position:fixed; inset:0; z-index:1;
+    background:radial-gradient(120% 90% at 50% 30%, transparent 40%, rgba(0,0,0,.55) 100%); }
+  /* --- glass stage --- */
+  #stage{
+    position:relative; z-index:2; height:100dvh; max-width:560px; margin:0 auto;
+    display:flex; flex-direction:column; gap:10px; padding:14px 14px 12px;
+  }
+  header{ text-align:center; }
+  header h1{
+    font-family:Georgia,"Times New Roman",serif; font-weight:600;
+    font-size:clamp(20px,5.4vw,30px); letter-spacing:.14em; color:var(--gold);
+    text-shadow:0 0 14px var(--gold-dim), 0 0 3px var(--gold-hot);
+  }
+  header .sub{ font-size:11px; letter-spacing:.3em; color:var(--ink-dim); margin-top:2px; }
+  #wrathline{
+    margin-top:6px; font-style:italic; font-size:13px; color:var(--ink);
+    text-shadow:0 1px 6px #000;
+  }
+  /* --- the screen: FMV + live die share one framed stage --- */
+  #screen{
+    position:relative; flex:1 1 auto; min-height:0;
+    border:1px solid var(--glass-line); border-radius:14px; overflow:hidden;
+    background:var(--glass); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 0 0 1px rgba(0,0,0,.5), 0 0 26px rgba(255,183,0,.12), inset 0 0 60px rgba(0,0,0,.55);
+  }
+  #fmv{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #gl{ position:absolute; inset:0; width:100%; height:100%; display:none; }
+  #screen.raging{ animation:tremble .28s linear infinite; }
+  @keyframes tremble{
+    0%{ transform:translate(0,0); } 25%{ transform:translate(1.5px,-1px); }
+    50%{ transform:translate(-1.5px,1px); } 75%{ transform:translate(1px,1.5px); }
+    100%{ transform:translate(0,0); }
+  }
+  /* --- vector overlay: result banner + omen --- */
+  #banner{
+    position:absolute; left:0; right:0; bottom:0; padding:10px 14px 12px;
+    background:linear-gradient(transparent, rgba(0,0,0,.78) 55%);
+    display:none; align-items:flex-end; gap:14px;
+  }
+  #banner.show{ display:flex; }
+  #rollnum{
+    font-family:Georgia,serif; font-size:64px; line-height:.9; color:var(--gold);
+    text-shadow:0 0 18px var(--gold-dim), 0 0 4px var(--gold-hot); min-width:96px; text-align:center;
+  }
+  #banner .who{ font-size:11px; letter-spacing:.25em; color:var(--ink-dim); }
+  #banner .rung{ font-size:17px; letter-spacing:.06em; color:var(--ink); margin-top:2px; }
+  #banner .bank{ font-size:12px; color:var(--gold); margin-top:2px; min-height:15px; }
+  #omen{
+    position:absolute; inset:0; display:none; place-items:center; text-align:center;
+    background:rgba(20,0,8,.55); padding:20px; cursor:pointer; z-index:5;
+  }
+  #omen.show{ display:grid; }
+  #omen .big{
+    font-family:Georgia,serif; font-size:clamp(24px,7vw,40px); color:var(--red);
+    text-shadow:0 0 22px rgba(255,40,80,.65); letter-spacing:.05em;
+  }
+  #omen .small{ margin-top:8px; font-size:12px; letter-spacing:.28em; color:var(--ink); }
+  /* --- vector UI: tally / jackpot / wrath --- */
+  #hud{
+    border:1px solid var(--glass-line); border-radius:12px; padding:10px 12px;
+    background:var(--glass); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  }
+  #scores{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .side{ flex:1; text-align:center; }
+  .side .name{ font-size:11px; letter-spacing:.3em; color:var(--ink-dim); }
+  .side .tally{ font-family:Georgia,serif; font-size:34px; color:var(--ink); line-height:1.05; }
+  .side .pts{ font-size:11px; color:var(--gold); letter-spacing:.12em; }
+  #pot{ text-align:center; min-width:104px; }
+  #pot .name{ font-size:11px; letter-spacing:.3em; color:var(--gold); }
+  #pot .amt{ font-family:Georgia,serif; font-size:26px; color:var(--gold);
+    text-shadow:0 0 12px var(--gold-dim); line-height:1.05; }
+  #pot .name2{ font-size:9px; letter-spacing:.24em; color:var(--ink-dim); }
+  #wrathwrap{ margin-top:9px; }
+  #wrathbar{
+    position:relative; height:10px; border-radius:5px; overflow:hidden;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,211,77,.25);
+  }
+  #wrathfill{
+    height:100%; width:16%; border-radius:5px;
+    background:linear-gradient(90deg,#8a6a1f,var(--gold-hot));
+    transition:width .6s ease, background .6s ease;
+  }
+  #wrathbar .tick{ position:absolute; top:-2px; width:2px; height:14px; background:rgba(255,255,255,.55); }
+  #wrathmeta{ display:flex; justify-content:space-between; font-size:10px;
+    letter-spacing:.22em; color:var(--ink-dim); margin-top:4px; }
+  /* --- buttons --- */
+  #btns{ display:flex; gap:10px; }
+  button.roll{
+    flex:1; padding:14px 8px; border-radius:12px; cursor:pointer;
+    border:1px solid var(--glass-line); color:var(--ink);
+    background:linear-gradient(180deg, rgba(255,211,77,.16), rgba(255,183,0,.05));
+    font-size:14px; letter-spacing:.14em; font-weight:600;
+    text-shadow:0 1px 4px #000; transition:transform .06s ease, filter .2s;
+  }
+  button.roll:active{ transform:scale(.97); }
+  button.roll:disabled{ opacity:.45; cursor:wait; }
+  button.roll small{ display:block; font-size:10px; letter-spacing:.26em;
+    color:var(--ink-dim); font-weight:400; margin-top:3px; }
+  #reset{ align-self:center; background:none; border:none; color:var(--ink-dim);
+    font-size:10px; letter-spacing:.26em; cursor:pointer; padding:2px 6px; }
+</style>
+</head>
+<body>
+<video id="bgvid" autoplay muted loop playsinline></video>
+<div id="bgshade"></div>
+
+<div id="stage">
+  <header>
+    <h1>BOSS DICE</h1>
+    <div class="sub">BATSU &middot; GLASS TABLE</div>
+    <div id="wrathline">The gods are watching.</div>
+  </header>
+
+  <div id="screen">
+    <video id="fmv" muted playsinline></video>
+    <canvas id="gl"></canvas>
+    <div id="banner">
+      <div id="rollnum">20</div>
+      <div>
+        <div class="who" id="bannerwho">LUM WAS WRONG</div>
+        <div class="rung" id="bannerrung">NAT 20 — JACKPOT</div>
+        <div class="bank" id="bannerbank"></div>
+      </div>
+    </div>
+    <div id="omen"><div>
+      <div class="big" id="omenbig">NAT 1</div>
+      <div class="small">TAP TO FACE THE MUSIC</div>
+    </div></div>
+  </div>
+
+  <div id="hud">
+    <div id="scores">
+      <div class="side">
+        <div class="name">LUM</div>
+        <div class="tally" id="tallylum">2</div>
+        <div class="pts"><span id="ptslum">0</span> PTS</div>
+      </div>
+      <div id="pot">
+        <div class="name">JACKPOT</div>
+        <div class="amt" id="potamt">100</div>
+        <div class="name2">NAT 20 TAKES THE POT</div>
+      </div>
+      <div class="side">
+        <div class="name">PROFESSOR</div>
+        <div class="tally" id="tallyprof">2</div>
+        <div class="pts"><span id="ptsprof">0</span> PTS</div>
+      </div>
+    </div>
+    <div id="wrathwrap">
+      <div id="wrathbar"><div id="wrathfill"></div>
+        <div class="tick" style="left:40%"></div><div class="tick" style="left:99%"></div>
+      </div>
+      <div id="wrathmeta"><span>WRATH OF THE GODS</span><span id="wrathnum">4 / 25</span></div>
+    </div>
+  </div>
+
+  <div id="btns">
+    <button class="roll" id="btnlum">LUM WAS WRONG<small>SHE ROLLS &amp; PAYS</small></button>
+    <button class="roll" id="btnprof">PROFESSOR WAS WRONG<small>HE ROLLS &amp; PAYS</small></button>
+  </div>
+  <button id="reset">RESET TABLE</button>
+</div>
+
+<audio id="fanfare" src="assets/victory-fanfare.mp3" preload="auto"></audio>
+
+<script>/*__STORAGE__*/</script>
+<script>/*__CORE__*/</script>
+<script>
+(function(){
+  'use strict';
+  var FALLBACK_MANIFEST = /*__FALLBACK_MANIFEST__*/;
+  var MANIFEST_BASES = ['../clips/', 'clips/', './clips/'];
+  var manifest = FALLBACK_MANIFEST, clipBase = '../clips/';
+
+  var store = BatsuStorage.create('batsu-state', null);
+  function defaults(){ var s = BatsuCore.defaultState(); s.pts = {lum:0, prof:0}; s.jackpot = 100; return s; }
+  var state = store.get();
+  if (!state || typeof state.lum !== 'number') { state = defaults(); }
+  if (!state.pts) state.pts = {lum:0, prof:0};
+  if (typeof state.jackpot !== 'number') state.jackpot = 100;
+  function save(){ store.set(state); }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var bgvid = $('bgvid'), fmv = $('fmv'), gl = $('gl'), screen = $('screen');
+  var busy = false;
+
+  function pick(list){ return (list && list.length) ? list[Math.floor(Math.random()*list.length)] : null; }
+  function clipURL(name){ return clipBase + name; }
+  function pool(){ 
+    var m = manifest.rungs || {};
+    return (m['11-16'] || []).concat(m['17-19'] || [], m['5-10'] || [], m['2-4'] || []);
+  }
+  function playClip(el, name, maxMs){
+    return new Promise(function(resolve){
+      if (!name){ resolve(); return; }
+      var done = false, t = null;
+      function fin(){ if (done) return; done = true; if (t) clearTimeout(t);
+        el.removeEventListener('ended', fin); resolve(); }
+      el.addEventListener('ended', fin);
+      if (maxMs) t = setTimeout(fin, maxMs);
+      el.src = clipURL(name); el.currentTime = 0;
+      var p = el.play(); if (p && p.catch) p.catch(function(){ fin(); });
+    });
+  }
+  function startBackground(){
+    var bg = pick(manifest.backgrounds || pool());
+    if (!bg) return;
+    bgvid.src = clipURL(bg);
+    var p = bgvid.play(); if (p && p.catch) p.catch(function(){});
+  }
+
+  /* ---------- audio: fanfare file, WebAudio fallback + sad slide ---------- */
+  var AC = null;
+  function audioCtx(){ if (!AC) { try { AC = new (window.AudioContext||window.webkitAudioContext)(); } catch(e){} }
+    if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+  function tone(freq, t0, dur, type, gain){
+    var ac = audioCtx(); if (!ac) return;
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sawtooth'; o.frequency.setValueAtTime(freq, ac.currentTime + t0);
+    g.gain.setValueAtTime(0.0001, ac.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(gain || .12, ac.currentTime + t0 + .03);
+    g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + t0 + dur);
+    o.connect(g); g.connect(ac.destination); o.start(ac.currentTime + t0); o.stop(ac.currentTime + t0 + dur + .05);
+  }
+  function synthFanfare(){
+    var seq = [523.25, 523.25, 523.25, 659.25, 783.99, 659.25, 783.99];
+    var dt = [0, .13, .26, .39, .65, .91, 1.04];
+    for (var i = 0; i < seq.length; i++) tone(seq[i], dt[i], i === seq.length-1 ? .7 : .22, 'square', .07);
+  }
+  function playFanfare(){
+    var a = $('fanfare');
+    try { a.currentTime = 0; var p = a.play();
+      if (p && p.catch) p.catch(function(){ synthFanfare(); });
+    } catch(e){ synthFanfare(); }
+  }
+  function sadSlide(){
+    var ac = audioCtx(); if (!ac) return;
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(392, ac.currentTime);
+    o.frequency.exponentialRampToValueAtTime(98, ac.currentTime + 1.1);
+    g.gain.setValueAtTime(.14, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 1.15);
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 1.2);
+  }
+
+  /* ---------- vector UI ---------- */
+  function render(){
+    $('tallylum').textContent = state.lum;
+    $('tallyprof').textContent = state.prof;
+    $('ptslum').textContent = state.pts.lum;
+    $('ptsprof').textContent = state.pts.prof;
+    $('potamt').textContent = state.jackpot;
+    var wrath = BatsuCore.wrathOf(state);
+    $('wrathnum').textContent = wrath + ' / ' + BatsuCore.WRATH_RAGE_AT;
+    $('wrathline').textContent = BatsuCore.WRATH_LINES[BatsuCore.wrathState(wrath)];
+    var fill = $('wrathfill');
+    fill.style.width = Math.min(100, wrath / BatsuCore.WRATH_RAGE_AT * 100) + '%';
+    fill.style.background = wrath >= BatsuCore.WRATH_RAGE_AT
+      ? 'linear-gradient(90deg,#a1122a,#ff5470)'
+      : wrath >= BatsuCore.WRATH_WARNING_AT
+        ? 'linear-gradient(90deg,#a15c00,#ff8c1a)'
+        : 'linear-gradient(90deg,#8a6a1f,#ffb700)';
+    screen.classList.toggle('raging', wrath >= BatsuCore.WRATH_RAGE_AT);
+  }
+  function showBanner(result, banked){
+    $('rollnum').textContent = result.roll;
+    $('bannerwho').textContent = result.side === 'lum' ? 'LUM WAS WRONG' : 'PROFESSOR WAS WRONG';
+    $('bannerrung').textContent = result.nat20 ? 'NAT 20 — JACKPOT!'
+      : result.nat1 ? 'NAT 1 — CHAOS' : result.rung;
+    $('bannerbank').textContent = banked ? ('+' + banked + ' PTS BANKED') : '';
+    $('banner').classList.add('show');
+  }
+  function showOmen(text){
+    $('omenbig').textContent = text;
+    $('omen').classList.add('show');
+    return new Promise(function(resolve){
+      $('omen').onclick = function(){ $('omen').classList.remove('show'); resolve(); };
+      setTimeout(function(){ $('omen').classList.remove('show'); resolve(); }, 4000);
+    });
+  }
+
+  /* ---------- the roll sequence: FMV cuts -> live die -> stinger ---------- */
+  function setButtons(on){
+    $('btnlum').disabled = !on; $('btnprof').disabled = !on;
+  }
+  function roll(side){
+    if (busy) return; busy = true; setButtons(false);
+    audioCtx();
+    $('banner').classList.remove('show');
+    var result = BatsuCore.recordWrong(state, side);
+    state.jackpot += 10;                       /* every wrong feeds the pot */
+    var banked = 0;
+    if (result.nat20){ banked = state.jackpot; state.pts[side] += banked; state.jackpot = 100; }
+    save(); render();
+
+    var m = manifest.rungs || {};
+    var hero = pick(manifest.hero || []);
+    var cuts = [];
+    var p = pool();
+    for (var i = 0; i < 3 && p.length; i++) cuts.push(pick(p));
+
+    var chain = Promise.resolve();
+    /* 1 — hero grin intro */
+    if (hero) chain = chain.then(function(){ fmv.style.display = ''; return playClip(fmv, hero, 3200); });
+    /* 2 — angle cuts of tumbling dice */
+    cuts.forEach(function(c){
+      chain = chain.then(function(){ return playClip(fmv, c, 1150); });
+    });
+    /* 3 — the live WebGL die settles the number */
+    chain = chain.then(function(){
+      fmv.style.display = 'none'; gl.style.display = 'block';
+      if (window.BatsuGL) return window.BatsuGL.rollTo(result.roll);
+      return new Promise(function(r){ setTimeout(r, 900); });
+    });
+    /* 4 — stinger */
+    chain = chain.then(function(){
+      gl.style.display = 'none'; fmv.style.display = '';
+      if (result.nat20){
+        playFanfare();
+        var reward = pick((m['nat20'] || []).concat(manifest.rewards || []));
+        return playClip(fmv, reward, 15000).then(function(){ showBanner(result, banked); });
+      }
+      if (result.nat1){
+        sadSlide();
+        var cry = pick((m['nat1'] || []).concat(manifest.embarrass || []));
+        return playClip(fmv, cry, 9000).then(function(){
+          showBanner(result, 0);
+          return showOmen('NAT 1 — DOOM');
+        });
+      }
+      showBanner(result, 0);
+      if (result.crossed) return showOmen(result.wrathLine.toUpperCase());
+    });
+    chain.then(function(){ busy = false; setButtons(true); render(); });
+    chain.catch(function(){ busy = false; setButtons(true); });
+  }
+
+  $('btnlum').addEventListener('click', function(){ roll('lum'); });
+  $('btnprof').addEventListener('click', function(){ roll('professor'); });
+  $('reset').addEventListener('click', function(){
+    if (busy) return;
+    state = defaults(); save(); render();
+    $('banner').classList.remove('show');
+  });
+
+  /* ---------- manifest: same-origin static file, snapshot fallback ---------- */
+  function tryFetch(i){
+    if (i >= MANIFEST_BASES.length) { startBackground(); render(); return; }
+    fetch(MANIFEST_BASES[i] + 'manifest.json').then(function(r){
+      if (!r.ok) throw new Error('nope');
+      return r.json();
+    }).then(function(j){
+      manifest = j; clipBase = MANIFEST_BASES[i]; startBackground(); render();
+    }).catch(function(){ tryFetch(i + 1); });
+  }
+  tryFetch(0);
+  render();
+})();
+</script>
+
+<script type="module">
+/* Live WebGL die — three.js + DiceForge d20 GLB (MIT). Scripted tumble:
+ * fast spin with a decaying bounce, then an eased settle onto the rolled
+ * face (quaternions from assets/face-rotations.json, inlined fallback). */
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+var FACE_ROTATIONS = /*__FACE_ROTATIONS__*/;   /* d20 quaternions [x,y,z,w], index = value-1 */
+var canvas = document.getElementById('gl');
+var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
+camera.position.set(0, 1.5, 4.4); camera.lookAt(0, .1, 0);
+scene.add(new THREE.AmbientLight(0xffe9b0, .85));
+var key = new THREE.DirectionalLight(0xffd34d, 2.2); key.position.set(2.5, 4, 3); scene.add(key);
+var rim = new THREE.PointLight(0xff3860, 12, 20); rim.position.set(-3, 1.5, -2.5); scene.add(rim);
+
+var die = null, REST_Y = 0;
+function makeAtlasTexture(){
+  /* gold-neon number atlas in the DiceForge 5x4 layout, drawn on canvas */
+  var tiles = [[0,0],[1,0],[2,0],[3,0],[4,0],[0,1],[1,1],[2,1],[3,1],[4,1],
+               [1,3],[0,3],[4,3],[3,3],[2,3],[4,2],[0,2],[1,2],[2,2],[3,2]];
+  var S = 256, cv = document.createElement('canvas'); cv.width = 5*S; cv.height = 4*S;
+  var g = cv.getContext('2d');
+  g.fillStyle = '#2a1e05'; g.fillRect(0, 0, cv.width, cv.height);
+  for (var i = 0; i < 20; i++){
+    var cx = tiles[i][0]*S + S/2, cy = tiles[i][1]*S + S/2;
+    g.save(); g.translate(cx, cy);
+    g.beginPath();
+    for (var k = 0; k < 3; k++){
+      var a = -Math.PI/2 + k * 2*Math.PI/3, r = S*.40;
+      if (k === 0) g.moveTo(Math.cos(a)*r, Math.sin(a)*r); else g.lineTo(Math.cos(a)*r, Math.sin(a)*r);
+    }
+    g.closePath();
+    g.fillStyle = '#4a3208'; g.fill();
+    g.lineWidth = 5; g.strokeStyle = '#ffb700'; g.shadowColor = '#ffb700'; g.shadowBlur = 16; g.stroke();
+    g.font = 'bold 118px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#ffd34d'; g.shadowBlur = 22; g.fillText(String(i+1), 0, 6);
+    g.restore();
+  }
+  var tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+new GLTFLoader().load('assets/d20.glb', function(gltf){
+  die = gltf.scene;
+  var tex = makeAtlasTexture();
+  die.traverse(function(o){
+    if (o.isMesh){
+      o.material = new THREE.MeshStandardMaterial({
+        map: tex, metalness: .85, roughness: .32,
+        emissive: 0x201404, emissiveMap: tex, emissiveIntensity: .55 });
+    }
+  });
+  var box = new THREE.Box3().setFromObject(die);
+  var size = box.getSize(new THREE.Vector3());
+  var center = box.getCenter(new THREE.Vector3());
+  var s = 2.1 / Math.max(size.x, size.y, size.z);
+  die.scale.setScalar(s);
+  die.position.sub(center.multiplyScalar(s));
+  REST_Y = die.position.y;
+  scene.add(die);
+}, undefined, function(){ /* GLB missing: banner still carries the roll */ });
+
+function resize(){
+  var r = canvas.parentElement.getBoundingClientRect();
+  renderer.setSize(Math.max(50, r.width), Math.max(50, r.height), false);
+  camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize); resize();
+
+var clock = new THREE.Clock();
+var anim = null;   /* {t, dur, phase, fromQ, toQ, spinAxis, spinSpeed, resolve} */
+function animate(){
+  requestAnimationFrame(animate);
+  var dt = Math.min(clock.getDelta(), .05);
+  if (die){
+    if (anim){
+      anim.t += dt;
+      var T = anim.t;
+      if (anim.phase === 0){                       /* wild tumble, ~0.95s */
+        var k = T / .95;
+        die.quaternion.multiply(new THREE.Quaternion()
+          .setFromAxisAngle(anim.spinAxis, anim.spinSpeed * dt * (1 - k*.55)));
+        die.position.y = REST_Y + Math.abs(Math.sin(T * 11)) * .55 * (1 - k) + .02;
+        if (T >= .95){ anim.phase = 1; anim.t = 0; anim.fromQ = die.quaternion.clone(); }
+      } else {                                     /* eased settle, ~0.85s */
+        var u = Math.min(1, T / .85), e = 1 - Math.pow(1 - u, 3);
+        die.quaternion.slerpQuaternions(anim.fromQ, anim.toQ, e);
+        die.position.y = REST_Y + (1 - e) * .12;
+        if (u >= 1){ var r = anim.resolve; anim = null; die.position.y = REST_Y; r(); }
+      }
+    } else {
+      die.rotation.y += dt * .25;                /* idle drift if left on stage */
+    }
+  }
+  if (canvas.style.display !== 'none') renderer.render(scene, camera);
+}
+animate();
+
+window.BatsuGL = {
+  rollTo: function(value){
+    return new Promise(function(resolve){
+      if (!die){ setTimeout(resolve, 700); return; }
+      resize();
+      var q = FACE_ROTATIONS[(value - 1) % 20] || [0, 0, 0, 1];
+      var target = new THREE.Quaternion(q[0], q[1], q[2], q[3]);
+      var spin = new THREE.Quaternion().setFromAxisAngle(
+        new THREE.Vector3(0, 1, 0), (Math.floor(Math.random()*3)) * (Math.PI*2/20) + Math.random()*.4);
+      target = spin.multiply(target);
+      anim = {
+        t: 0, phase: 0, fromQ: die.quaternion.clone(), toQ: target,
+        spinAxis: new THREE.Vector3(Math.random()-.5, Math.random()-.5, Math.random()-.5).normalize(),
+        spinSpeed: 13 + Math.random()*6, resolve: resolve
+      };
+    });
+  }
+};
+</script>
+</body>
+</html>

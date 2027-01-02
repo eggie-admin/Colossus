@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "note": "Boss Dice FMV library. Rungs map to clip file lists; the glass embed picks a random clip per rung. Generic + bar tumbles serve all middle rungs; backgrounds are generic tumbles shown blurred behind the live WebGL die.",
+  "backgrounds": [
+    "roll-generic-01.mp4",
+    "roll-generic-02.mp4",
+    "roll-generic-08.mp4"
+  ],
+  "hero": [],
+  "rewards": [],
+  "embarrass": [],
+  "rungs": {
+    "nat20": [],
+    "17-19": [
+      "roll-generic-01.mp4",
+      "roll-generic-02.mp4",
+      "roll-generic-08.mp4",
+      "roll-generic-09.mp4",
+      "roll-generic-17.mp4",
+      "roll-generic-18.mp4",
+      "roll-generic-24.mp4",
+      "roll-generic-31.mp4",
+      "roll-bar-02.mp4"
+    ],
+    "11-16": [
+      "roll-generic-01.mp4",
+      "roll-generic-02.mp4",
+      "roll-generic-08.mp4",
+      "roll-generic-09.mp4",
+      "roll-generic-17.mp4",
+      "roll-generic-18.mp4",
+      "roll-generic-24.mp4",
+      "roll-generic-31.mp4",
+      "roll-bar-02.mp4"
+    ],
+    "5-10": [
+      "roll-generic-01.mp4",
+      "roll-generic-02.mp4",
+      "roll-generic-08.mp4",
+      "roll-generic-09.mp4",
+      "roll-generic-17.mp4",
+      "roll-generic-18.mp4",
+      "roll-generic-24.mp4",
+      "roll-generic-31.mp4",
+      "roll-bar-02.mp4"
+    ],
+    "2-4": [
+      "roll-generic-01.mp4",
+      "roll-generic-02.mp4",
+      "roll-generic-08.mp4",
+      "roll-generic-09.mp4",
+      "roll-generic-17.mp4",
+      "roll-generic-18.mp4",
+      "roll-generic-24.mp4",
+      "roll-generic-31.mp4",
+      "roll-bar-02.mp4"
+    ],
+    "nat1": []
+  },
+  "voice": {
+    "roll-reward-01.mp4": "voice/line-reward-01.mp3",
+    "roll-reward-02.mp4": "voice/line-reward-02.mp3",
+    "roll-reward-03.mp4": "voice/line-reward-03.mp3",
+    "roll-embarrass-01.mp4": "voice/line-embarrass-01.mp3",
+    "roll-embarrass-02.mp4": "voice/line-embarrass-02.mp3",
+    "roll-embarrass-03.mp4": "voice/line-embarrass-03.mp3"
+  }
+}

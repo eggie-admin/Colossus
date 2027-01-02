@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batsu — Omen Notifier</title>
+<style>
+  :root{ --ink:#ffe9e4; --line:rgba(255,120,100,.6); }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:transparent;color:var(--ink)}
+  @keyframes bshake{0%,100%{transform:translate(0,0) rotate(0)}10%{transform:translate(-7px,3px) rotate(-.6deg)}
+    20%{transform:translate(6px,-4px) rotate(.5deg)}30%{transform:translate(-5px,-3px) rotate(-.4deg)}
+    40%{transform:translate(7px,4px) rotate(.6deg)}50%{transform:translate(-6px,2px) rotate(-.5deg)}
+    60%{transform:translate(5px,-3px) rotate(.4deg)}70%{transform:translate(-4px,4px) rotate(-.3deg)}
+    80%{transform:translate(4px,-2px) rotate(.3deg)}90%{transform:translate(-2px,1px) rotate(-.2deg)}}
+  .omen{display:none;position:relative;flex-direction:column;align-items:center;gap:6px;text-align:center;
+        padding:18px 16px;border-radius:16px;border:1px solid var(--line);
+        background:linear-gradient(160deg,rgba(60,4,14,.95),rgba(20,0,8,.95));
+        box-shadow:0 10px 34px rgba(0,0,0,.55), inset 0 0 30px rgba(255,0,40,.18)}
+  .omen.show{display:flex}
+  .omen.shaking{animation:bshake .55s ease-in-out 3}
+  .omen .big{font-size:24px;font-weight:900;letter-spacing:.07em;color:#ff5040;text-shadow:0 0 20px rgba(255,30,30,.9)}
+  .omen .sub{font-size:13px;color:#ffd7d0;max-width:420px}
+  .omen button{cursor:pointer;margin-top:4px;border-radius:999px;border:1px solid var(--line);
+               background:rgba(255,255,255,.08);color:var(--ink);padding:7px 16px;font-size:13px;font-weight:800}
+  .omen.rageB{border-color:rgba(255,40,40,.9)}
+  .omen.rageB .big{color:#ff2020}
+</style>
+</head>
+<body>
+<div class="omen" id="omen" role="alert">
+  <div class="big" id="omenBig">⚠ THE GODS ARE BEING ANGERED ⚠</div>
+  <div class="sub" id="omenSub">Divine punishment gathers overhead.</div>
+  <button id="omenX">✕ Make it go away</button>
+</div>
+
+<script>/*__STORAGE__*/</script>
+<script>/*__CORE__*/</script>
+<script>
+(function () {
+  'use strict';
+  /* Omen notifier: watches the shared Batsu state and surfaces a shaking,
+   * dismissible banner when (a) wrath crosses into warning, (b) wrath
+   * crosses into rage, or (c) the latest roll was a nat 1.
+   *
+   * API: window.BatsuOmen.show(kind) with kind in
+   * 'nat1' | 'warning' | 'rage' — for hosts that drive it directly.
+   * A ?demo=warning|rage|nat1 query param previews an omen (dev aid).
+   */
+  var store = BatsuStorage.create('batsu-state', BatsuCore.defaultState());
+  var omen = document.getElementById('omen'),
+      big = document.getElementById('omenBig'),
+      sub = document.getElementById('omenSub'),
+      seenWrath = BatsuCore.wrathOf(store.get());
+
+  var COPY = {
+    nat1:    { big: '💀 NAT 1 💀', sub: 'The gods stir in their sleep. Chaos is owed.', rage: false },
+    warning: { big: '⚠ THE GODS ARE BEING ANGERED ⚠', sub: 'Ten wrongs deep. Divine punishment gathers overhead.', rage: false },
+    rage:    { big: '🔥 THE GODS CAN NO LONGER CONTROL THEIR RAGE 🔥', sub: 'Twenty-five. A separate chamber opens, and the punishment game runs in full.', rage: true }
+  };
+
+  var AC = null;
+  function rumble() {
+    try {
+      if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === 'suspended') AC.resume();
+      [55, 49, 55, 41].forEach(function (f, i) {
+        var o = AC.createOscillator(), g = AC.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.14, AC.currentTime + i * 0.16);
+        g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + i * 0.16 + 0.3);
+        o.connect(g); g.connect(AC.destination);
+        o.start(AC.currentTime + i * 0.16); o.stop(AC.currentTime + i * 0.16 + 0.3);
+      });
+    } catch (e) {}
+  }
+
+  function show(kind) {
+    var c = COPY[kind]; if (!c) return;
+    big.textContent = c.big; sub.textContent = c.sub;
+    omen.classList.toggle('rageB', !!c.rage);
+    omen.classList.add('show');
+    omen.classList.remove('shaking'); void omen.offsetWidth;
+    omen.classList.add('shaking');
+    rumble();
+  }
+  function hide() { omen.classList.remove('show'); }
+  document.getElementById('omenX').addEventListener('click', hide);
+
+  function check(S) {
+    var w = BatsuCore.wrathOf(S), st = BatsuCore.wrathState(w);
+    var prev = BatsuCore.wrathState(seenWrath);
+    if (st !== prev) {
+      if (st === 'rage') show('rage');
+      else if (st === 'warning') show('warning');
+    } else if (S.hist && S.hist.length) {
+      var last = S.hist[S.hist.length - 1];
+      if (last && last.roll === 1 && last._omenSeen !== true) { last._omenSeen = true; show('nat1'); }
+    }
+    seenWrath = w;
+  }
+  if (window.hatchWidget) {
+    document.addEventListener('hatch-widget-state', function (e) {
+      if (e.detail && e.detail.state) check(e.detail.state);
+    });
+  }
+
+  window.BatsuOmen = { show: show, hide: hide, check: check };
+
+  var demo = /[?&]demo=(nat1|warning|rage)/.exec(location.search || '');
+  if (demo) show(demo[1]);
+})();
+</script>
+</body>
+</html>

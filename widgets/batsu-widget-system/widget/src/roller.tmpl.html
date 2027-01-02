@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batsu Boss Dice — Roller</title>
+<style>
+  :root{ --ink:#f2e9ec; --muted:#b9a3ad; --line:rgba(255,255,255,.16);
+         --surface:rgba(255,255,255,.05); --accent:#ff5a78; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:#14101a;color:var(--ink)}
+  .stage{position:relative;perspective:900px;display:flex;flex-direction:column;align-items:center;gap:9px;
+         padding:14px 8px 12px;border-radius:18px;overflow:hidden;
+         background:radial-gradient(120% 120% at 50% 0%,rgba(160,32,64,.28),rgba(10,8,18,0) 60%)}
+  @keyframes bshake{0%,100%{transform:translate(0,0) rotate(0)}10%{transform:translate(-7px,3px) rotate(-.6deg)}
+    20%{transform:translate(6px,-4px) rotate(.5deg)}30%{transform:translate(-5px,-3px) rotate(-.4deg)}
+    40%{transform:translate(7px,4px) rotate(.6deg)}50%{transform:translate(-6px,2px) rotate(-.5deg)}
+    60%{transform:translate(5px,-3px) rotate(.4deg)}70%{transform:translate(-4px,4px) rotate(-.3deg)}
+    80%{transform:translate(4px,-2px) rotate(.3deg)}90%{transform:translate(-2px,1px) rotate(-.2deg)}}
+  @keyframes btremble{0%,100%{transform:translate(0,0)}25%{transform:translate(-1.5px,.5px)}
+    50%{transform:translate(1.5px,-.5px)}75%{transform:translate(-1px,-.5px)}}
+  .shaking{animation:bshake .55s ease-in-out 3}
+  .trembling{animation:btremble .3s linear infinite}
+  .title{font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--muted)}
+  .tally{display:flex;gap:10px;width:100%;justify-content:center}
+  .side{flex:1;max-width:170px;text-align:center;border:1px solid var(--line);border-radius:14px;padding:8px 4px;background:var(--surface)}
+  .side .nm{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+  .side .ct{font-size:30px;font-weight:800;line-height:1.1}
+  .wrathWrap{width:100%;max-width:360px}
+  .wrathLbl{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+  .bar{height:12px;border-radius:999px;border:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.07)}
+  .fill{height:100%;width:16%;border-radius:999px;background:linear-gradient(90deg,#7a1030,#d43a5c);transition:width .6s ease}
+  .gods{min-height:20px;text-align:center;font-weight:800;font-size:14px;letter-spacing:.05em}
+  .warn{color:#ffb347;text-shadow:0 0 12px rgba(255,160,40,.8)}
+  .rage{color:#ff4040;text-shadow:0 0 14px rgba(255,30,30,.9)}
+  .dieWrap{width:150px;height:150px;position:relative;transform-style:preserve-3d}
+  .die{position:absolute;inset:0;transform-style:preserve-3d}
+  .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:24px;
+        background:linear-gradient(145deg,#3a0d1e,#160a18 55%,#24060f);border:2px solid rgba(255,90,120,.55);
+        box-shadow:inset 0 0 30px rgba(255,0,64,.35),0 12px 30px rgba(0,0,0,.5);
+        font-size:64px;font-weight:800;color:#ffd7e0;text-shadow:0 0 16px rgba(255,60,100,.8);backface-visibility:hidden}
+  .f1{transform:rotateY(0deg) translateZ(75px)} .f2{transform:rotateY(90deg) translateZ(75px)}
+  .f3{transform:rotateY(180deg) translateZ(75px)} .f4{transform:rotateY(270deg) translateZ(75px)}
+  .f5{transform:rotateX(90deg) translateZ(75px)} .f6{transform:rotateX(-90deg) translateZ(75px)}
+  .banner{min-height:28px;font-size:21px;font-weight:800;letter-spacing:.05em;text-align:center}
+  .rung{min-height:18px;font-size:13px;text-align:center;color:var(--muted)}
+  .nat20{color:#ffd76a!important;text-shadow:0 0 16px rgba(255,200,40,.9)}
+  .nat1{color:#ff5a5a!important;text-shadow:0 0 16px rgba(255,40,40,.8)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+  button{cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+         color:var(--ink);padding:9px 16px;font-size:14px;font-weight:800}
+  button.wrongL{background:linear-gradient(145deg,#a02040,#5c0f26);color:#ffe9ee;border-color:rgba(255,90,120,.6)}
+  button.wrongP{background:linear-gradient(145deg,#274b8f,#12294f);color:#e3edff;border-color:rgba(110,160,255,.55)}
+  .hist{font-size:12px;color:var(--muted);text-align:center;min-height:15px}
+  .omen{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;
+        gap:8px;background:rgba(20,0,8,.85);z-index:5;text-align:center;padding:16px}
+  .omen.show{display:flex}
+  .omen .big{font-size:26px;font-weight:900;letter-spacing:.08em;color:#ff5040;text-shadow:0 0 22px rgba(255,30,30,.9)}
+  .omen .sub{font-size:13px;color:#ffd7d0}
+  .omen button{background:rgba(255,255,255,.08);color:#ffe9e4;border-color:rgba(255,120,100,.6);font-size:13px;padding:7px 16px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="omen" id="omen">
+    <div class="big" id="omenBig">⚠ THE GODS ARE ANGERED ⚠</div>
+    <div class="sub" id="omenSub">Divine punishment gathers overhead.</div>
+    <button id="omenX">✕ Make it go away</button>
+  </div>
+  <div class="title">🎲 BATSU — BOSS DICE · DIVINE PUNISHMENT 🎲</div>
+  <div class="tally">
+    <div class="side"><div class="nm">LUM · WRONG</div><div class="ct" id="lumCt">2</div></div>
+    <div class="side"><div class="nm">PROFESSOR · WRONG</div><div class="ct" id="profCt">2</div></div>
+  </div>
+  <div class="wrathWrap">
+    <div class="wrathLbl"><span>WRATH OF THE GODS</span><span id="wrathNum">4 / 25</span></div>
+    <div class="bar"><div class="fill" id="wrathFill"></div></div>
+  </div>
+  <div class="gods" id="gods">The gods are watching.</div>
+  <div class="dieWrap"><div class="die" id="die">
+    <div class="face f1">20</div><div class="face f2">7</div><div class="face f3">13</div>
+    <div class="face f4">4</div><div class="face f5">17</div><div class="face f6">1</div>
+  </div></div>
+  <div class="banner" id="banner">Who was dead wrong?</div>
+  <div class="rung" id="rung">The wrong one rolls. The die decides the punishment.</div>
+  <div class="row">
+    <button class="wrongL" id="lumWrong">Bad Lum — roll hers</button>
+    <button class="wrongP" id="profWrong">Professor was wrong — roll his</button>
+  </div>
+  <div class="hist" id="hist"></div>
+</div>
+
+<script>/*__STORAGE__*/</script>
+<script>/*__CORE__*/</script>
+<script>
+(function () {
+  'use strict';
+  var store = BatsuStorage.create('batsu-state', BatsuCore.defaultState());
+  var S = store.get();
+
+  var stage = document.getElementById('stage'), die = document.getElementById('die'),
+      banner = document.getElementById('banner'), rung = document.getElementById('rung'),
+      lumCt = document.getElementById('lumCt'), profCt = document.getElementById('profCt'),
+      wrathFill = document.getElementById('wrathFill'), wrathNum = document.getElementById('wrathNum'),
+      gods = document.getElementById('gods'), histEl = document.getElementById('hist'),
+      omen = document.getElementById('omen'), omenBig = document.getElementById('omenBig'),
+      omenSub = document.getElementById('omenSub'), rolling = false;
+
+  function shake() {
+    stage.classList.remove('shaking'); void stage.offsetWidth;
+    stage.classList.add('shaking');
+    setTimeout(function () { stage.classList.remove('shaking'); }, 1750);
+  }
+  function showOmen(big, sub) { omenBig.textContent = big; omenSub.textContent = sub; omen.classList.add('show'); shake(); }
+  document.getElementById('omenX').addEventListener('click', function () { omen.classList.remove('show'); });
+
+  function render() {
+    lumCt.textContent = S.lum; profCt.textContent = S.prof;
+    var w = BatsuCore.wrathOf(S), st = BatsuCore.wrathState(w);
+    wrathNum.textContent = w + ' / ' + BatsuCore.WRATH_RAGE_AT;
+    wrathFill.style.width = Math.min(100, w / BatsuCore.WRATH_RAGE_AT * 100) + '%';
+    stage.classList.remove('trembling');
+    if (st === 'rage') {
+      wrathFill.style.background = 'linear-gradient(90deg,#8f0000,#ff2020)';
+      gods.className = 'gods rage'; gods.textContent = '🔥 ' + BatsuCore.WRATH_LINES.rage.toUpperCase() + ' 🔥';
+      stage.classList.add('trembling');
+    } else if (st === 'warning') {
+      wrathFill.style.background = 'linear-gradient(90deg,#a86400,#ffb347)';
+      gods.className = 'gods warn'; gods.textContent = '⚠ ' + BatsuCore.WRATH_LINES.warning.toUpperCase() + ' ⚠';
+    } else {
+      wrathFill.style.background = 'linear-gradient(90deg,#7a1030,#d43a5c)';
+      gods.className = 'gods'; gods.textContent = BatsuCore.WRATH_LINES.calm;
+    }
+    histEl.textContent = S.hist.length ? ('Rolls: ' + S.hist.slice(-8).join(' · ')) : '';
+  }
+
+  var AC = null;
+  function ac() {
+    if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (AC && AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function tone(f, t, d, type, g) {
+    var c = ac(); if (!c) return;
+    var o = c.createOscillator(), gn = c.createGain();
+    o.type = type || 'square'; o.frequency.value = f;
+    gn.gain.setValueAtTime(g || 0.06, c.currentTime + t);
+    gn.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t + d);
+    o.connect(gn); gn.connect(c.destination);
+    o.start(c.currentTime + t); o.stop(c.currentTime + t + d);
+  }
+  function fanfare() { [523, 659, 784, 1047, 784, 1047, 1319].forEach(function (f, i) { tone(f, i * 0.11, 0.22, 'square', 0.05); }); }
+  function sadSlide() { [392, 370, 349, 311].forEach(function (f, i) { tone(f, i * 0.24, 0.26, 'sawtooth', 0.05); }); }
+  function rumble() { [55, 49, 55, 41].forEach(function (f, i) { tone(f, i * 0.16, 0.3, 'sine', 0.14); }); }
+
+  var faceFor = { 20: 0, 7: 1, 13: 2, 4: 3, 17: 4, 1: 5 };
+
+  function land(result, who) {
+    rolling = false;
+    var faces = die.children, i;
+    for (i = 0; i < faces.length; i++) faces[i].textContent = '?';
+    var t = faceFor[result.roll] !== undefined ? faceFor[result.roll] : 0;
+    faces[t].textContent = result.roll;
+    var bx = 0, by = -90 * t;
+    if (t === 4) { bx = -90; by = 0; }
+    if (t === 5) { bx = 90; by = 0; }
+    die.style.transition = 'transform .5s cubic-bezier(.2,1.6,.4,1)';
+    die.style.transform = 'rotateX(' + bx + 'deg) rotateY(' + by + 'deg)';
+    banner.className = 'banner' + (result.nat20 ? ' nat20' : result.nat1 ? ' nat1' : '');
+    banner.textContent = (result.nat20 ? '★ NAT 20 ★' : result.nat1 ? '💀 NAT 1 💀' : 'Rolled ' + result.roll) + ' — ' + who + ' pays';
+    rung.textContent = result.rung;
+    if (result.nat20) fanfare();
+    else if (result.nat1) sadSlide();
+    else tone(660, 0, 0.15, 'square', 0.05);
+
+    if (result.nat1) {
+      setTimeout(function () { showOmen('💀 NAT 1 💀', 'The gods stir in their sleep. ' + who + ' pays in chaos.'); rumble(); }, 450);
+    } else if (result.crossed === 'warning') {
+      setTimeout(function () { showOmen('⚠ THE GODS ARE BEING ANGERED ⚠', 'Ten wrongs deep. Divine punishment gathers overhead.'); rumble(); }, 450);
+    } else if (result.crossed === 'rage') {
+      setTimeout(function () { showOmen('🔥 THE GODS CAN NO LONGER CONTROL THEIR RAGE 🔥', 'Twenty-five. A separate chamber opens, and the punishment game runs in full.'); rumble(); }, 450);
+    } else if (result.roll >= 17) { shake(); }
+  }
+
+  function roll(side) {
+    if (rolling) return;
+    rolling = true; ac();
+    var result;
+    store.update(function (s) { result = BatsuCore.recordWrong(s, side); S = s; });
+    var who = side === 'lum' ? 'Lum' : 'Professor';
+    render();
+    banner.className = 'banner';
+    banner.textContent = who + ' was dead wrong. Rolling…';
+    rung.textContent = '';
+    var faces = die.children;
+    for (var i = 0; i < faces.length; i++) faces[i].textContent = BatsuCore.rollD20();
+    var spins = 1440 + Math.floor(Math.random() * 360);
+    die.style.transition = 'transform 1.6s cubic-bezier(.15,.7,.25,1)';
+    die.style.transform = 'rotateX(' + (spins + 180) + 'deg) rotateY(' + spins + 'deg)';
+    var k = 0, iv = setInterval(function () {
+      tone(180 + Math.random() * 120, 0, 0.05, 'square', 0.03);
+      if (++k > 9) clearInterval(iv);
+    }, 150);
+    setTimeout(function () { land(result, who); }, 1650);
+  }
+
+  document.getElementById('lumWrong').addEventListener('click', function () { roll('lum'); });
+  document.getElementById('profWrong').addEventListener('click', function () { roll('professor'); });
+  if (window.hatchWidget) {
+    document.addEventListener('hatch-widget-state', function (e) {
+      if (e.detail && e.detail.state) { S = e.detail.state; render(); }
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

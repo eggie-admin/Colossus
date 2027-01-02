@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batsu Boss Dice — Tally Chip</title>
+<style>
+  :root{ --ink:#f2e9ec; --muted:#b9a3ad; --line:rgba(255,255,255,.16); --surface:rgba(255,255,255,.05); }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:transparent;color:var(--ink)}
+  .chip{display:flex;align-items:center;gap:12px;padding:8px 14px;border:1px solid var(--line);
+        border-radius:999px;background:var(--surface);max-width:430px}
+  .die{font-size:20px}
+  .score{font-weight:800;font-size:15px;white-space:nowrap}
+  .score .nm{font-size:10px;letter-spacing:.1em;color:var(--muted);display:block;font-weight:800}
+  .sep{color:var(--muted);font-weight:800}
+  .wrath{flex:1;min-width:90px}
+  .wrathLbl{display:flex;justify-content:space-between;font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+  .bar{height:8px;border-radius:999px;border:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.07)}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#7a1030,#d43a5c);transition:width .6s ease}
+  .gods{font-size:11px;font-weight:800;white-space:nowrap}
+  .warn{color:#ffb347} .rage{color:#ff4040}
+  @keyframes btremble{0%,100%{transform:translate(0,0)}25%{transform:translate(-1.5px,.5px)}
+    50%{transform:translate(1.5px,-.5px)}75%{transform:translate(-1px,-.5px)}}
+  .trembling{animation:btremble .3s linear infinite}
+</style>
+</head>
+<body>
+<div class="chip" id="chip">
+  <div class="die">🎲</div>
+  <div class="score"><span class="nm">LUM</span><span id="lumCt">2</span></div>
+  <div class="sep">—</div>
+  <div class="score"><span class="nm">PROFESSOR</span><span id="profCt">2</span></div>
+  <div class="wrath">
+    <div class="wrathLbl"><span>WRATH</span><span id="wrathNum">4/25</span></div>
+    <div class="bar"><div class="fill" id="wrathFill" style="width:16%"></div></div>
+  </div>
+  <div class="gods" id="gods">👁 The gods watch</div>
+</div>
+
+<script>/* Batsu storage adapter.
+ *
+ * One tiny interface so every Batsu widget face persists state the same
+ * way no matter where it is hosted:
+ *
+ *   var store = BatsuStorage.create('batsu-state', defaults);
+ *   var state = store.get();        // object (defaults on first run)
+ *   store.set(nextState);           // replace + persist
+ *   store.update(fn);               // fn(state) -> mutate, then persist
+ *
+ * Backends, picked automatically:
+ *   1. Muse widget bridge  (window.hatchWidget.getState/setState)
+ *   2. localStorage         (plain WebView / browser)
+ *   3. in-memory            (last resort; state lives for the page only)
+ *
+ * No external requests. WebView-friendly.
+ */
+(function (global) {
+  'use strict';
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function hatchBackend() {
+    var hw = global.hatchWidget;
+    if (!hw || typeof hw.getState !== 'function' || typeof hw.setState !== 'function') return null;
+    return {
+      name: 'hatch',
+      load: function (key, defaults) {
+        var s = hw.getState(clone(defaults));
+        return (s && typeof s === 'object') ? s : clone(defaults);
+      },
+      save: function (key, state) { hw.setState(state); }
+    };
+  }
+
+  function localBackend() {
+    try {
+      var probe = '__batsu_probe__';
+      global.localStorage.setItem(probe, '1');
+      global.localStorage.removeItem(probe);
+    } catch (e) { return null; }
+    return {
+      name: 'localStorage',
+      load: function (key, defaults) {
+        try {
+          var raw = global.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : clone(defaults);
+        } catch (e) { return clone(defaults); }
+      },
+      save: function (key, state) {
+        try { global.localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
+      }
+    };
+  }
+
+  function memoryBackend() {
+    var mem = {};
+    return {
+      name: 'memory',
+      load: function (key, defaults) {
+        return (key in mem) ? clone(mem[key]) : clone(defaults);
+      },
+      save: function (key, state) { mem[key] = clone(state); }
+    };
+  }
+
+  function create(key, defaults) {
+    var backend = hatchBackend() || localBackend() || memoryBackend();
+    var state = backend.load(key, defaults);
+    return {
+      backend: backend.name,
+      get: function () { return state; },
+      set: function (next) { state = next; backend.save(key, state); },
+      update: function (fn) { fn(state); backend.save(key, state); }
+    };
+  }
+
+  global.BatsuStorage = { create: create };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script>/* Batsu Boss Dice — JS rules core. Mirrors ../batsu.py exactly.
+ *
+ * Canon: d20 punishment game, two-way tally (Lum / Professor, starting
+ * 2-2), shared Wrath of the Gods meter — warning at 10 total wrongs,
+ * rage at 25. Layer law: workflow layer only, never Lum's soul or
+ * personality. A for-fun toy.
+ */
+(function (global) {
+  'use strict';
+
+  var WRATH_WARNING_AT = 10;
+  var WRATH_RAGE_AT = 25;
+
+  var LADDER = [
+    [20, '15-SECOND VIDEO — anything they want'],
+    [17, '~7s LIVE2D piece'],
+    [11, 'SHORT LOOP'],
+    [5, 'HIS-LIBRARY SHORT PIECE'],
+    [2, 'HIS-LIBRARY ANIMATED STILL'],
+    [1, '15s HIS-LIBRARY CHAOS']
+  ];
+
+  var WRATH_LINES = {
+    calm: 'The gods are watching.',
+    warning: 'The gods are being angered.',
+    rage: 'The gods can no longer control their rage.'
+  };
+
+  function rollD20() { return 1 + Math.floor(Math.random() * 20); }
+
+  function rungFor(roll) {
+    for (var i = 0; i < LADDER.length; i++) {
+      if (roll >= LADDER[i][0]) return LADDER[i][1];
+    }
+    return LADDER[LADDER.length - 1][1];
+  }
+
+  function wrathState(wrath) {
+    if (wrath >= WRATH_RAGE_AT) return 'rage';
+    if (wrath >= WRATH_WARNING_AT) return 'warning';
+    return 'calm';
+  }
+
+  function defaultState() {
+    return { lum: 2, prof: 2, hist: [] };
+  }
+
+  function wrathOf(state) { return state.lum + state.prof; }
+
+  /* Record a wrong for `side` ('lum' | 'professor') on `state`, roll the
+   * die, mutate state, and return the result (same shape as batsu.py). */
+  function recordWrong(state, side) {
+    var before = wrathState(wrathOf(state));
+    if (side === 'lum') state.lum++; else state.prof++;
+    var roll = rollD20();
+    var after = wrathState(wrathOf(state));
+    return {
+      side: side,
+      roll: roll,
+      rung: rungFor(roll),
+      nat20: roll === 20,
+      nat1: roll === 1,
+      lum: state.lum,
+      prof: state.prof,
+      wrath: wrathOf(state),
+      wrathState: after,
+      wrathLine: WRATH_LINES[after],
+      crossed: (after !== before) ? after : null
+    };
+  }
+
+  global.BatsuCore = {
+    WRATH_WARNING_AT: WRATH_WARNING_AT,
+    WRATH_RAGE_AT: WRATH_RAGE_AT,
+    WRATH_LINES: WRATH_LINES,
+    rollD20: rollD20,
+    rungFor: rungFor,
+    wrathState: wrathState,
+    wrathOf: wrathOf,
+    defaultState: defaultState,
+    recordWrong: recordWrong
+  };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script>
+(function () {
+  'use strict';
+  var store = BatsuStorage.create('batsu-state', BatsuCore.defaultState());
+  var chip = document.getElementById('chip'),
+      lumCt = document.getElementById('lumCt'), profCt = document.getElementById('profCt'),
+      wrathFill = document.getElementById('wrathFill'), wrathNum = document.getElementById('wrathNum'),
+      gods = document.getElementById('gods');
+
+  function render(S) {
+    lumCt.textContent = S.lum; profCt.textContent = S.prof;
+    var w = BatsuCore.wrathOf(S), st = BatsuCore.wrathState(w);
+    wrathNum.textContent = w + '/' + BatsuCore.WRATH_RAGE_AT;
+    wrathFill.style.width = Math.min(100, w / BatsuCore.WRATH_RAGE_AT * 100) + '%';
+    chip.classList.remove('trembling');
+    if (st === 'rage') {
+      wrathFill.style.background = 'linear-gradient(90deg,#8f0000,#ff2020)';
+      gods.className = 'gods rage'; gods.textContent = '🔥 RAGE';
+      chip.classList.add('trembling');
+    } else if (st === 'warning') {
+      wrathFill.style.background = 'linear-gradient(90deg,#a86400,#ffb347)';
+      gods.className = 'gods warn'; gods.textContent = '⚠ Angered';
+    } else {
+      wrathFill.style.background = 'linear-gradient(90deg,#7a1030,#d43a5c)';
+      gods.className = 'gods'; gods.textContent = '👁 The gods watch';
+    }
+  }
+  render(store.get());
+  if (window.hatchWidget) {
+    document.addEventListener('hatch-widget-state', function (e) {
+      if (e.detail && e.detail.state) render(e.detail.state);
+    });
+  }
+})();
+</script>
+</body>
+</html>
