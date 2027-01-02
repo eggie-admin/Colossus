@@ -488,3 +488,34 @@ Two cycles closed every reconcilable gap: the record is one source truth, one di
 - The radio crew's P6 seal (`f513ca3`) landed during this run and is in the record.
 - **The SQL CHECK amendment is already carrying production traffic:** two genuine `radioPipeline` receipts ledgered at 04:57 UTC during the radio lane's work — `resp-35fd51915ac3401a` (`aiManifestPassTransceive`) and `resp-9f27a419ef9d42e7` (`workerSnapshotBuild`). (The coordinator's own test insert was rolled back and is not among them.) providerReceipt total is therefore 13 at file close: 11 sidecar + 2 radio.
 - Final heads: Colossus `516c472` · LuHm-OS `985d85ca` · Kai-9000 `9e3dce0` · babylon-game-starter `0fc55e7` — every one local == remote, every tree clean.
+
+---
+
+## Cycle 2 — Sat Jan 2, 2027, 00:40 EST (continuation loop)
+
+Post-stop-condition confirmation run. Verification found the residual list
+unchanged in substance, with one mechanical re-stale to repair:
+
+- LuHm-OS: local `main` == `origin/main` == `985d85ca`, tree clean — unchanged.
+- Source truth: md5 `0d9c3bcaacbd06ec98c8188c1c04203b` on both copies — unchanged.
+- SQL store: integrity ok; counts 12/19/11/22/11; `providerReceipt` breakdown
+  openAi 9 + radioPipeline 2 — the CHECK amendment is carrying live radio
+  receipts, as the Cycle 3 addendum recorded.
+- Radio feed `alice.xml`: HTTP 200, verify-only; no restart, no Cloudflare
+  config touched. gh scopes unchanged (gist / read:org / repo — no `workflow`).
+- **Re-stale found:** the Final Architecture Pass lane landed five Colossus
+  commits after this record's closing commit (VPN record `dd6fe65`, VoIP cast
+  layer `66ca602`, chat-canon alignment `5e6970d`, Final Architecture Pass
+  record `c4d8e8d` — its own verdict: Hydra sealed, residual his hand/word/eye
+  only). Those landings re-staled the clone manifest: check-clone FAIL at
+  `c4d8e8d` — 338/344 ok, 6 diff, 7 extra, all of them that lane's own
+  VoIP/VPN/architecture files.
+- **Repair (this cycle):** this disposition landed in the Colossus record,
+  then the clone manifest regenerated LAST at the settled head and committed;
+  check-clone PASS verified at the final head (manifest self-excluded, as
+  before). No other content changed by this cycle.
+
+Disposition: residual list stands exactly as written in the FINAL RESIDUAL
+LIST above (R1–R9, his hand only; Mercor HELD, Belldandy QUARANTINED, radio
+restart HELD). Stop condition remains reached; later runs confirm-only.
+
