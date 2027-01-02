@@ -71,10 +71,11 @@ fi
 
 # --- 3. configs (one-time .pre-pds backups, mirroring rung 40) -----
 install -d -m 755 "$AST_ETC" "$AST_SOUNDS/custom"
-for f in pjsip.conf extensions.conf; do
+for f in pjsip.conf extensions.conf confbridge.conf; do
   if [ -f "$AST_ETC/$f" ] && [ ! -f "$AST_ETC/$f.pre-pds" ]; then
     cp -a "$AST_ETC/$f" "$AST_ETC/$f.pre-pds"
   fi
+  [ -f "$PDS_HOME/asterisk/$f" ] || continue
   install -m 644 "$PDS_HOME/asterisk/$f" "$AST_ETC/$f"
   log "installed $AST_ETC/$f"
 done
@@ -91,14 +92,24 @@ if [ -f /usr/lib/asterisk/modules/chan_sip.so ] \
 fi
 
 # --- 4. deploy-only secrets: seat passwords, generated on-box ------
+# Seats: 100-102 base + cast 103-108 (Jan 2, 2027). Existing secrets
+# are preserved verbatim; any MISSING seat auth is appended with a
+# fresh on-box secret. Values never printed / synced / committed.
 LOCAL_CONF="$AST_ETC/pjsip.local.conf"
 umask 077
 TMP_LOCAL="$(mktemp)"
-if [ -f "$LOCAL_CONF" ] && grep -q '^\[100-auth\](+)' "$LOCAL_CONF" \
-   && grep -q '^password = .' "$LOCAL_CONF"; then
-  # Preserve existing seat secrets verbatim (idempotent re-runs).
-  cp -a "$LOCAL_CONF" "$TMP_LOCAL"
-  log "pjsip.local.conf: existing seat secrets preserved"
+SEATS="100 101 102 103 104 105 106 107 108"
+if [ -f "$LOCAL_CONF" ] && grep -q '^password = .' "$LOCAL_CONF"; then
+  cat "$LOCAL_CONF" > "$TMP_LOCAL"  # not cp -a: keep mktemp owner/mode so appends work
+  added=0
+  for ext in $SEATS; do
+    if ! grep -q "^\[$ext-auth\](+)" "$TMP_LOCAL"; then
+      printf '[%s-auth](+)\npassword = %s\n\n' "$ext" "$(openssl rand -base64 24)" >> "$TMP_LOCAL"
+      added=1
+    fi
+  done
+  [ "$added" -eq 1 ] && log "pjsip.local.conf: existing secrets preserved; missing cast seat secrets appended on-box" \
+    || log "pjsip.local.conf: existing seat secrets preserved"
 else
   {
     echo "; pjsip.local.conf — DEPLOY-ONLY. Written by deploy-vm.sh."
@@ -108,20 +119,32 @@ else
     echo "; Linphone trunk password NOT present — that is Geoffrey's"
     echo "; secure-card gate (HARD-BLOCK). Trunk cannot register"
     echo "; until [linphone-auth](+) password lands here."
-    for ext in 100 101 102; do
+    for ext in $SEATS; do
       printf '[%s-auth](+)\npassword = %s\n\n' "$ext" "$(openssl rand -base64 24)"
     done
   } > "$TMP_LOCAL"
-  log "pjsip.local.conf: seat secrets generated on-box"
+  log "pjsip.local.conf: seat secrets generated on-box (100-108)"
 fi
 install -m 600 -o asterisk -g asterisk "$TMP_LOCAL" "$LOCAL_CONF"
 rm -f "$TMP_LOCAL"
 
-# --- 5. greeting: mp3 -> 8 kHz mono wav ----------------------------
-ffmpeg -y -v error -i "$PDS_HOME/lum-answering-greeting-v1.mp3" \
-  -ar 8000 -ac 1 "$AST_SOUNDS/custom/lum-greeting.wav"
-chown asterisk:asterisk "$AST_SOUNDS/custom/lum-greeting.wav"
-log "greeting converted -> $AST_SOUNDS/custom/lum-greeting.wav"
+# --- 5. sounds: mp3 -> 8 kHz mono wav (greeting + cast lines) -----
+convert_sound() { # $1 = source mp3 (in $PDS_HOME), $2 = wav name
+  if [ -f "$PDS_HOME/$1" ]; then
+    ffmpeg -y -v error -i "$PDS_HOME/$1" -ar 8000 -ac 1 "$AST_SOUNDS/custom/$2"
+    chown asterisk:asterisk "$AST_SOUNDS/custom/$2"
+    log "sound converted -> $AST_SOUNDS/custom/$2"
+  else
+    warn "cast sound source missing: $1 (skipped)"
+  fi
+}
+convert_sound lum-answering-greeting-v1.mp3 lum-greeting.wav
+convert_sound urd-numb-line-v1.mp3 urd-line.wav
+convert_sound skuld-numb-line-v1.mp3 skuld-line.wav
+convert_sound belldandy-numb-line-v1.mp3 belldandy-line.wav
+convert_sound yume-numb-line-v1.mp3 yume-line.wav
+convert_sound oni-twins-numb-line-v1.mp3 oni-twins-line.wav
+convert_sound goddesses-numb-table-v1.mp3 goddesses-table.wav
 
 # --- 6. Rung 1 worker stub + message dirs --------------------------
 install -d -m 755 "$PDS_HOME/bin" "$PDS_HOME/messages"

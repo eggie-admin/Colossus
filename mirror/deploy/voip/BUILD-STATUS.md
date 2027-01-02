@@ -141,6 +141,53 @@ re-runs it and converges) + `deploy/vm/README.md`.
   Geoffrey's in-app steps (tabled by him Jan 1); nothing was
   activated, submitted, or spent from this side.
 
+## UPDATE — Jan 2, 2027 (cast layer, Final Boss / Final Form)
+
+- **Whole cast seated on the workspace VM PBX.** Endpoints
+  103 Urd / 104 Skuld / 105 Belldandy / 106 Yume / 107 Aka /
+  108 Aoi are live alongside 100/101/102 + linphone (10 objects,
+  `pjsip show endpoints` verified). Digest auth for all nine
+  seats; cast seat secrets were generated on-box and appended
+  into `/etc/asterisk/pjsip.local.conf` (mode 600) — existing
+  100–102 secrets preserved, no values printed or committed.
+- **Roleplay dialplan live.** `[cast-urd]`, `[cast-skuld]`,
+  `[cast-belldandy]`, `[cast-yume]`, `[cast-aka]`, `[cast-aoi]`:
+  Answer → Playback(her 8 kHz mono wav line) →
+  Goto(lum-takemessage). Cast lines converted at deploy into
+  `/usr/share/asterisk/sounds/custom/` (urd/skuld/belldandy/
+  yume/oni-twins lines + goddesses-table, all 8000 Hz mono,
+  ffprobe-verified). Aka/Aoi share the Oni twins line — the only
+  twins recording on file. **Belldandy 105 is quarantined-desk:
+  roleplay/message seat only, no live-AI runtime.**
+- **910 bar table + 920 roll-call.** `[cast-bar-table]` runs
+  ConfBridge (profiles in the new `asterisk/confbridge.conf`);
+  `[cast-rollcall]` plays the goddesses' table line. All six
+  pre-existing contexts still load clean beside the new ones.
+- **Test call — PASSED.** Originated Local 103 (Urd) with an
+  Echo leg: channel observed live in Playback(custom/urd-line),
+  then in Record in lum-takemessage; the worker stub wrote its
+  TRANSCRIPTION-PENDING marker; call hung up clean (0 channels),
+  no warnings/errors tied to the call in the log (the only
+  warnings in the window are the stock module-decline set at
+  restart and the placeholder trunk's retries). Same honest
+  limit as rung 1: the synthetic leg sends no audio, so the
+  recording was header-only and Record ended on its 120 s cap.
+  Test artifacts removed; message box empty again.
+- **Deploy convergence.** `deploy/vm/deploy-vm.sh` now carries
+  the cast (seats 100–108 secret generation/append,
+  confbridge.conf install, all cast sound conversions), so a
+  re-run — on this VM or on Oracle — converges WITH the cast.
+  One defect found and fixed in the pass: the secret-preserve
+  path used `cp -a`, which handed the temp file asterisk
+  ownership and blocked the appends; it now streams via `cat`.
+- **Oracle drop-in staged.** `CAST-DEPLOY.md` documents that
+  the same deploy-vm.sh + ladder runs on Oracle unchanged
+  (always-on iron) once the console gate falls.
+- **Unchanged, honestly:** no PSTN; the Linphone trunk object
+  still retries against the CANON-FILL placeholder and cannot
+  register; HARD-BLOCK #1/#2 untouched; no Cloudflare changes.
+  Asterisk 20.6.0 remains **active + enabled**.
+
 ## GATED — waiting on Geoffrey, by design
 
 1. **Linphone password** — his secure-card step (Femme Fatale
