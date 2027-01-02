@@ -1,7 +1,7 @@
 {
   "schema": "luhm.clone-manifest/1",
   "generated_from": "eggie-admin/Colossus",
-  "git_head_at_generation": "dc62e77a405b495c2fd19599a9b1ae59935d412d",
+  "git_head_at_generation": "015f7daf432059d2a46fe72d2f4ec34c2790a8b0",
   "doctrine_dirs": [
     "mirror",
     "widgets",
@@ -185,8 +185,8 @@
     },
     {
       "path": "mirror/deploy/ARCHITECTURE-AUDIT-2027-01-01.md",
-      "sha256": "12d16575629805a405de88205967fae550401c56bd0c849d43eae21cbe2f2ca5",
-      "bytes": 22656
+      "sha256": "153b6f5bd7ea2e57c3681f36f619ec418c834eefea7d40555ab6487744c2e660",
+      "bytes": 23560
     },
     {
       "path": "mirror/deploy/Caddyfile.template",
@@ -465,8 +465,8 @@
     },
     {
       "path": "mirror/deploy/voip/AGENT-SEATS.md",
-      "sha256": "3f3c4ef4a503610a7473a9308221d0db74561ac14802a4c470d16346fcdc9ff4",
-      "bytes": 942
+      "sha256": "d34f93a39eac8ac509e0980f5f5c575a689c28cef0f5b0ee23bacc7496e5512e",
+      "bytes": 1287
     },
     {
       "path": "mirror/deploy/voip/ANSWERING-LUM.md",
@@ -475,8 +475,13 @@
     },
     {
       "path": "mirror/deploy/voip/BUILD-STATUS.md",
-      "sha256": "a93c9b544649f7ff6a2ef1ad73e2135f71a08db46a95708ff191eef9ff390952",
-      "bytes": 22584
+      "sha256": "0f807ecdecd2c1879f725c1c96ebaca759c6579f0891fd0287979eb93d3cc9dc",
+      "bytes": 25310
+    },
+    {
+      "path": "mirror/deploy/voip/CAST-DEPLOY.md",
+      "sha256": "a6765122f5efe848a63ba53ec2b9e4047b1f6dfb402b61d56ba3fcca3e990ba0",
+      "bytes": 2608
     },
     {
       "path": "mirror/deploy/voip/CUT-AND-PASTE-PROVISIONING.md",
@@ -559,14 +564,19 @@
       "bytes": 2718
     },
     {
+      "path": "mirror/deploy/voip/asterisk/confbridge.conf",
+      "sha256": "de4ed394be7f404fb576c3a2284e993c582daf0ed6cbc7045009ea83e47f0fee",
+      "bytes": 432
+    },
+    {
       "path": "mirror/deploy/voip/asterisk/extensions.conf",
-      "sha256": "e83c4252950469c3f558de6b10c8e44a593980a43e6473c99fa77c520ceeddac",
-      "bytes": 5387
+      "sha256": "00128d52d7e56d7a24cb0e02239ec1c774b305e0e45a21fc7c48d48e3e1126d0",
+      "bytes": 8102
     },
     {
       "path": "mirror/deploy/voip/asterisk/pjsip.conf",
-      "sha256": "763e93aa0f9d858b0128128df892f8e1a81ac887233557ad0b12a5b28e8f4acd",
-      "bytes": 3389
+      "sha256": "527c46aff2ff9c1d128192c0cc23c81fe08e90102da9065c82aa3c5391c6e52f",
+      "bytes": 4618
     },
     {
       "path": "mirror/deploy/voip/backbone/INVENTORY.md",
@@ -760,8 +770,8 @@
     },
     {
       "path": "mirror/deploy/voip/deploy/vm/deploy-vm.sh",
-      "sha256": "09e50b9a530dc29e86ace5e34d528d3ac5b2a77103eba2098f1bf63339264fe2",
-      "bytes": 7131
+      "sha256": "e87eb7b3c2f4f57e03b427a183ab0e78d8b21a921e31141cbb47b51068dd3eef",
+      "bytes": 8215
     },
     {
       "path": "mirror/deploy/voip/girldaddy-numb-line-v1.mp3",
@@ -977,6 +987,31 @@
       "path": "mirror/deploy/voip/yume-numb-line-v1.mp3",
       "sha256": "3a45d7e9a5f613b354afbe7bcee18b72691980020f8e433eccd33a8d3f9178fc",
       "bytes": 240740
+    },
+    {
+      "path": "mirror/deploy/vpn/README.md",
+      "sha256": "f334ee96f87c48d66c7eed9ae052acb94b7a4764c7bfba01e095bc902dfc8b1c",
+      "bytes": 5394
+    },
+    {
+      "path": "mirror/deploy/vpn/ca-cert.pem",
+      "sha256": "8cb5fcef99a17551ea9e078d541da937b72034f5b034e34ab8fbe0b4982a53ef",
+      "bytes": 1899
+    },
+    {
+      "path": "mirror/deploy/vpn/client-cert.pem",
+      "sha256": "56883fe6db156710f016b5ef256c1d2ee0b699f9e9925bf49318f8dfdc46f87f",
+      "bytes": 1558
+    },
+    {
+      "path": "mirror/deploy/vpn/ipsec.conf",
+      "sha256": "821402105331656f1356b0f5de51c06dfaf1886d5e450e5d5218d1391befedba",
+      "bytes": 667
+    },
+    {
+      "path": "mirror/deploy/vpn/server-cert.pem",
+      "sha256": "8ade0be6d5a09053f3a24c7c1033fa18dce30c163d93e5ef7111581eadad1b72",
+      "bytes": 1919
     },
     {
       "path": "mirror/generation/README.md",
