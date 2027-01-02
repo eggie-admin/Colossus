@@ -130,3 +130,26 @@ No OCID values — user, tenancy, or otherwise — exist anywhere in this worksp
 ---
 
 *Filed by the audit seat, Jan 1, 2027. Nothing was pushed, committed, or edited in any repo by this audit; every unlanded item is listed as pending above.*
+
+---
+
+## FINAL CAST RUN — gap dispositions (Jan 1–2, 2027)
+
+*Authorization: the Professor's Cast order (Jan 1, 2027, 23:51 EST), Titan escalation (23:57), Escalation 2 (23:59). Full record: `FINAL-CAST-RUN-2027-01-01.md` in this directory (Titan audit, 256 checks).*
+
+| Gap | Disposition |
+|---|---|
+| 1 — clone manifest | **CLOSED.** Regenerated at Colossus `1e3b97d`, committed `c6ff27f`; check-clone PASS 344/344, 0 diff/missing/extra |
+| 2 — untracked Colossus work | **CLOSED** (pre-run: `9c31edb`, eSIM status in record) |
+| 3 — non-repo deliverables | **CLOSED.** Colossus `1e3b97d`: this audit tree, title cards, Sex Metal Barbie, PROJEKT MELODY document layer (media Library-resident by disposition), voice-spells docs, goddess-sidecar, voip/backbone |
+| 4 — SoT divergence | **CLOSED** (pre-run `e27bf98f`); re-verified one md5 on all surfaces |
+| 5 — machine-layer doctrine | **CLOSED** (pre-run PR #631); §10 supersede added via PR #632 (`985d85ca`) |
+| 6 — dialect of record | **CLOSED.** `luhmOs.aiTaskManifest.v2` of record; `luhm.manifest/1` named as the mirror transport envelope on the face of `mirror/MANIFEST-PASS.md` |
+| 7 — live manifest traffic | **CLOSED** (local + OpenAI legs): ledger 12/19/11/22/11 after four verified round trips; Google leg awaits the Gemini connector's key (his paste) |
+| 8 — duplicate clone | **CLOSED.** All luhm-clone branches pushed (ahead = 0), both clones at `985d85ca`; exception: gap R2 below |
+| 9 — stragglers | **CLOSED except the scope pair:** kai9000 `9e3dce0`, babylon-stage `0fc55e7`, backbone in Colossus; luhm-mesh-image CI commit blocked (R3) |
+| 10 — Crown decisions | **RESOLVED for operations** by the Cast (PROPOSED sufficient); formal promotion remains his ruling (residual) |
+
+**Residuals carried (his hand only):** `capsule/art-site-v1` and the luhm-mesh-image CI commit — both blocked on the gh `workflow` scope he previously declined; neither file stripped, scope not re-asked. Plus HARD-BLOCKS 1–9 and the browser/account gates, enumerated in the Final Cast record.
+
+**Defect note (honesty of record):** the blender-workspace merge commit `e01e77cf` initially committed raw conflict markers (coordinator's resolver failed on an EOF block); repaired in `6d5f4ae8` with the true union and marker count 0 verified on the remote file.
