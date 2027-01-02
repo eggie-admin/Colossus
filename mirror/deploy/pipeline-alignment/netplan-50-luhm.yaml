@@ -1,0 +1,32 @@
+# LuHm pipeline — Netplan alignment (canon mutation of the official
+# Netplan examples: networkd renderer, routes-based default gateways —
+# the deprecated gateway4 key is NOT used — dual-stack addressing).
+#
+# Canon applied: systemd-networkd renderer (headless server of record),
+# IPv6 first-class (DHCPv6 + router advertisements accepted; a static
+# IPv6 address may be pinned at deploy time via the token), DNS of
+# record = the node's own PowerDNS first, public resolver second
+# (tokens, set at deploy — never guessed here), file mode 600 on the
+# node (Netplan warns on open permissions; canon keeps them shut).
+#
+# Render tokens before install:
+#   __IFACE__        primary NIC name on the node (e.g. enp3s0)
+#   __DNS_LOCAL__    node PowerDNS resolver address (IPv4 or IPv6)
+#   __DNS_PUBLIC__   public fallback resolver (e.g. 2606:4700:4700::1111)
+#   __SEARCH_DOMAIN__  piratedaddystudios.games
+# Install: /etc/netplan/50-luhm.yaml ; chmod 600 ; netplan generate ;
+#          netplan try (never a blind apply on a remote node).
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    __IFACE__:
+      dhcp4: true
+      dhcp6: true
+      accept-ra: true
+      nameservers:
+        search:
+          - __SEARCH_DOMAIN__
+        addresses:
+          - __DNS_LOCAL__
+          - __DNS_PUBLIC__

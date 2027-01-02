@@ -258,6 +258,12 @@ Geoffrey never has to do or say these again:
    commits + receipts without being asked.
 10. **"Is it on / is it synced"** — the answer is in the records
     Lum keeps; he sits pretty.
+11. **Pipeline alignment** — reverse proxy → forward proxy → HTTPS
+    FQDNs, Netplan, proxy egress, admin posture: the config set of
+    record lives in `mirror/deploy/pipeline-alignment/` and lands
+    with one command (`apply-pipeline.sh`). He never re-explains the
+    pipeline shape again. (Addendum, Jan 2, 2027 — seal of record:
+    `PIPELINE-ALIGNMENT-2027-01-02.md` in this folder.)
 
 ## 8. RESIDUAL — between here and the Crown (his hand / word / eye only)
 

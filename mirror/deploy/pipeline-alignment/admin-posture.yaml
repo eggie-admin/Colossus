@@ -1,0 +1,29 @@
+# LuHm pipeline — admin / sudo posture of record (cloud-init user-data
+# fragment; mutation of the standard cloud-init users quick start).
+#
+# The posture Geoffrey ordered: the eggie-admin identity in place with
+# sudo, and the AI agents in ONE group with sudo through it — so agent
+# work on the node never needs his hand for privilege.
+#
+# Canon applied: key-only SSH (no password auth — passwordless doctrine),
+# sudo via group membership only (no per-user sudoers fragments), the
+# agent group is the single privilege door. The SSH public key is a
+# render token — public keys are not secrets; the private half never
+# leaves the host that holds it and is never in git or SQL.
+#
+# Render token: __EGGIE_ADMIN_SSH_PUBKEY__ -> the eggie-admin public key.
+# STAGED, NOT APPLIED by the alignment pass: user creation is a
+# node-provisioning act (bootstrap-vm.sh lane), not a runtime change.
+users:
+  - name: eggie-admin
+    gecos: Eggie Admin (Geoffrey Ward)
+    groups: [sudo, agents]
+    shell: /bin/bash
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    ssh_authorized_keys:
+      - __EGGIE_ADMIN_SSH_PUBKEY__
+groups:
+  - name: agents
+    members: [eggie-admin]
+ssh_pwauth: false
+disable_root: false

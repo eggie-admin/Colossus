@@ -1,7 +1,7 @@
 {
   "schema": "luhm.clone-manifest/1",
   "generated_from": "eggie-admin/Colossus",
-  "git_head_at_generation": "3270714f88c858057c2e3052cfb7ee9d0b58b363",
+  "git_head_at_generation": "4b80a36fbf62ef38b56cf4e2da2d5c089f8fd987",
   "doctrine_dirs": [
     "mirror",
     "widgets",
@@ -352,6 +352,41 @@
       "path": "mirror/deploy/pi-bootstrap.sh",
       "sha256": "24d8989e6d99cf532379682c0c577237c79062c1579d4301337e403aebca4d95",
       "bytes": 1308
+    },
+    {
+      "path": "mirror/deploy/pipeline-alignment/README.md",
+      "sha256": "134944aa77336d8474d3fdd840c96465b2822480f2c3deee9ef9dc931eab5a1d",
+      "bytes": 2799
+    },
+    {
+      "path": "mirror/deploy/pipeline-alignment/admin-posture.yaml",
+      "sha256": "a5313fac570eb650d761303a5b74fdbe9da58bd07bf05c753b399371af204042",
+      "bytes": 1202
+    },
+    {
+      "path": "mirror/deploy/pipeline-alignment/apply-pipeline.sh",
+      "sha256": "1d33801a504dc4a7fea0264584fa79a5b370c8ded055d68e4933bb19a6e404ab",
+      "bytes": 1670
+    },
+    {
+      "path": "mirror/deploy/pipeline-alignment/netplan-50-luhm.yaml",
+      "sha256": "4b4782d8637677d0ecfcaf3905c67f7198dbaff093e46e2644f69e0e8ee204cf",
+      "bytes": 1313
+    },
+    {
+      "path": "mirror/deploy/pipeline-alignment/nginx-reverse-proxy.conf",
+      "sha256": "83f3557b5300f3e4a28c8d1998c3f39d6ac295a32d23e87224d64ebda600c341",
+      "bytes": 3561
+    },
+    {
+      "path": "mirror/deploy/pipeline-alignment/proxy-env.sh",
+      "sha256": "291552703dde884c058bef50a102b0c357689d099ca6ed90883a84c39a4d90df",
+      "bytes": 823
+    },
+    {
+      "path": "mirror/deploy/pipeline-alignment/squid-forward-proxy.conf",
+      "sha256": "f9a18c42a3ca4c2fcbfff8397e5b5ec9cc03c7c4e37ab8a903bbf35d0acdd0de",
+      "bytes": 2754
     },
     {
       "path": "mirror/deploy/rclone.conf.template",
