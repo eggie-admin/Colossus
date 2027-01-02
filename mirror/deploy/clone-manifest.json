@@ -1,7 +1,7 @@
 {
   "schema": "luhm.clone-manifest/1",
   "generated_from": "eggie-admin/Colossus",
-  "git_head_at_generation": "36eea1dd06c10a312fb2520232be59f2cd8199cb",
+  "git_head_at_generation": "3270714f88c858057c2e3052cfb7ee9d0b58b363",
   "doctrine_dirs": [
     "mirror",
     "widgets",
