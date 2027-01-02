@@ -1,7 +1,7 @@
 {
   "schema": "luhm.clone-manifest/1",
   "generated_from": "eggie-admin/Colossus",
-  "git_head_at_generation": "015f7daf432059d2a46fe72d2f4ec34c2790a8b0",
+  "git_head_at_generation": "36eea1dd06c10a312fb2520232be59f2cd8199cb",
   "doctrine_dirs": [
     "mirror",
     "widgets",
@@ -370,8 +370,8 @@
     },
     {
       "path": "mirror/deploy/social/STUDIOS-ACCOUNT-REGISTRY.md",
-      "sha256": "30479f6960f937331e4d96bed069b7aa3d9c1e3d2f58cb8d828714113941c702",
-      "bytes": 3662
+      "sha256": "299b3f97a38613440a734f90ee379bb63e4ff0629bed5399aec10680b75015af",
+      "bytes": 4792
     },
     {
       "path": "mirror/deploy/studio/CLONE-READINESS-JUDGMENT.md",
