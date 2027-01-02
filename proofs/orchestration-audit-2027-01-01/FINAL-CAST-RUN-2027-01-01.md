@@ -481,3 +481,10 @@ Ledger after run 4: taskEnvelope 12 / streamEvent 19 / aiManifestStream 11 / tas
 Two cycles closed every reconcilable gap: the record is one source truth, one dialect, one ledger, one registry — Colossus and LuHm-OS byte-verified against their remotes, check-clone PASS at 344/344, four live manifest round trips on the night with exact footprints, the clone gate re-audited READY. What remains is a finite list with his name on it, and the largest clock on it is NLnet, Jan 3, 06:00 EST.
 
 — Final Cast Run coordinator, Jan 1–2, 2027. Crown authorization: the Professor's Cast order, Jan 1, 2027, 23:51 EST; Titan escalation 23:57 EST; Escalation 2, 23:59 EST.
+
+## Closing addendum — Cycle 3 micro-pass (same night)
+
+- The judgment addendum (`7016482`) sits under `mirror/` and so re-staled the `c6ff27f` clone manifest. Regenerated **last**, after all doctrine-set content settled: manifest generated at `dc62e77`, committed `516c472`; `check-clone.py` **PASS** at the final head (344/344) and still PASS after its own commit (the manifest is self-excluded from its hash set).
+- The radio crew's P6 seal (`f513ca3`) landed during this run and is in the record.
+- **The SQL CHECK amendment is already carrying production traffic:** two genuine `radioPipeline` receipts ledgered at 04:57 UTC during the radio lane's work — `resp-35fd51915ac3401a` (`aiManifestPassTransceive`) and `resp-9f27a419ef9d42e7` (`workerSnapshotBuild`). (The coordinator's own test insert was rolled back and is not among them.) providerReceipt total is therefore 13 at file close: 11 sidecar + 2 radio.
+- Final heads: Colossus `516c472` · LuHm-OS `985d85ca` · Kai-9000 `9e3dce0` · babylon-game-starter `0fc55e7` — every one local == remote, every tree clean.
